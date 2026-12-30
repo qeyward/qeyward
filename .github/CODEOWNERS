@@ -1,0 +1,5 @@
+# Pull requests that touch these paths request the project account's review automatically. The branch
+# rule on main requires a pull request and the CI checks; it does not require an approving review.
+*                   @qeyward
+/contracts/         @qeyward
+/.github/workflows/ @qeyward

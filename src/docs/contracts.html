@@ -1,0 +1,466 @@
+<!--{"route":"/docs/contracts","title":"Contracts overview · Docs | {{BRAND}}","description":"There is no HTTP API. Everything goes through six contracts on {{SCAN_NET}}.","css":["docs.css"],"js":["qeyward-core.js","docs.js"],"floating":true}-->
+<div class="docs-layout">
+  <a class="docs-skip" href="#docs-content">Skip to documentation content</a>
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <button class="docs-search-trigger"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+    <nav aria-label="Documentation pages" class="docs-menu">
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-getting-started">Getting started<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-getting-started" hidden="">
+          <li data-nested="false"><a href="/docs">Introduction</a></li>
+          <li data-nested="false"><a href="/docs/quickstart">Quickstart</a></li>
+          <li data-nested="false"><a href="/docs/architecture">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-core-utilities">Core utilities<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-core-utilities" hidden="">
+          <li data-nested="false"><a href="/docs/identity">Identity</a></li>
+          <li data-nested="true"><a href="/docs/identity/key-management">Key management</a></li>
+          <li data-nested="true"><a href="/docs/identity/backup-recovery">Backup and recovery</a></li>
+          <li data-nested="false"><a href="/docs/wallet">Wallet</a></li>
+          <li data-nested="true"><a href="/docs/wallet/register">Register an identity</a></li>
+          <li data-nested="true"><a href="/docs/wallet/receive">Receive OKB and tokens</a></li>
+          <li data-nested="true"><a href="/docs/wallet/attested-transfers">Attested transfers</a></li>
+          <li data-nested="true"><a href="/docs/wallet/replace-revoke">Replace or revoke</a></li>
+          <li data-nested="false"><a href="/docs/scanner">Scanner</a></li>
+          <li data-nested="true"><a href="/docs/scanner/methodology">Scanner methodology</a></li>
+          <li data-nested="true"><a href="/docs/scanner/classification">Exposure classifications</a></li>
+          <li data-nested="false"><a href="/docs/verify">{{SHORT}} Verify</a></li>
+          <li data-nested="true"><a href="/docs/verify/proof-of-possession">Proof of possession</a></li>
+          <li data-nested="true"><a href="/docs/verify/public-proofs">Public proofs</a></li>
+          <li data-nested="false"><a href="/docs/vault">{{SHORT}} Vault</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-cryptography">Cryptography<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-cryptography" hidden="">
+          <li data-nested="true"><a href="/docs/cryptography/ml-dsa-44">ML-DSA-44</a></li>
+          <li data-nested="true"><a href="/docs/cryptography/identity-address">Identity address</a></li>
+          <li data-nested="true"><a href="/docs/cryptography/signed-digests">Signed digests</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="true" aria-controls="sidebar-developers">Developers<span aria-hidden="true">−</span></button>
+        <ul id="sidebar-developers">
+          <li data-nested="false"><a aria-current="page" href="/docs/contracts">Contracts overview</a></li>
+          <li data-nested="true"><a href="/docs/contracts/registry">Registry</a></li>
+          <li data-nested="true"><a href="/docs/contracts/vault">Vault contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/recovery">Recovery vault contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/inbox">Inbox contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/agents">Agent launchpad</a></li>
+          <li data-nested="true"><a href="/docs/contracts/verifier">Verifier</a></li>
+          <li data-nested="true"><a href="/docs/developers/proof-format">Public proof format</a></li>
+          <li data-nested="true"><a href="/docs/developers/integration">Integration guide</a></li>
+          <li data-nested="true"><a href="/docs/login">Sign in with {{SHORT}}</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-security">Security<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-security" hidden="">
+          <li data-nested="false"><a href="/docs/security">Security model</a></li>
+          <li data-nested="true"><a href="/docs/security/threat-model">Threat model</a></li>
+          <li data-nested="true"><a href="/docs/security/limitations">Implementation limitations</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-resources">Resources<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-resources" hidden="">
+          <li data-nested="false"><a href="/docs/glossary">Glossary</a></li>
+          <li data-nested="false"><a href="/docs/faq">FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="docs-mobile-bar"><button>Documentation menu</button><button>Search</button></div>
+  <dialog class="docs-dialog docs-drawer" aria-label="Documentation menu">
+    <div class="docs-dialog-head"><strong>Documentation</strong><button>Close</button></div>
+    <nav aria-label="Documentation pages" class="docs-menu">
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-getting-started">Getting started<span aria-hidden="true">+</span></button>
+        <ul id="drawer-getting-started" hidden="">
+          <li data-nested="false"><a href="/docs">Introduction</a></li>
+          <li data-nested="false"><a href="/docs/quickstart">Quickstart</a></li>
+          <li data-nested="false"><a href="/docs/architecture">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-core-utilities">Core utilities<span aria-hidden="true">+</span></button>
+        <ul id="drawer-core-utilities" hidden="">
+          <li data-nested="false"><a href="/docs/identity">Identity</a></li>
+          <li data-nested="true"><a href="/docs/identity/key-management">Key management</a></li>
+          <li data-nested="true"><a href="/docs/identity/backup-recovery">Backup and recovery</a></li>
+          <li data-nested="false"><a href="/docs/wallet">Wallet</a></li>
+          <li data-nested="true"><a href="/docs/wallet/register">Register an identity</a></li>
+          <li data-nested="true"><a href="/docs/wallet/receive">Receive OKB and tokens</a></li>
+          <li data-nested="true"><a href="/docs/wallet/attested-transfers">Attested transfers</a></li>
+          <li data-nested="true"><a href="/docs/wallet/replace-revoke">Replace or revoke</a></li>
+          <li data-nested="false"><a href="/docs/scanner">Scanner</a></li>
+          <li data-nested="true"><a href="/docs/scanner/methodology">Scanner methodology</a></li>
+          <li data-nested="true"><a href="/docs/scanner/classification">Exposure classifications</a></li>
+          <li data-nested="false"><a href="/docs/verify">{{SHORT}} Verify</a></li>
+          <li data-nested="true"><a href="/docs/verify/proof-of-possession">Proof of possession</a></li>
+          <li data-nested="true"><a href="/docs/verify/public-proofs">Public proofs</a></li>
+          <li data-nested="false"><a href="/docs/vault">{{SHORT}} Vault</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-cryptography">Cryptography<span aria-hidden="true">+</span></button>
+        <ul id="drawer-cryptography" hidden="">
+          <li data-nested="true"><a href="/docs/cryptography/ml-dsa-44">ML-DSA-44</a></li>
+          <li data-nested="true"><a href="/docs/cryptography/identity-address">Identity address</a></li>
+          <li data-nested="true"><a href="/docs/cryptography/signed-digests">Signed digests</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="true" aria-controls="drawer-developers">Developers<span aria-hidden="true">−</span></button>
+        <ul id="drawer-developers">
+          <li data-nested="false"><a aria-current="page" href="/docs/contracts">Contracts overview</a></li>
+          <li data-nested="true"><a href="/docs/contracts/registry">Registry</a></li>
+          <li data-nested="true"><a href="/docs/contracts/vault">Vault contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/recovery">Recovery vault contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/inbox">Inbox contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/agents">Agent launchpad</a></li>
+          <li data-nested="true"><a href="/docs/contracts/verifier">Verifier</a></li>
+          <li data-nested="true"><a href="/docs/developers/proof-format">Public proof format</a></li>
+          <li data-nested="true"><a href="/docs/developers/integration">Integration guide</a></li>
+          <li data-nested="true"><a href="/docs/login">Sign in with {{SHORT}}</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-security">Security<span aria-hidden="true">+</span></button>
+        <ul id="drawer-security" hidden="">
+          <li data-nested="false"><a href="/docs/security">Security model</a></li>
+          <li data-nested="true"><a href="/docs/security/threat-model">Threat model</a></li>
+          <li data-nested="true"><a href="/docs/security/limitations">Implementation limitations</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-resources">Resources<span aria-hidden="true">+</span></button>
+        <ul id="drawer-resources" hidden="">
+          <li data-nested="false"><a href="/docs/glossary">Glossary</a></li>
+          <li data-nested="false"><a href="/docs/faq">FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </dialog>
+  <dialog class="docs-dialog docs-search" aria-label="Search documentation">
+    <div class="docs-dialog-head"><label for="docs-query">Search documentation</label><button>Close</button></div>
+    <input id="docs-query" aria-controls="docs-search-results" placeholder="Search articles, functions or events" value="" />
+    <p class="docs-search-status" role="status">Search headings, article text and contract functions.</p>
+    <ul id="docs-search-results"></ul>
+  </dialog>
+  <aside class="docs-toc" aria-label="Page contents">
+    <nav aria-label="On this page" class="docs-toc-wide">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#the-contracts" aria-current="location">The contracts</a></li>
+        <li><a href="#deterministic-deployment">Deterministic deployment</a></li>
+        <li><a href="#addresses">Addresses</a></li>
+        <li><a href="#deployments">Deployments</a></li>
+        <li><a href="#log-index">Log index</a></li>
+        <li><a href="#calling-the-contracts">Calling the contracts</a></li>
+        <li><a href="#read-playground">Read playground</a></li>
+        <li><a href="#errors">Errors</a></li>
+        <li><a href="#gas">Gas</a></li>
+      </ul>
+    </nav>
+    <details class="docs-toc-small">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+        <ul>
+            <li><a href="#the-contracts" aria-current="location">The contracts</a></li>
+            <li><a href="#deterministic-deployment">Deterministic deployment</a></li>
+            <li><a href="#addresses">Addresses</a></li>
+            <li><a href="#deployments">Deployments</a></li>
+            <li><a href="#log-index">Log index</a></li>
+            <li><a href="#calling-the-contracts">Calling the contracts</a></li>
+            <li><a href="#read-playground">Read playground</a></li>
+            <li><a href="#errors">Errors</a></li>
+            <li><a href="#gas">Gas</a></li>
+        </ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="docs-content" class="docs-main" tabindex="-1">
+    <header class="docs-title">
+      <nav class="docs-breadcrumbs" aria-label="Breadcrumbs">
+        <a href="/docs">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Contracts overview</span>
+      </nav>
+      <h1>Contracts overview</h1>
+      <p>There is no HTTP API. Everything goes through six contracts on {{SCAN_NET}}.</p>
+    </header>
+    <section aria-labelledby="the-contracts" class="docs-section">
+      <div class="docs-heading"><h2 id="the-contracts">The contracts</h2><a class="docs-heading-anchor" href="#the-contracts" aria-label="Link to section: The contracts">#</a></div>
+      <div class="docs-table-wrap" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Contract</th><th scope="col">Role</th><th scope="col">Reference</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">MLDSA44Verifier</th><td>FIPS 204 ML-DSA-44 verification. Stateless.</td><td><a href="/docs/contracts/verifier">Verifier</a></td></tr>
+            <tr><th scope="row">QeywardRegistry</th><td>Identities, proofs of possession and attested transfers</td><td><a href="/docs/contracts/registry">Registry</a></td></tr>
+            <tr><th scope="row">QeywardVault</th><td>Custody keyed by identity</td><td><a href="/docs/contracts/vault">Vault contract</a></td></tr>
+            <tr><th scope="row">QeywardRecovery</th><td>Custody that moves only with two of three ML-DSA-44 keys</td><td><a href="/docs/contracts/recovery">Recovery vault contract</a></td></tr>
+            <tr><th scope="row">QeywardInbox</th><td>Post-quantum encrypted messages: ML-KEM-768 keys signed with ML-DSA-44, ciphertext carried in events</td><td><a href="/docs/contracts/inbox">Inbox contract</a></td></tr>
+            <tr><th scope="row">QeywardAgents</th><td>The agent launchpad: post-quantum agents, each with an ML-DSA-44 identity, its own token in its own Uniswap v4 pool, an optional creator tax, an on-chain picture and a signed log. Each launch creates an AgentToken, the agent's fixed-supply ERC-20. On {{SCAN_NET}} mainnet only.</td><td><a href="/docs/contracts/agents">Agent launchpad</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>No contract has an owner, an admin, an upgrade path or a protocol fee. (An agent's creator can set a tax on trades of that agent's token; it goes to the fee recipient the agent names.) The registry, the vault, the recovery vault and the inbox take the verifier address in their constructor and keep it as an immutable. The agent launchpad takes the verifier, the vault and Uniswap v4's pool manager the same way. The pool manager exists on {{SCAN_NET}} mainnet only, so the launchpad is for {{SCAN_NET}} mainnet only; the other five contracts work on {{SCAN_NET}}<!--if:testnet--> and on its testnet<!--endif:testnet--> alike.</p>
+      <p class="docs-note"><strong>Internal review.</strong> The contracts have had an internal review. The next step is an external audit.</p>
+    </section>
+    <section aria-labelledby="deterministic-deployment" class="docs-section">
+      <div class="docs-heading"><h2 id="deterministic-deployment">Deterministic deployment</h2><a class="docs-heading-anchor" href="#deterministic-deployment" aria-label="Link to section: Deterministic deployment">#</a></div>
+      <p>All six contracts are created through the deterministic deployment proxy, the standard CREATE2 factory, which exists on {{SCAN_NET}}<!--if:testnet--> and on its testnet<!--endif:testnet-->, with one fixed salt:</p>
+      <div class="docs-table-wrap" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Factory</th><td>The deterministic deployment proxy (<code>0x4e59…956c</code>)</td></tr>
+            <tr><th scope="row">Salt</th><td><code>keccak256("qeyward/v1")</code> = <code>0xf8a2ac321c4febf1fcea4ba50fb8862ac821f7ede73469092ce604746c65db3e</code>. The agent launchpad, a Uniswap v4 hook, must sit at an address whose lowest 14 bits are its hook flags (<code>0x20CC</code>), so it uses the first salt counting up from this one that gives such an address.</td></tr>
+            <tr><th scope="row">Address</th><td>The last 20 bytes of <code>keccak256(0xff ‖ factory ‖ salt ‖ keccak256(initCode))</code></td></tr>
+            <tr><th scope="row">Init code</th><td>The compiled bytecode. For the registry, the vault, the recovery vault and the inbox it is followed by the verifier address as a 32-byte constructor argument; for the agent launchpad, by the verifier, the vault and the pool manager addresses.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So the addresses depend only on the code. They are known before deployment, and the result is the same whoever pays: the account that pays the gas gains no rights over the contracts. The contracts are not deployed yet (see <a href="#deployments">Deployments</a>). The <a href="/deploy">deploy page</a> shows their status on the network you have chosen and sends the deployments in order: the verifier first, then the contracts that take its address. The site checks <code>eth_getCode</code> and turns the on-chain features on once the code exists.</p>
+    </section>
+    <section aria-labelledby="addresses" class="docs-section">
+      <div class="docs-heading"><h2 id="addresses">Addresses</h2><a class="docs-heading-anchor" href="#addresses" aria-label="Link to section: Addresses">#</a></div>
+      <p>The addresses this build expects, and whether code exists there now. They come from <code>src/lib/deployments.gen.json</code>, which the build writes.</p>
+      <div class="docs-panel docs-deployments">
+        <div class="docs-panel-head"><span>Addresses in this build</span><span class="docs-muted" data-net="">{{SCAN_NET}} · chain {{EVM_CHAIN_ID}}</span></div>
+        <div class="docs-table-wrap" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Contract</th><th scope="col">Address</th><th scope="col">Code on-chain</th></tr></thead>
+            <tbody>
+            <tr data-key="verifier"><th scope="row">MLDSA44Verifier</th><td><a href="{{EVM_EXPLORER}}/address/{{VERIFIER_ADDRESS}}" target="_blank" rel="noopener noreferrer" data-address=""><code>{{VERIFIER_ADDRESS}}</code></a></td><td data-state="">Checking…</td></tr>
+            <tr data-key="registry"><th scope="row">QeywardRegistry</th><td><a href="{{EVM_EXPLORER}}/address/{{REGISTRY_ADDRESS}}" target="_blank" rel="noopener noreferrer" data-address=""><code>{{REGISTRY_ADDRESS}}</code></a></td><td data-state="">Checking…</td></tr>
+            <tr data-key="vault"><th scope="row">QeywardVault</th><td><a href="{{EVM_EXPLORER}}/address/{{VAULT_ADDRESS}}" target="_blank" rel="noopener noreferrer" data-address=""><code>{{VAULT_ADDRESS}}</code></a></td><td data-state="">Checking…</td></tr>
+            <tr data-key="agents"><th scope="row">QeywardAgents</th><td><a href="{{EVM_EXPLORER}}/address/{{AGENTS_ADDRESS}}" target="_blank" rel="noopener noreferrer" data-address=""><code>{{AGENTS_ADDRESS}}</code></a></td><td data-state="">Checking…</td></tr>
+            <tr data-key="recovery"><th scope="row">QeywardRecovery</th><td><a href="{{EVM_EXPLORER}}/address/{{RECOVERY_ADDRESS}}" target="_blank" rel="noopener noreferrer" data-address=""><code>{{RECOVERY_ADDRESS}}</code></a></td><td data-state="">Checking…</td></tr>
+            <tr data-key="inbox"><th scope="row">QeywardInbox</th><td><a href="{{EVM_EXPLORER}}/address/{{INBOX_ADDRESS}}" target="_blank" rel="noopener noreferrer" data-address=""><code>{{INBOX_ADDRESS}}</code></a></td><td data-state="">Checking…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="deployments" class="docs-section">
+      <div class="docs-heading"><h2 id="deployments">Deployments</h2><a class="docs-heading-anchor" href="#deployments" aria-label="Link to section: Deployments">#</a></div>
+      <p>The contracts are not deployed yet. Their addresses are derived with CREATE2, so they are fixed by the code and are the same on {{SCAN_NET}}<!--if:testnet--> and on its testnet<!--endif:testnet-->. The agent launchpad is deployed on {{SCAN_NET}} mainnet only, because Uniswap v4's pool manager, which holds its pools, exists only there. Once a contract is deployed, its address is pinned in <code>contracts/deployments.json</code>, and the build stops if the code would move it.<!--if:repo--> The record of each deployment (block, transaction and source verification) is then published in <a href="{{REPO_URL}}/blob/main/contracts/DEPLOYMENTS.md" target="_blank" rel="noopener noreferrer">contracts/DEPLOYMENTS.md</a>.<!--endif:repo--></p>
+      <p>Reading events needs no deployment block: the contracts list the blocks that hold their events (see <a href="#log-index">Log index</a>).</p>
+    </section>
+    <section aria-labelledby="log-index" class="docs-section">
+      <div class="docs-heading"><h2 id="log-index">Log index</h2><a class="docs-heading-anchor" href="#log-index" aria-label="Link to section: Log index">#</a></div>
+      <p>{{SCAN_NET}}'s public RPC endpoints answer <code>eth_getLogs</code> for at most 100 blocks per query, and the chain makes about one block a second, so a browser cannot scan a contract's history in block ranges. The registry, the vault, the inbox and the agent launchpad therefore keep a log index, from the abstract contract <code>LogIndex</code>: for each value a reader looks their events up by, they record the blocks in which they logged an event with that value. A block is recorded once per key, however many events it holds under that key. The recovery vault keeps no index.</p>
+      <div class="docs-table-wrap" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Member</th><th scope="col">Selector</th><th scope="col">Returns</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>ALL_LOGS</code></th><td><code>0x52902ffe</code></td><td><code>keccak256("all")</code> = <code>0xeb1a5369c14e1a2a7ed7f81063c064723f30055377ba9544e263f7483a48749c</code>: the key of every block in which the registry or the vault logged any event</td></tr>
+            <tr><th scope="row"><code>logBlockCount(bytes32 key)</code></th><td><code>0x8e0bcada</code></td><td><code>uint256</code>: how many blocks are recorded under <code>key</code></td></tr>
+            <tr><th scope="row"><code>logBlocks(bytes32 key, uint256 start, uint256 count)</code></th><td><code>0x48f384b0</code></td><td><code>uint64[]</code>: up to <code>count</code> of those blocks, oldest first, from position <code>start</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>An address key is the address left-padded to 32 bytes, the same as its topic. An identity key is the identity's <code>bytes32</code>.</p>
+      <div class="docs-table-wrap" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Contract</th><th scope="col">Events</th><th scope="col">Recorded under</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">QeywardRegistry</th><td><code>IdentityRegistered</code>, <code>IdentityRevoked</code>, <code>ProofPublished</code></td><td>The wallet, the identity and <code>ALL_LOGS</code></td></tr>
+            <tr><th scope="row">QeywardRegistry</th><td><code>TransferAttested</code></td><td>The sending wallet, the recipient <code>to</code> and <code>ALL_LOGS</code></td></tr>
+            <tr><th scope="row">QeywardVault</th><td><code>Deposited</code></td><td>The identity, the sender and <code>ALL_LOGS</code></td></tr>
+            <tr><th scope="row">QeywardVault</th><td><code>Withdrawn</code></td><td>The identity, the recipient and <code>ALL_LOGS</code></td></tr>
+            <tr><th scope="row">QeywardInbox</th><td><code>Message</code></td><td>The recipient identity <code>to</code> and the sender's address. <code>KeyPublished</code> is not recorded.</td></tr>
+            <tr><th scope="row">QeywardAgents</th><td>Every event about agent <code>id</code> but its trades</td><td><code>bytes32(id)</code>; each <code>AgentPost</code> also under <code>POSTS</code></td></tr>
+            <tr><th scope="row">QeywardAgents</th><td><code>Trade</code></td><td><code>tradesKey(id)</code>. Nothing on the launchpad is recorded under <code>ALL_LOGS</code>. See <a href="/docs/contracts/agents#log-index">its log index</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>To read the newest events under a key: call <code>logBlockCount(key)</code> for <code>n</code>, then <code>logBlocks(key, n − k, k)</code> for the newest <code>k</code> blocks, then <code>eth_getLogs</code> for each block on its own, with <code>fromBlock</code> equal to <code>toBlock</code> and the event's topics, newest first. A block can also hold other events under other keys, so filter by topics. The site reads only the newest blocks under a key: 60 by default, up to 200 for messages, Verify and backups. The <a href="/docs/developers/integration#events">integration guide</a> has the code.</p>
+      <p>The registry and the vault also keep running totals, so statistics need no logs: <code>registrations</code>, <code>rotations</code>, <code>revocations</code>, <code>proofsPublished</code> and <code>transfersAttested</code> in the registry, <code>deposits</code> and <code>withdrawals</code> in the vault. The Stats page reads them, plus the newest 12 blocks under <code>ALL_LOGS</code> of each.</p>
+      <p>Recording a block costs gas, most of all the first record under a new key, which writes new storage. See <a href="#gas">Gas</a>.</p>
+    </section>
+    <section aria-labelledby="calling-the-contracts" class="docs-section">
+      <div class="docs-heading"><h2 id="calling-the-contracts">Calling the contracts</h2><a class="docs-heading-anchor" href="#calling-the-contracts" aria-label="Link to section: Calling the contracts">#</a></div>
+      <p>Use any EVM library, or raw JSON-RPC. The examples read <code>identityOf(wallet)</code>. The <a href="/docs/developers/integration">integration guide</a> covers writes, events and proof checks.</p>
+      <div class="docs-panel docs-code">
+        <div class="docs-panel-head docs-code-nav">
+          <div role="group" aria-label="Example language"><button type="button" aria-pressed="true">viem</button><button type="button" aria-pressed="false">ethers</button><button type="button" aria-pressed="false">JSON-RPC</button><button type="button" aria-pressed="false">ABI</button></div>
+          <button type="button" aria-live="polite">Copy</button>
+        </div>
+        <pre class="docs-pre" tabindex="0"><code><span class="docs-token-comment">// chain.js</span>
+<span class="docs-token-keyword">import</span> { createPublicClient, defineChain, http } <span class="docs-token-keyword">from</span> <span class="docs-token-string">&quot;viem&quot;</span>
+
+<span class="docs-token-keyword">export</span> <span class="docs-token-keyword">const</span> xLayer = defineChain({
+  id: {{EVM_CHAIN_ID}},
+  name: <span class="docs-token-string">&quot;{{SCAN_NET}}&quot;</span>,
+  nativeCurrency: { name: <span class="docs-token-string">&quot;OKB&quot;</span>, symbol: <span class="docs-token-string">&quot;OKB&quot;</span>, decimals: <span class="docs-token-number">18</span> },
+  rpcUrls: { default: { http: [<span class="docs-token-string">&quot;{{EVM_RPC}}&quot;</span>] } },
+  blockExplorers: { default: { name: <span class="docs-token-string">&quot;Explorer&quot;</span>, url: <span class="docs-token-string">&quot;{{EVM_EXPLORER}}&quot;</span> } },
+})
+
+<span class="docs-token-keyword">export</span> <span class="docs-token-keyword">const</span> client = createPublicClient({ chain: xLayer, transport: http() })
+<span class="docs-token-comment">// The same addresses on {{SCAN_NET}} and its testnet (CREATE2). See &quot;Addresses&quot; in the contracts overview.</span>
+<span class="docs-token-keyword">export</span> <span class="docs-token-keyword">const</span> REGISTRY = <span class="docs-token-string">&quot;{{REGISTRY_ADDRESS}}&quot;</span>
+<span class="docs-token-keyword">export</span> <span class="docs-token-keyword">const</span> VAULT = <span class="docs-token-string">&quot;{{VAULT_ADDRESS}}&quot;</span>
+
+<span class="docs-token-keyword">import</span> { parseAbi } <span class="docs-token-keyword">from</span> <span class="docs-token-string">&quot;viem&quot;</span>
+<span class="docs-token-keyword">import</span> { registryAbi } <span class="docs-token-keyword">from</span> <span class="docs-token-string">&quot;./abi.js&quot;</span>
+
+<span class="docs-token-keyword">const</span> registry = { address: REGISTRY, abi: parseAbi(registryAbi) }
+<span class="docs-token-keyword">const</span> [identity, registeredAt, nonce, proofCount] = <span class="docs-token-keyword">await</span> client.readContract({
+  ...registry, functionName: <span class="docs-token-string">&quot;identityOf&quot;</span>, args: [wallet],
+})
+<span class="docs-token-keyword">if</span> (BigInt(identity) === <span class="docs-token-number">0n</span>) console.log(<span class="docs-token-string">&quot;No identity registered&quot;</span>)
+<span class="docs-token-keyword">else</span> console.log(<span class="docs-token-string">&quot;qeyward:v1:ml-dsa-44:&quot;</span> + identity.slice(<span class="docs-token-number">2</span>), <span class="docs-token-string">&quot;nonce&quot;</span>, nonce, <span class="docs-token-string">&quot;proofs&quot;</span>, proofCount)</code></pre>
+        <template data-tab="ethers">// chain.js
+import { JsonRpcProvider } from &quot;ethers&quot;
+
+export const provider = new JsonRpcProvider(&quot;{{EVM_RPC}}&quot;, {{EVM_CHAIN_ID}}, { staticNetwork: true })
+// The same addresses on {{SCAN_NET}} and its testnet (CREATE2). See &quot;Addresses&quot; in the contracts overview.
+export const REGISTRY = &quot;{{REGISTRY_ADDRESS}}&quot;
+export const VAULT = &quot;{{VAULT_ADDRESS}}&quot;
+
+import { Contract } from &quot;ethers&quot;
+import { registryAbi } from &quot;./abi.js&quot;
+
+const registry = new Contract(REGISTRY, registryAbi, provider)
+const [identity, registeredAt, nonce, proofCount] = await registry.identityOf(wallet)
+if (BigInt(identity) === 0n) console.log(&quot;No identity registered&quot;)
+else console.log(&quot;qeyward:v1:ml-dsa-44:&quot; + identity.slice(2), &quot;nonce&quot;, nonce, &quot;proofs&quot;, proofCount)</template>
+        <template data-tab="JSON-RPC"># identityOf(address): selector 0xc6345626, then the wallet left-padded to 32 bytes
+curl -s {{EVM_RPC}} \
+  -H 'Content-Type: application/json' \
+  --data '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;eth_call&quot;,&quot;params&quot;:[{&quot;to&quot;:&quot;&lt;registry address&gt;&quot;,&quot;data&quot;:&quot;0xc63456260000000000000000000000001111111111111111111111111111111111111111&quot;},&quot;latest&quot;]}'
+
+# The result is four 32-byte words: identity, registeredAt, nonce, proofCount.</template>
+        <template data-tab="ABI">// abi.js: human-readable ABIs, accepted by viem (parseAbi) and ethers (new Contract)
+export const registryAbi = [
+  &quot;function register(bytes publicKey, bytes signature)&quot;,
+  &quot;function rotate(bytes publicKey, bytes signature, uint64 expiresAt, bytes currentSignature)&quot;,
+  &quot;function revoke(address wallet, uint64 expiresAt, bytes signature)&quot;,
+  &quot;function publishProof(address wallet, uint64 issuedAt, uint64 expiresAt, bytes signature) returns (uint256 nonce)&quot;,
+  &quot;function transfer(address to, uint64 expiresAt, bytes signature) payable&quot;,
+  &quot;function transferToken(address token, address to, uint256 amount, uint64 expiresAt, bytes signature)&quot;,
+  &quot;function identityOf(address wallet) view returns (bytes32 identity, uint64 registeredAt, uint256 nonce, uint256 proofCount)&quot;,
+  &quot;function publicKeyOf(address wallet) view returns (bytes)&quot;,
+  &quot;function walletOf(bytes32 identity) view returns (address)&quot;,
+  &quot;function nonces(address wallet) view returns (uint256)&quot;,
+  &quot;function transferCount(address wallet) view returns (uint256)&quot;,
+  &quot;function directorySize() view returns (uint256)&quot;,
+  &quot;function directory(uint256 start, uint256 count) view returns (address[] wallets, bytes32[] identities)&quot;,
+  &quot;function proofOf(address wallet, uint256 nonce) view returns ((uint256 nonce, bytes32 identity, bytes32 digest, uint64 issuedAt, uint64 expiresAt, uint64 publishedAt))&quot;,
+  &quot;function proofsOf(address wallet, uint256 start, uint256 count) view returns ((uint256 nonce, bytes32 identity, bytes32 digest, uint64 issuedAt, uint64 expiresAt, uint64 publishedAt)[])&quot;,
+  &quot;event IdentityRegistered(address indexed wallet, bytes32 indexed identity, bytes32 previous)&quot;,
+  &quot;event IdentityRevoked(address indexed wallet, bytes32 indexed identity)&quot;,
+  &quot;event ProofPublished(address indexed wallet, bytes32 indexed identity, uint256 nonce, bytes32 digest, bytes signature)&quot;,
+  &quot;event TransferAttested(address indexed wallet, address indexed to, address indexed asset, uint256 amount, uint256 nonce, bytes32 digest, bytes signature)&quot;,
+]
+
+export const vaultAbi = [
+  &quot;function deposit(bytes32 identity) payable&quot;,
+  &quot;function depositToken(bytes32 identity, address token, uint256 amount)&quot;,
+  &quot;function withdraw(bytes32 identity, address asset, address to, uint256 amount, uint64 expiresAt, bytes publicKey, bytes signature)&quot;,
+  &quot;function balanceOf(bytes32 identity, address asset) view returns (uint256)&quot;,
+  &quot;function nonceOf(bytes32 identity) view returns (uint256)&quot;,
+  &quot;function totalHeld(address asset) view returns (uint256)&quot;,
+  &quot;event Deposited(bytes32 indexed identity, address indexed asset, address indexed from, uint256 amount)&quot;,
+  &quot;event Withdrawn(bytes32 indexed identity, address indexed asset, address indexed to, uint256 amount, uint256 nonce, bytes32 digest)&quot;,
+]</template>
+      </div>
+    </section>
+    <section aria-labelledby="read-playground" class="docs-section">
+      <div class="docs-heading"><h2 id="read-playground">Read playground</h2><a class="docs-heading-anchor" href="#read-playground" aria-label="Link to section: Read playground">#</a></div>
+      <p>Build an <code>eth_call</code>, see the exact JSON-RPC request and send it to the public RPC. Reads cost nothing and need no wallet.</p>
+      <div class="docs-panel docs-playground">
+        <div class="docs-panel-head"><span>Read playground</span><span class="docs-muted">eth_call through the public RPC</span></div>
+        <form class="docs-widget-body" aria-busy="false">
+          <label>Function<select name="op">
+            <optgroup label="QeywardRegistry">
+              <option value="identityOf" selected="">identityOf(address wallet)</option>
+              <option value="publicKeyOf">publicKeyOf(address wallet)</option>
+              <option value="walletOf">walletOf(bytes32 identity)</option>
+              <option value="nonces">nonces(address wallet)</option>
+              <option value="proofOf">proofOf(address wallet, uint256 nonce)</option>
+              <option value="proofsOf">proofsOf(address wallet, 0, 10)</option>
+              <option value="directorySize">directorySize()</option>
+              <option value="directory">directory(0, 10)</option>
+            </optgroup>
+            <optgroup label="QeywardVault">
+              <option value="balanceOf">balanceOf(bytes32 identity, OKB)</option>
+              <option value="nonceOf">nonceOf(bytes32 identity)</option>
+              <option value="totalHeld">totalHeld(address asset)</option>
+            </optgroup>
+          </select></label>
+          <div class="docs-form-grid">
+            <label data-arg="">Wallet address<input name="arg" required="" maxlength="80" spellcheck="false" value="0x1111111111111111111111111111111111111111" /></label>
+            <label data-nonce="" hidden="">Nonce<input name="nonce" inputmode="numeric" maxlength="20" spellcheck="false" value="0" /></label>
+          </div>
+          <div class="docs-api-path"><span class="docs-method docs-method-get">eth_call</span> <code>identityOf(0x1111111111111111111111111111111111111111)</code></div>
+          <div class="docs-actions">
+            <button type="submit" class="docs-primary">Send request</button><button type="button" data-act="reset">Reset</button><button type="button" data-act="copy" aria-live="polite">Copy request</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section aria-labelledby="errors" class="docs-section">
+      <div class="docs-heading"><h2 id="errors">Errors</h2><a class="docs-heading-anchor" href="#errors" aria-label="Link to section: Errors">#</a></div>
+      <p>The contracts revert with custom errors. The first 4 bytes of the revert data name the error.</p>
+      <div class="docs-table-wrap" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Error</th><th scope="col">Selector</th><th scope="col">When</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>InvalidSignature()</code></th><td><code>0x8baa579f</code></td><td>The ML-DSA-44 signature does not verify, or a length is wrong. Registry and vault.</td></tr>
+            <tr><th scope="row"><code>NotRegistered()</code></th><td><code>0xaba47339</code></td><td>The wallet has no identity. Registry.</td></tr>
+            <tr><th scope="row"><code>AlreadyRegistered()</code></th><td><code>0x3a81d6fc</code></td><td><code>register()</code> on a wallet that already has an identity. Use <code>rotate()</code>. Registry.</td></tr>
+            <tr><th scope="row"><code>IdentityInUse()</code></th><td><code>0xf48973bc</code></td><td>The key is registered to another wallet. Registry.</td></tr>
+            <tr><th scope="row"><code>Expired()</code></th><td><code>0x203d82d8</code></td><td>The block time is after <code>expiresAt</code>. Registry and vault.</td></tr>
+            <tr><th scope="row"><code>BadWindow()</code></th><td><code>0x5419376a</code></td><td>The window is longer than one day, or <code>issuedAt</code> is invalid. Registry and vault.</td></tr>
+            <tr><th scope="row"><code>TransferFailed()</code></th><td><code>0x90b8ec18</code></td><td>The OKB or token transfer failed, or the token has no code. Registry and vault.</td></tr>
+            <tr><th scope="row"><code>WrongKey()</code></th><td><code>0x431e1648</code></td><td>The public key does not hash to the identity. Vault.</td></tr>
+            <tr><th scope="row"><code>InsufficientBalance()</code></th><td><code>0xf4d678b8</code></td><td>The vault holds less than the amount. Vault.</td></tr>
+            <tr><th scope="row"><code>ZeroAmount()</code></th><td><code>0x1f2a2005</code></td><td>The amount, or the amount received, is zero. Vault.</td></tr>
+            <tr><th scope="row"><code>Reentrancy()</code></th><td><code>0xab143c06</code></td><td>A token called back into the vault. Vault.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="gas" class="docs-section">
+      <div class="docs-heading"><h2 id="gas">Gas</h2><a class="docs-heading-anchor" href="#gas" aria-label="Link to section: Gas">#</a></div>
+      <div class="docs-table-wrap" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Action</th><th scope="col">Cost</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">One ML-DSA-44 verification</th><td>About 4.19 million</td></tr>
+            <tr><th scope="row"><code>register()</code></th><td>5,508,615: about 1.3 million for calldata and storing the key in 42 slots, plus one verification</td></tr>
+            <tr><th scope="row"><code>rotate()</code></th><td>8,845,817: two verifications, the new key's binding and the current key's approval</td></tr>
+            <tr><th scope="row"><code>revoke()</code></th><td>4,352,893</td></tr>
+            <tr><th scope="row"><code>publishProof()</code></th><td>4,556,141</td></tr>
+            <tr><th scope="row"><code>transfer()</code></th><td>4,526,234 (OKB) · 4,485,324 for <code>transferToken()</code></td></tr>
+            <tr><th scope="row"><code>withdraw()</code></th><td>4,405,175 (OKB) · 4,379,492 for a token</td></tr>
+            <tr><th scope="row"><code>deposit()</code></th><td>224,913 for a first OKB deposit: the first record under each new key in the log index writes new storage</td></tr>
+            <tr><th scope="row">Reads (<code>eth_call</code>)</th><td>Free</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are the <code>gasUsed</code> figures from <code>contracts/test/protocol.test.mjs --real</code>, on a local chain with the real verifier and the log index in place (December 30, 2026). A first record under a new key writes new storage, so the first call for a wallet or an identity costs more than later ones. Each run signs with new random keys, so the figures move by a few thousand gas from run to run. One <code>verify</code> over a 32-byte digest used 4,189,531 to 4,193,530 gas inside a <code>staticcall</code>; it varies a little with the key and message. Any change to the contracts changes these numbers, so rerun the test to check them.</p>
+      <p>An <code>eth_estimateGas</code> of one <code>verify()</code> call to the verifier gives about 4.27 million: an estimate also counts the transaction's base cost and its calldata. A wallet's estimate on {{SCAN_NET}} can differ from these figures, and gas is paid in OKB at the price of the day, so check your wallet's estimate before you send.</p>
+    </section>
+    <nav class="docs-pagination" aria-label="Continue reading">
+      <a href="/docs/cryptography/signed-digests"><span>← Previous</span><strong>Signed digests</strong></a><a href="/docs/contracts/registry"><span>Next →</span><strong>Registry</strong></a>
+    </nav>
+  </main>
+</div>

@@ -1,0 +1,18 @@
+{
+  "identity": "Qeyward Identity: Create an ML-DSA-44 key in your browser and link it to your wallet. Beside it, a line drawing titled Module lattice.",
+  "wallet": "Qeyward Wallet: Send OKB and tokens that move only if your ML-DSA-44 key signed the transfer. Beside it, a line drawing titled Signature gimbal.",
+  "vault": "Qeyward Vault: Deposits that only an ML-DSA-44 signature can withdraw. Beside it, a line drawing titled Custody layers.",
+  "scanner": "Qeyward Scanner: Inspect a wallet's public cryptographic exposure. Beside it, a line drawing titled Exposure radar.",
+  "verify": "Qeyward Verify: Prove you hold your key, or check any published proof. Beside it, a line drawing titled Identity commitment.",
+  "monitor": "Qeyward Quantum Monitor: Published estimates, standards and deadlines for the quantum threat to elliptic-curve signatures. Beside it, a line drawing titled Bloch sphere.",
+  "deploy": "Qeyward Deploy: Deploy the verifier, registry, vault, recovery vault, inbox and agent launchpad to their fixed addresses. No owner key. Beside it, a line drawing titled Contract account.",
+  "docs": "Qeyward Docs: How the keys, signed digests, contracts, proofs and Scanner work. Beside it, a line drawing titled Interference field.",
+  "stats": "Qeyward Stats: Registered wallets, proofs, attested transfers and vault activity, counted live from on-chain events. Beside it, a line drawing titled Module lattice.",
+  "integrity": "Qeyward Verify this site: The commit and the SHA-256 of every file this site serves. Check them in your browser, or rebuild and compare. Beside it, a line drawing titled Hash commitment.",
+  "start": "Qeyward First steps: Five steps on the testnet, from a new ML-DSA-44 identity to a vault deposit. Beside it, a line drawing titled Custody layers.",
+  "lab": "Qeyward Signature Lab: Make a throwaway ML-DSA-44 key, sign any text, and check it in your browser and on-chain. Beside it, a line drawing titled Identity commitment.",
+  "backup": "Qeyward Test your backup: Check that your encrypted backup opens and holds the registered key, before you need it. Beside it, a line drawing titled Custody layers.",
+  "agents": "Qeyward Agents: Post-quantum agents, each with its own key, a picture, a token in its own Uniswap v4 pool and a signed log. Beside it, a line drawing titled Module lattice.",
+  "agent": "Qeyward Agent: One post-quantum agent: its identity, its token's pool and its signed log. Beside it, a line drawing titled Identity commitment.",
+  "protection": "Qeyward Protection report: Which assets an ML-DSA-44 key guards for a wallet, and which only its ECDSA key does. Beside it, a line drawing titled Exposure radar."
+}

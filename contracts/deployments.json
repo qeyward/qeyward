@@ -1,0 +1,4 @@
+{
+  "about": "Addresses of the deployed contracts on each network (see DEPLOYMENTS.md), keyed by chain ID, with an optional \"blocks\" object giving each contract's deployment block. The build stops when the addresses it derives from contracts/out differ from these, so a change that would move the site to new contracts has to update this file in the same commit. Nothing is deployed on X Layer yet; each address is added here once its contract is deployed.",
+  "networks": {}
+}

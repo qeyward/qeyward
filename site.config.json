@@ -1,0 +1,59 @@
+{
+  "brand": "Qeyward",
+  "short": "Qeyward",
+  "handle": "qeyward",
+  "tagline": "Post-Quantum Security Infrastructure",
+  "chain": "X Layer",
+  "chainUrl": "https://web3.okx.com/xlayer",
+  "chainLogo": "",
+  "chainLogoDark": "",
+  "chainOwner": "OKX",
+  "url": "https://qeyward.com",
+  "repo": "https://github.com/qeyward/qeyward",
+  "x": "https://x.com/qeyward",
+  "telegram": "",
+  "evm": {
+    "name": "X Layer",
+    "chainId": 196,
+    "rpc": "https://rpc.xlayer.tech",
+    "explorer": "https://www.oklink.com/x-layer",
+    "currency": "OKB"
+  },
+  "testnet": {
+    "name": "X Layer Testnet",
+    "chainId": 1952,
+    "rpc": "https://testrpc.xlayer.tech",
+    "explorer": "https://www.oklink.com/x-layer-testnet",
+    "currency": "OKB",
+    "faucet": "https://web3.okx.com/xlayer/faucet"
+  },
+  "privy": {
+    "appId": "cmxhhm5ar00r70hl5e65byoph",
+    "clientId": "",
+    "loginMethods": ["wallet"]
+  },
+  "theme": {
+    "light": {
+      "page": "#f4efe6",
+      "surface": "#fbf8f2",
+      "ink": "#13233f",
+      "muted": "#566175",
+      "border": "#d8cdb9",
+      "signal": "#13233f"
+    },
+    "dark": {
+      "page": "#0b1628",
+      "surface": "#13223b",
+      "ink": "#eef1f6",
+      "muted": "#9ba7bc",
+      "border": "#273a5c",
+      "signal": "#ff7a4d"
+    }
+  },
+  "legal": {
+    "entity": "",
+    "email": "",
+    "jurisdiction": ""
+  },
+  "year": 2026
+}

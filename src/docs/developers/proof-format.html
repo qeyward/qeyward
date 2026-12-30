@@ -1,0 +1,264 @@
+<!--{"route":"/docs/developers/proof-format","title":"Public proof format · Docs | {{BRAND}}","description":"The version 1 proof file: its fields, the four checks that confirm a proof, the input the inspector accepts, and a test fixture anyone can rebuild.","css":["docs.css"],"js":["qeyward-core.js","docs.js"],"floating":true}-->
+<div class="docs-layout">
+  <a class="docs-skip" href="#docs-content">Skip to documentation content</a>
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <button class="docs-search-trigger"><span>Search docs</span><kbd>Ctrl K</kbd></button>
+    <nav aria-label="Documentation pages" class="docs-menu">
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-getting-started">Getting started<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-getting-started" hidden="">
+          <li data-nested="false"><a href="/docs">Introduction</a></li>
+          <li data-nested="false"><a href="/docs/quickstart">Quickstart</a></li>
+          <li data-nested="false"><a href="/docs/architecture">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-core-utilities">Core utilities<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-core-utilities" hidden="">
+          <li data-nested="false"><a href="/docs/identity">Identity</a></li>
+          <li data-nested="true"><a href="/docs/identity/key-management">Key management</a></li>
+          <li data-nested="true"><a href="/docs/identity/backup-recovery">Backup and recovery</a></li>
+          <li data-nested="false"><a href="/docs/wallet">Wallet</a></li>
+          <li data-nested="true"><a href="/docs/wallet/register">Register an identity</a></li>
+          <li data-nested="true"><a href="/docs/wallet/receive">Receive OKB and tokens</a></li>
+          <li data-nested="true"><a href="/docs/wallet/attested-transfers">Attested transfers</a></li>
+          <li data-nested="true"><a href="/docs/wallet/replace-revoke">Replace or revoke</a></li>
+          <li data-nested="false"><a href="/docs/scanner">Scanner</a></li>
+          <li data-nested="true"><a href="/docs/scanner/methodology">Scanner methodology</a></li>
+          <li data-nested="true"><a href="/docs/scanner/classification">Exposure classifications</a></li>
+          <li data-nested="false"><a href="/docs/verify">{{SHORT}} Verify</a></li>
+          <li data-nested="true"><a href="/docs/verify/proof-of-possession">Proof of possession</a></li>
+          <li data-nested="true"><a href="/docs/verify/public-proofs">Public proofs</a></li>
+          <li data-nested="false"><a href="/docs/vault">{{SHORT}} Vault</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-cryptography">Cryptography<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-cryptography" hidden="">
+          <li data-nested="true"><a href="/docs/cryptography/ml-dsa-44">ML-DSA-44</a></li>
+          <li data-nested="true"><a href="/docs/cryptography/identity-address">Identity address</a></li>
+          <li data-nested="true"><a href="/docs/cryptography/signed-digests">Signed digests</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="true" aria-controls="sidebar-developers">Developers<span aria-hidden="true">−</span></button>
+        <ul id="sidebar-developers">
+          <li data-nested="false"><a href="/docs/contracts">Contracts overview</a></li>
+          <li data-nested="true"><a href="/docs/contracts/registry">Registry</a></li>
+          <li data-nested="true"><a href="/docs/contracts/vault">Vault contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/recovery">Recovery vault contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/inbox">Inbox contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/agents">Agent launchpad</a></li>
+          <li data-nested="true"><a href="/docs/contracts/verifier">Verifier</a></li>
+          <li data-nested="true"><a aria-current="page" href="/docs/developers/proof-format">Public proof format</a></li>
+          <li data-nested="true"><a href="/docs/developers/integration">Integration guide</a></li>
+          <li data-nested="true"><a href="/docs/login">Sign in with {{SHORT}}</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-security">Security<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-security" hidden="">
+          <li data-nested="false"><a href="/docs/security">Security model</a></li>
+          <li data-nested="true"><a href="/docs/security/threat-model">Threat model</a></li>
+          <li data-nested="true"><a href="/docs/security/limitations">Implementation limitations</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="sidebar-resources">Resources<span aria-hidden="true">+</span></button>
+        <ul id="sidebar-resources" hidden="">
+          <li data-nested="false"><a href="/docs/glossary">Glossary</a></li>
+          <li data-nested="false"><a href="/docs/faq">FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="docs-mobile-bar"><button>Documentation menu</button><button>Search</button></div>
+  <dialog class="docs-dialog docs-drawer" aria-label="Documentation menu">
+    <div class="docs-dialog-head"><strong>Documentation</strong><button>Close</button></div>
+    <nav aria-label="Documentation pages" class="docs-menu">
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-getting-started">Getting started<span aria-hidden="true">+</span></button>
+        <ul id="drawer-getting-started" hidden="">
+          <li data-nested="false"><a href="/docs">Introduction</a></li>
+          <li data-nested="false"><a href="/docs/quickstart">Quickstart</a></li>
+          <li data-nested="false"><a href="/docs/architecture">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-core-utilities">Core utilities<span aria-hidden="true">+</span></button>
+        <ul id="drawer-core-utilities" hidden="">
+          <li data-nested="false"><a href="/docs/identity">Identity</a></li>
+          <li data-nested="true"><a href="/docs/identity/key-management">Key management</a></li>
+          <li data-nested="true"><a href="/docs/identity/backup-recovery">Backup and recovery</a></li>
+          <li data-nested="false"><a href="/docs/wallet">Wallet</a></li>
+          <li data-nested="true"><a href="/docs/wallet/register">Register an identity</a></li>
+          <li data-nested="true"><a href="/docs/wallet/receive">Receive OKB and tokens</a></li>
+          <li data-nested="true"><a href="/docs/wallet/attested-transfers">Attested transfers</a></li>
+          <li data-nested="true"><a href="/docs/wallet/replace-revoke">Replace or revoke</a></li>
+          <li data-nested="false"><a href="/docs/scanner">Scanner</a></li>
+          <li data-nested="true"><a href="/docs/scanner/methodology">Scanner methodology</a></li>
+          <li data-nested="true"><a href="/docs/scanner/classification">Exposure classifications</a></li>
+          <li data-nested="false"><a href="/docs/verify">{{SHORT}} Verify</a></li>
+          <li data-nested="true"><a href="/docs/verify/proof-of-possession">Proof of possession</a></li>
+          <li data-nested="true"><a href="/docs/verify/public-proofs">Public proofs</a></li>
+          <li data-nested="false"><a href="/docs/vault">{{SHORT}} Vault</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-cryptography">Cryptography<span aria-hidden="true">+</span></button>
+        <ul id="drawer-cryptography" hidden="">
+          <li data-nested="true"><a href="/docs/cryptography/ml-dsa-44">ML-DSA-44</a></li>
+          <li data-nested="true"><a href="/docs/cryptography/identity-address">Identity address</a></li>
+          <li data-nested="true"><a href="/docs/cryptography/signed-digests">Signed digests</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="true" aria-controls="drawer-developers">Developers<span aria-hidden="true">−</span></button>
+        <ul id="drawer-developers">
+          <li data-nested="false"><a href="/docs/contracts">Contracts overview</a></li>
+          <li data-nested="true"><a href="/docs/contracts/registry">Registry</a></li>
+          <li data-nested="true"><a href="/docs/contracts/vault">Vault contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/recovery">Recovery vault contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/inbox">Inbox contract</a></li>
+          <li data-nested="true"><a href="/docs/contracts/agents">Agent launchpad</a></li>
+          <li data-nested="true"><a href="/docs/contracts/verifier">Verifier</a></li>
+          <li data-nested="true"><a aria-current="page" href="/docs/developers/proof-format">Public proof format</a></li>
+          <li data-nested="true"><a href="/docs/developers/integration">Integration guide</a></li>
+          <li data-nested="true"><a href="/docs/login">Sign in with {{SHORT}}</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-security">Security<span aria-hidden="true">+</span></button>
+        <ul id="drawer-security" hidden="">
+          <li data-nested="false"><a href="/docs/security">Security model</a></li>
+          <li data-nested="true"><a href="/docs/security/threat-model">Threat model</a></li>
+          <li data-nested="true"><a href="/docs/security/limitations">Implementation limitations</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <button type="button" aria-expanded="false" aria-controls="drawer-resources">Resources<span aria-hidden="true">+</span></button>
+        <ul id="drawer-resources" hidden="">
+          <li data-nested="false"><a href="/docs/glossary">Glossary</a></li>
+          <li data-nested="false"><a href="/docs/faq">FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </dialog>
+  <dialog class="docs-dialog docs-search" aria-label="Search documentation">
+    <div class="docs-dialog-head"><label for="docs-query">Search documentation</label><button>Close</button></div>
+    <input id="docs-query" aria-controls="docs-search-results" placeholder="Search articles, functions or events" value="" />
+    <p class="docs-search-status" role="status">Search headings, article text and contract functions.</p>
+    <ul id="docs-search-results"></ul>
+  </dialog>
+  <aside class="docs-toc" aria-label="Page contents">
+    <nav aria-label="On this page" class="docs-toc-wide">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#inspect-a-public-proof" aria-current="location">Inspect a public proof</a></li>
+        <li><a href="#fields">Fields</a></li>
+        <li><a href="#checks">Checks</a></li>
+        <li><a href="#accepted-input">Accepted input</a></li>
+        <li><a href="#test-fixture">Test fixture</a></li>
+      </ul>
+    </nav>
+    <details class="docs-toc-small">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+        <ul>
+            <li><a href="#inspect-a-public-proof" aria-current="location">Inspect a public proof</a></li>
+            <li><a href="#fields">Fields</a></li>
+            <li><a href="#checks">Checks</a></li>
+            <li><a href="#accepted-input">Accepted input</a></li>
+            <li><a href="#test-fixture">Test fixture</a></li>
+        </ul>
+      </nav>
+    </details>
+  </aside>
+  <main id="docs-content" class="docs-main" tabindex="-1">
+    <header class="docs-title">
+      <nav class="docs-breadcrumbs" aria-label="Breadcrumbs">
+        <a href="/docs">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Public proof format</span>
+      </nav>
+      <h1>Public proof format</h1>
+      <p>The version 1 proof file and how to check it.</p>
+    </header>
+    <section aria-labelledby="inspect-a-public-proof" class="docs-section">
+      <div class="docs-heading"><h2 id="inspect-a-public-proof">Inspect a public proof</h2><a class="docs-heading-anchor" href="#inspect-a-public-proof" aria-label="Link to section: Inspect a public proof">#</a></div>
+      <p>The example is a test fixture. Its key comes from a seed of 32 bytes of <code>0x07</code>, and its wallet and registry are placeholder addresses. It was signed offline and never published. <strong>Verify proof</strong> runs checks 1 and 2 in your browser, then reads the chain if the file names this build's registry. You can also open your own proof file.</p>
+      <div class="docs-panel docs-inspector">
+        <div class="docs-panel-head"><span>Public proof inspector</span><span class="docs-muted">Unpublished test fixture</span></div>
+        <div class="docs-widget-body">
+          <div class="docs-actions">
+            <button type="button" data-act="open">Open JSON file</button><input type="file" hidden="" accept=".json,application/json" /><button type="button" data-act="reset">Reset fixture</button><button type="button" data-act="copy" aria-live="polite">Copy JSON</button>
+          </div>
+          <div class="docs-field-tabs" role="group" aria-label="Inspect proof fields">
+            <button type="button" aria-pressed="true" data-help="The identity address: the prefix and the SHA-256 commitment of the public key.">Identity</button><button type="button" aria-pressed="false" data-help="The 1,312-byte ML-DSA-44 public key in lowercase hex, 2,624 characters.">Public key</button><button type="button" aria-pressed="false" data-help="The fields of the Proof digest, in type-string order.">Challenge</button><button type="button" aria-pressed="false" data-help="keccak256 of the ABI-encoded type hash and fields. This is the 32-byte message that was signed.">Digest</button><button type="button" aria-pressed="false" data-help="The 2,420-byte ML-DSA-44 signature in lowercase hex, 4,840 characters.">Signature</button><button type="button" aria-pressed="false" data-help="The publishProof transaction, when the file includes it. It is optional and not signed.">Transaction</button>
+          </div>
+          <p aria-live="polite">The identity address: the prefix and the SHA-256 commitment of the public key.</p>
+          <pre class="docs-pre" tabindex="0"><code>qeyward:v1:ml-dsa-44:ac8683f71f14f60f05fa5cc525a477b52f087d1c5fe4222b294604bfdc02c153</code></pre>
+          <details class="docs-json-node" open=""><summary><span>Proof file</span> <small>Object · 11</small></summary><div><div class="docs-json-value"><span>version</span><code>1</code></div><div class="docs-json-value"><span>type</span><code>&quot;qeyward.proof&quot;</code></div><div class="docs-json-value"><span>chainId</span><code>196</code></div><div class="docs-json-value"><span>registry</span><code>&quot;0x2222222222222222222222222222222222222222&quot;</code></div><div class="docs-json-value"><span>wallet</span><code>&quot;0x1111111111111111111111111111111111111111&quot;</code></div><div class="docs-json-value"><span>identity</span><code>&quot;qeyward:v1:ml-dsa-44:ac8683f71f14f60f05fa5cc525a477b52f087d1c5fe4222b294604bfdc02c153&quot;</code></div><div class="docs-json-value"><span>nonce</span><code>&quot;0&quot;</code></div><div class="docs-json-value"><span>issuedAt</span><code>1765300000</code></div><div class="docs-json-value"><span>expiresAt</span><code>1765300300</code></div><div class="docs-json-value"><span>publicKey</span><code>&quot;224c619220720e1a170540ab01a770a466d3975ffe006bffc9c9aa18a7d165caaded4b21613ce8cfbf97f6d2c2d1560e1dae8eb89cc55addcee02b997fb9f4ccf7ea26bc9ffd8a17158f32e5da5597be2deeb0d0667547b6df36e24b7cd845df44d75ab8085f57b792932c466afcbdbfd16e3a272a8fd99fad9782b28fc210dc499a425f668b0204221fbe4883397e79818710d6add1822f71f53291e842677be80639a346302eee89c67246479e676609ec57e075a4c72d0f4f4e0fbcc35c26b893edc307c446cc06d02c61614ad137400e9b93e272734d98d407efd0cd2f2e4119749476f2fc81e5ad28027cdab005f667b1274c1b2e4e662be0814b097a4eff9fabc196928b2ecacf84db5ce8d910b0f50df75ca0ef5c838a5e1a87e12e5d01f2c6a74deff83265dbc2fba744aaad622e4784d4b6e29d5e477e47dfd11d4d30ba5bc4edbd312593a74bde5326b5a6abe87e36eb463872e1b6f8f7461975de613803b08da3469f2d41b23b3d97d23f3893191d99f7299e22f5c1c2b8138a7f3d9bbdc65d6ca894859399b5a5a75d6b8b44227f81f6ccbf8ca4f51d5435816f241ed3acfb817349ca7bc02ce1e70d12d9725f6f69ac04e023a11f96cb6c7d748f4d618a33a694c5b273b6f512832dd4deb452a393ea5ee0c25537361e78bade7894079d819597c30fe5b3e0cb750953840bf3cd3ea5d764748dade95383b743321ac2f211a7e4c7e363666712e0c4fdd90a0d522e62919cbd3c86124329cda46d01871b685c14ae119899e809549e0f0ef8fbf4d000cc1a988c3614477849ff4a042bed52357c98eb6ccbef7c4f5f11829878dbd5185ec5b935515a94aca02e006afcdd7004e729aaada294f02246f2c334a531f440a322d49b9f816a483d4d58d64192f5faf98719e2f81036c229e5644e780ff2ad90408599d8934312255ef0ce2baa2f4e0cc5600b436e7e7b26018236d934c7d28aeccc220f5c9d74fe68dee189ec922db22d5deefdd53896b68bc62dcc56d139abdfac12dc5dcb915972a9d9069070c6251e87310218082531b03cc1529fea52dd28a0b05680dab320d7fb46a2fcca5a7441faa90cd7e2467476b7f8867a3d8d845171aec90f2c5783cae573e52717c4f8deed31f9cf8937cfdaf4792a20c2b82a336607e887f004b2ff91f15af3e98b6552ac224ee08a2d2cea92f98fc90d547a7df7287325bbced147bc93c776651adb4bc0fcdbd83e61298d6796b59aa667005a6391b6876e153b4dcf7e2c73f9b280d0b4b64c3656bf1bdd73aeb02834e1631efa8a48003eda7eed0b6fff6d84183708abc552c1a5afd5136cfe378143299efec0ab5e36f30eade085b8b0e1cef0f2c06b4c899fe91b64c3f44d139fd88f687ae343ef58ff3ae21c32910a55a57e7d701393a964cd0671d08971425245117330ad9697f848a2539e05594572a30903a6ad12cf687628d16560d1fc8e837136f6278cae3725d4105f5cc330d513d3f0ed58d221dd1cae602834ee94649ff55455789c6f821bed82e699ff5a360d65ec2f2c77b4cc285a70953007089247b2937b9c7da3a7dc67de9e8f6517e57910389f6a449e42a42adb6eb46472ff7b18f036c03978c42f816f3302c2db7ec1923ba07aed1f93e0d06517901c3c2ac91ee60e4a1a4a67e554efa639c3c13027e8b7f5a7ce84acefdc3d75769d0a5626931cfb2bbcffba794cd588a662029a3735f7ded6784714e360a7c638c7495c888315ea4aa93ad919c7f88dd8f0477c5d15b6505774b06c37c9de0758a1b8b3ee2301be76cb8744c6ac123be21f7b1e694083b5eeb8cfa66b709747c3b9359621740981ede0046c2432c6f6&quot;</code></div><div class="docs-json-value"><span>signature</span><code>&quot;463940e1501a2d2e722a09f9ab818683edc1be66309c848b0351340d53f1de4f5ea77864f5ba2d1d7543c5c93f6d12564570e5bce47b4264e42f221886b53d1e2fea8ee96619b05066fe8375b7c8679d583693e5caf8e01084c07fc435c1c89f3cef29ccc04a693b5f847d1deaf5d48cd69e61f369c2a1f015f9c77baec6615de36ff7f964ce95ea5ca57f52e1ce61d2a15abef6ac21036e6e2948ecd4dbcb915b1ae142e1f9c10242c251eb21cfe0c7e3dc48b0d107a0c936e87750da93d06b96a287e625f13c0535a97f9852fc98bf2a3c200ff47394c483b04d61a3b8953930ac3f68930a6c564c82005ab17e917afe7cc5c13146f5a554d3417e93cabc774c92083731f317315e12802b86cffc74edaddb24f5a8ed40103fdaac7f1d67adaf6a45f60c0bc4da47d0716e3eddee936048677d617a4c30d52d0fbb42900b805333c62f4378eae17dc7657f2a1ad22bd43f6cade45e0552ad89fbe607813cf5e76053bb5d8aaad0cdab4a57293a7db17f61941e6631fbf540e670aafa29c1b4d3d2f9a42b061b153c4854d6ccb6f4f7cde21e02953b58cdf1c8cc52db88a525db0202028958d610b52243a05be571d57a2ef83c1c5c9f729fd692ab448c9b57872a3cf025c6557254b953ce5447685539c68a8938567fd74b685824fba98268efb5e5353567463e776262dbaa2f542dd169d2f47c72938a2b22c9c9db54a9c5b78137504b0ba809f99af370ac90ddbc2f4b5bac288f3361fde7fc186f627f1b2bf02827163d3d1238293ab7424fb8caabb1af04a9e04982666d559e94af631016319bfcad508493533c905ab5a733c4988e8bb83c7e6a9c6594b1c7b536a7b135be4ab55a5363cb2f03b7bf1df5d5b9a462ce15f63f3de42eeb8d587649402ca87e2988cce2611166049615dee13ac232406ecfd57afbdbf9af2cba0790d4cd2beb7f1787c18379aa8d7e8294a11d7ce480265e400c31e235b8ed87d9292e8d7102a3715211c5dbb8ab9dfafc9a228e7d3850893fbbba2cff7bc67e08ea148a81623b28be3ab5866bc1a7b2b75f7b01d1142bc9496ead3c32b2bf08d01389c95ee3c47a5fdd868caf71a5c42c8d58a089a0beb9a2cf2a6ef4773bce358350dca6f7cd53de893ec7a777ab586326785843c21fc02973ce359e08d4bb98bfa918660c9d6d0dc83f9f9a3a7c938e6676db0b757697f078e4eb4b11ffbb578b416d161fa25d1183ef8a596a64c95e3c2e03ce0431ea36ea1c3ae444921e01d2064c4445f29be5a7d02607a509e10d939aff6ca05dcc9f605504c81af49dc6e3f394832c524ee3c4e19daed03fc9df71a13baf9a6db7abe4d5e51906571295d262fd32d4c730b95b643b065790fd26554980d5c86fea0b868b3f708bee70358dfd9e5860060f249d4e7d1f90fd82226cfb58251c53192fe1a97528b86cf59c442d39a8296f0cf1a0bec97fb5db2258aa5efc95f9c9f5c7e09d654d574dfb744fd53950bbadbc84a445b3d707e8e1e86fdfb730e60d0d3dc58fc23e9c29d2cb3e97eec15020591639b623ad32ec23f1ef1908b0ee38788d9d53b76cd7fa9b0447958ba7d7c0ead1dc84b85c445cd0b8c8985a62dbd84c159b8a5bef991b814a907a94c21737bd063931b388a8eb3216c22d0a5ae348c34275aa42f88b334a3b80adc6eddad6e78a44733bbf78314d10f96001a3212ddd1f457fb7a1e92ee271ded9ab6d57336d1ab49679c786ffb78b71a7afa80b15cf40a173834bf3bb4b935c9d8ecf4b6cb0eec47f90d3f4fd480f369109a8cd521bfdee4bc6dba5d5faa6101ee9f93a499a1599597737254095786e9a975c74c9a5c5f5e3e304f5f43c64062c65408c356496a6ca4d18095095ce7cd6afab02f15a518b97517e9e220e0f5b68632bc2bd9590218726d4c63a12cd16ca0f4d58fa3ba1c4fb2eb90c648fbc27bc4bc483b2cb1de05c47ee0e38ae7a1d43084d41944f367999aedb29b82dd18b254b10104a22cda0835c3bcb4bbbd8814b600263f18b54945c160405bd802209296a88d19aaf16d184edaf822d0f21496092bac3d59bd54601b7f2a329361dd1d6f34bd40f56fdd687c9445706f695b0e5db5d87bf2b23bfbcf489e37fec8b0cd947c03710b6a48d67edb6a3d97fc8a5c401f8333eff891095194bb63ada67494ba8f049beed998aa2dd7ea72ce02d0b87cf17653370f59b1a13909a55b092ca4f1c2bfe2ea5b5499db07323f0c55af17804cc9860c773fead40b6e44ac4004a9cdc8a6707b32c5e92d007ddeb33f326720d77659aea504a155428ba4a16a2be197a1285b56ef0155adc3c64f09e093fd94cc578aacb93928525e7ceff1a5815c81baad8360e515c5c3f745783104fffc0e7df97aea6a31507917562101893946b905879246a12f7a731e254f063a5a2a897fbda499072afcbdb3670c8ca3307f3e15ed63e1e493a70ce76defc44bb670c5d4b7b9f162722cbb862f8f52b682dac91c27729e99fcf4dcfe8e4e78787094622ea9e61044c2da44eaed9cebcdc944e042ffbb5fff437bea5947c509de2d78f04d769a80a97914426c2f6d44c22c186f37380a36c677f58eb91efbc5c4c1c8fd9becf0fbfd520e2a86ed10f9c28db6ead6347fba2c0f1a0ec9c16297613c6ef85f0d05b45cf3332a0a5fdf6e2dafe815d27c538599741363c45f0764c46d694df1f5735ead6090ab95f7c2ada2763c132f011ed11dac4aeb1c884fdbddd3fe02dd19cd6d13b4303b5c07b5b1451925c028217fc91b58b905b4555e1544eecc33f7db810f16c6b4db12c039c7360166a81953a4558a5ae84e141a7ad58d00acd1d529dc897e415a947790ab72128b0ca5484100b3ec85622764b5825020e363e0c0b9b38471929a4509129b54e2478e5ac5a2792253dc2b198de4e534432262a8f71f1fb228c172ba9179eb2da722a5c234a04b2f423f7ba44a8cb13d0a84eae9e357dabfa48520151644f463523753c9c43b6c818499dc96c7fd94b3a1feff008813b06c866f2ba4abafdebad4442f60419d2d2318f8c98a9710f7b0bb76e0a99a81a9be6f49f0a1cca94bcf7db026e975022a9e283bf486d4cf26a3b06542d2cbd860b4da53effde7cabe0410579d4b0b232fd0999a696475729ff9c6ce5accbad9e6da58fcac71b9e801bfa2762383bb375f54d5441811cd0903fc4f124196f89174698d3d7204bb3a5be46d7c23a55b6d70cef175fa6265b268e0efa5c082f2af0a968738287a6353c1f26d42a7d3d26f463917b9d2aba61e919669b93b1697de801ffc8177fe291745f98046aa8b840437f9ea2abb0b6bcbd071723304045616b78989ba3e1f6f7030611171c20212b4348587e9599dddfe3ecfa3f434a5b6d6e97b2b6cad7f8fd00000000000000000000000000000000000000000000000a192c39&quot;</code></div></div></details>
+          <button type="button" class="docs-primary">Verify proof</button>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="fields" class="docs-section">
+      <div class="docs-heading"><h2 id="fields">Fields</h2><a class="docs-heading-anchor" href="#fields" aria-label="Link to section: Fields">#</a></div>
+      <div class="docs-table-wrap" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>version</code></th><td>number</td><td><code>1</code></td></tr>
+            <tr><th scope="row"><code>type</code></th><td>string</td><td><code>"qeyward.proof"</code></td></tr>
+            <tr><th scope="row"><code>chainId</code></th><td>number</td><td><code>{{EVM_CHAIN_ID}}</code></td></tr>
+            <tr><th scope="row"><code>registry</code></th><td>string</td><td>The registry address, lowercase <code>0x</code> hex</td></tr>
+            <tr><th scope="row"><code>wallet</code></th><td>string</td><td>The wallet address, lowercase <code>0x</code> hex</td></tr>
+            <tr><th scope="row"><code>identity</code></th><td>string</td><td>The identity address, <code>qeyward:v1:ml-dsa-44:</code> and 64 hex digits</td></tr>
+            <tr><th scope="row"><code>nonce</code></th><td>string</td><td>Decimal registry nonce used by the proof</td></tr>
+            <tr><th scope="row"><code>issuedAt</code>, <code>expiresAt</code></th><td>number</td><td>Unix seconds</td></tr>
+            <tr><th scope="row"><code>publicKey</code></th><td>string</td><td>1,312 bytes as 2,624 lowercase hex characters, no <code>0x</code></td></tr>
+            <tr><th scope="row"><code>signature</code></th><td>string</td><td>2,420 bytes as 4,840 lowercase hex characters, no <code>0x</code></td></tr>
+            <tr><th scope="row"><code>transaction</code></th><td>string, optional</td><td>The <code>publishProof</code> transaction hash</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="checks" class="docs-section">
+      <div class="docs-heading"><h2 id="checks">Checks</h2><a class="docs-heading-anchor" href="#checks" aria-label="Link to section: Checks">#</a></div>
+      <ol>
+        <li>The commitment of <code>publicKey</code> equals <code>identity</code>.</li>
+        <li>The ML-DSA-44 signature verifies over the Proof digest of the file's fields.</li>
+        <li>On the named chain and registry, <code>proofOf(wallet, nonce)</code> returns a record with the same digest. Its <code>publishedAt</code> is the block time.</li>
+        <li><code>identityOf(wallet)</code> still names this identity. Revocation does not invalidate a historical proof.</li>
+      </ol>
+      <p>Code for each check is in the <a href="/docs/developers/integration#verify-a-proof-file">integration guide</a>.</p>
+    </section>
+    <section aria-labelledby="accepted-input" class="docs-section">
+      <div class="docs-heading"><h2 id="accepted-input">Accepted input</h2><a class="docs-heading-anchor" href="#accepted-input" aria-label="Link to section: Accepted input">#</a></div>
+      <p>A proof file is about 7.7 KB. The inspector reads files up to 16 KiB and refuses any file that contains a field named like a secret, such as <code>ciphertext</code>, <code>seed</code>, <code>secretKey</code> or <code>passphrase</code>. A backup file is not a proof.</p>
+    </section>
+    <section aria-labelledby="test-fixture" class="docs-section">
+      <div class="docs-heading"><h2 id="test-fixture">Test fixture</h2><a class="docs-heading-anchor" href="#test-fixture" aria-label="Link to section: Test fixture">#</a></div>
+      <div class="docs-table-wrap" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Seed</th><td>32 bytes of <code>0x07</code></td></tr>
+            <tr><th scope="row">Identity</th><td><code>qeyward:v1:ml-dsa-44:ac8683f71f14f60f05fa5cc525a477b52f087d1c5fe4222b294604bfdc02c153</code></td></tr>
+            <tr><th scope="row">Wallet</th><td><code>0x1111111111111111111111111111111111111111</code> (placeholder)</td></tr>
+            <tr><th scope="row">Registry</th><td><code>0x2222222222222222222222222222222222222222</code> (placeholder)</td></tr>
+            <tr><th scope="row">Proof digest</th><td><code>0x1bf8b8125b6044def08535beee71f48aa5f21b63f9122f93e011d7ed684a0f69</code></td></tr>
+            <tr><th scope="row">Signing</th><td>Deterministic for this fixture, <code>ml_dsa44.sign(digest, secretKey, { extraEntropy: false })</code>, so anyone can reproduce it. The site signs in hedged mode (the default), and both verify the same way.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Anyone can rebuild it with an ML-DSA-44 implementation that can sign deterministically. Because the seed is public, the fixture key proves nothing about anyone.</p>
+    </section>
+    <nav class="docs-pagination" aria-label="Continue reading">
+      <a href="/docs/contracts/verifier"><span>← Previous</span><strong>Verifier</strong></a><a href="/docs/developers/integration"><span>Next →</span><strong>Integration guide</strong></a>
+    </nav>
+  </main>
+</div>

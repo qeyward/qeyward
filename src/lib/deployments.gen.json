@@ -1,0 +1,40 @@
+{
+  "chainId": 196,
+  "factory": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+  "salt": "0xf8a2ac321c4febf1fcea4ba50fb8862ac821f7ede73469092ce604746c65db3e",
+  "contracts": {
+    "verifier": {
+      "address": "0x7d200d46aac63204f1044e14cf98b2222e42dcc0",
+      "name": "ML-DSA-44 verifier",
+      "contract": "MLDSA44Verifier"
+    },
+    "registry": {
+      "address": "0xe9c528428cf6ed85d77ef984eff32aa1e3f9b857",
+      "name": "Identity registry",
+      "contract": "QeywardRegistry"
+    },
+    "vault": {
+      "address": "0xca2121e2173e116c0951d74d4d00140b0742db73",
+      "name": "Vault",
+      "contract": "QeywardVault"
+    },
+    "agents": {
+      "address": "0x406c2889c2d36c148e3faf4d24825401521560cc",
+      "name": "Agent launchpad",
+      "contract": "QeywardAgents",
+      "mainnetOnly": true,
+      "poolManager": "0x360e68faccca8ca495c1b759fd9eee466db9fb32"
+    },
+    "recovery": {
+      "address": "0x674bb122836cf132a3926ccba5237857b652a589",
+      "name": "Recovery vault",
+      "contract": "QeywardRecovery"
+    },
+    "inbox": {
+      "address": "0xa6fb89b7d6adbe72636a08f941e0c4b82087253a",
+      "name": "Inbox",
+      "contract": "QeywardInbox"
+    }
+  },
+  "blocks": {}
+}

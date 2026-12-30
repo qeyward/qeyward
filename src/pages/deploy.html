@@ -1,0 +1,60 @@
+<!--{"route": "/deploy", "title": "Contracts and deployment status | {{BRAND}}", "description": "The six {{SHORT}} contracts and their deployment status on {{SCAN_NET}}: addresses fixed by CREATE2, the same on mainnet and testnet, with no owner or admin key.", "css": ["deploy.css"], "js": ["deploy-data.js", "qeyward-core.js", "deploy.js"], "floating": true}-->
+<main class="deploy-page" id="main">
+  <header class="deploy-head">
+    <p class="pq-eyebrow"><i></i>Contracts on <span data-network-name>{{SCAN_NET}}</span></p>
+    <h1>Contracts and deployment status</h1>
+    <p>
+      {{BRAND}} has six contracts: the ML-DSA-44 verifier, the identity registry, the vault, the 2-of-3 recovery vault, the inbox for encrypted messages and the
+      <a href="/agents">agent launchpad</a>. <strong>They are not deployed yet.</strong> The owner deploys them from this page with a wallet that holds OKB for
+      gas. None of them has an owner, an admin key or an upgrade path once deployed.
+    </p>
+    <p>
+      The verifier, the registry, the vault, the recovery vault and the inbox are for {{SCAN_NET}} mainnet and its testnet. The agent launchpad gives each
+      agent’s token its own pool in the Uniswap v4 pool manager on {{SCAN_NET}} mainnet, which does not exist on the testnet, so the launchpad is for
+      mainnet only. As the pool’s hook, its address must end in its hook flags, so it has a salt of its own, shown with it below.<!--if:repo--> Once the
+      contracts are deployed, their addresses are pinned in
+      <a href="{{REPO_URL}}/blob/main/contracts/deployments.json" target="_blank" rel="noopener noreferrer"><code>contracts/deployments.json</code></a>.<!--endif:repo-->
+    </p>
+    <p>
+      Each contract is deployed with CREATE2 through the standard deterministic deployment proxy. Its address depends only on its code, the proxy and a fixed
+      salt, so it is known before deployment, it is the same on mainnet and testnet, and anyone who sends the same code gets the same contract. The status below
+      is read from the network you are on.
+    </p>
+  </header>
+
+  <section class="deploy-list" aria-labelledby="deploy-list-title">
+    <div class="deploy-list-head">
+      <h2 id="deploy-list-title">Status</h2>
+      <span class="deploy-net" data-deploy="net">Reading {{SCAN_NET}}…</span>
+    </div>
+    <!--if:testnet--><div class="deploy-network">
+      {{NETWORK_SWITCH}}
+      <p>Try the contracts on the testnet first: its OKB has no value. The addresses are the same on both networks.</p>
+    </div><!--endif:testnet-->
+    <ol class="deploy-items" data-deploy="items"><li class="deploy-empty">Loading…</li></ol>
+    <p class="deploy-message" data-deploy="message" role="status"></p>
+  </section>
+
+  <section class="deploy-notes" aria-labelledby="deploy-notes-title">
+    <h2 id="deploy-notes-title">Checking the contracts</h2>
+    <ul>
+      <li>The contracts have had internal reviews; the next step is an external audit. Deposit only what you can afford to lose.</li>
+      <li>
+        To check the code yourself: compile <!--if:repo--><a href="{{REPO_URL}}/tree/main/contracts/src" target="_blank" rel="noopener noreferrer"><code>contracts/src</code></a><!--else:repo--><code>contracts/src</code><!--endif:repo--> with the settings shown (or run <code>npm run contracts</code>), then compare the init code hash. The full specification is in
+        the <a href="/docs">documentation</a>.
+      </li>
+      <li>Once the contracts are deployed, the source of each one is verified on OKLink, the {{SCAN_NET}} explorer, and on Sourcify.</li>
+      <li>What happens on the contracts once they are deployed (registrations, proofs, attested transfers, vault deposits and withdrawals) is counted live on the <a href="/stats">stats page</a>.</li>
+      <li>The site itself can be checked too: <a href="/integrity">Verify this site</a> lists the commit it was built from and the SHA-256 of every file it serves.</li>
+    </ul>
+    <dl class="deploy-facts" data-deploy="facts"></dl>
+    <details class="deploy-howto">
+      <summary>Deploying on a network where the contracts are missing</summary>
+      <p>Anyone can deploy the contracts, and the result is the same whoever pays. The site switches its on-chain features on as soon as the code is there.</p>
+      <ul>
+        <li>Deploy the verifier first. The registry, the vault, the recovery vault and the inbox point at its address, so their buttons wait for it. The agent launchpad points at the verifier and the vault, so it waits for both, and it also needs the Uniswap v4 pool manager, which is on {{SCAN_NET}} mainnet only.</li>
+        <li>Your wallet pays the network fee. The estimated fee shown with each contract comes from the network right now.</li>
+      </ul>
+    </details>
+  </section>
+</main>

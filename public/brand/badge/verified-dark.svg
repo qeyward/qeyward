@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="36" viewBox="0 0 196 36" role="img" aria-labelledby="qw-badge-title">
+  <title id="qw-badge-title">Verified with Qeyward: this wallet has a registered ML-DSA-44 key. Open the link to check it on the Scanner.</title>
+  <rect x=".5" y=".5" width="195" height="35" rx="5" fill="#0b1628" stroke="#f4efe6" stroke-opacity=".22"/>
+  <rect x="4" y="4" width="28" height="28" rx="4.5" fill="#13233f"/>
+  <g transform="translate(4 4) translate(14.0 14.0) scale(0.1718) translate(-58.45 -63.9)"><circle cx="52" cy="52" r="33" fill="none" stroke="#f4efe6" stroke-width="15"/><g transform="rotate(45 52 52)" fill="#ff5b24"><rect x="80" y="44.5" width="40" height="15"/><rect x="99" y="59" width="8" height="11"/><rect x="111" y="59" width="9" height="16"/></g></g>
+  <text x="41" y="16.2" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="600" fill="#f4efe6" textLength="144" lengthAdjust="spacingAndGlyphs">Verified with Qeyward</text>
+  <text x="41" y="28.6" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" fill="#9ba7bc" textLength="124" lengthAdjust="spacingAndGlyphs">Registered ML-DSA-44 key</text>
+</svg>

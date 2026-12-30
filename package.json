@@ -1,0 +1,65 @@
+{
+  "name": "qeyward",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Post-quantum security infrastructure for X Layer \u2014 static site, ML-DSA-44 in the browser, Solidity registry and vault.",
+  "homepage": "https://qeyward.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qeyward/qeyward.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qeyward/qeyward/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "node build.mjs && node scripts/serve.mjs",
+    "export": "node build.mjs --no-privy && node scripts/export.mjs",
+    "contracts": "node contracts/compile.mjs",
+    "test:contracts": "node contracts/test/protocol.test.mjs",
+    "test:adversarial": "node contracts/test/adversarial.test.mjs",
+    "test:recovery": "node contracts/test/recovery.test.mjs",
+    "test:inbox": "node contracts/test/inbox.test.mjs",
+    "test:agents": "node contracts/test/agents.test.mjs",
+    "test:agent-kit": "node scripts/e2e/agent-kit.mjs",
+    "e2e:agents": "node scripts/e2e/agents.cjs",
+    "e2e:identity": "node scripts/e2e/identity.cjs",
+    "e2e:wallet": "node scripts/e2e/wallet-verify.cjs",
+    "e2e:feed": "node scripts/e2e/feed.cjs",
+    "e2e:login": "node scripts/e2e/login.cjs",
+    "e2e:vault": "node scripts/e2e/vault.cjs",
+    "e2e:recovery": "node scripts/e2e/recovery.cjs",
+    "e2e:messages": "node scripts/e2e/messages.cjs",
+    "e2e:signer": "node scripts/e2e/signer.cjs",
+    "e2e:deploy": "node scripts/e2e/deploy.cjs",
+    "agent": "node tools/agent-kit/qeyward-agent.mjs",
+    "chain": "node scripts/dev-chain.mjs",
+    "test:mldsa": "node contracts/test/mldsa.test.mjs",
+    "test:acvp": "node contracts/test/acvp.test.mjs",
+    "check": "node scripts/check-site.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "test:smoke": "node scripts/e2e/smoke.cjs",
+    "test": "npm run test:contracts && npm run test:adversarial && npm run test:recovery && npm run test:inbox && npm run test:agents"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.0",
+    "@privy-io/react-auth": "^3.53.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "viem": "^2.58.10"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "solc": "^0.8.39"
+  },
+  "overrides": {
+    "tmp": "^0.2.7",
+    "viem": "$viem"
+  }
+}

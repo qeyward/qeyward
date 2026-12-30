@@ -1,0 +1,260 @@
+<!--{"route": "/monitor", "title": "Quantum Monitor | {{BRAND}}", "description": "Published estimates, standards and deadlines for the quantum threat to elliptic-curve signatures, with a dated log of what changed and its sources.", "css": ["scenes.css", "monitor.css"], "js": ["scene3d.js"], "floating": true}-->
+<main class="monitor-page" id="main">
+  <section class="monitor-hero" aria-labelledby="monitor-title">
+    <div class="monitor-hero-copy">
+      <p class="pq-eyebrow"><i></i>Reference indicators · Sources checked December 17, 2026</p>
+      <h1 id="monitor-title">Quantum Monitor</h1>
+      <p class="monitor-lead">
+        How close is a quantum computer to forging the elliptic-curve signatures that protect today’s wallets? Follow the published estimates, the standards and the deadlines for moving to post-quantum signatures.
+      </p>
+      <div class="pq-actions">
+        <a class="pq-button" href="/scanner">Scan a wallet <span>→</span></a>
+        <a class="pq-button ghost" href="/docs/security/threat-model">Threat model <span>→</span></a>
+      </div>
+      <dl class="scene-facts">
+        <div><dt>Threat</dt><dd>Shor’s algorithm</dd></div>
+        <div><dt>Exposed</dt><dd>ECDSA · Ed25519 · RSA</dd></div>
+        <div><dt>Replacement</dt><dd>ML-DSA · FIPS 204</dd></div>
+      </dl>
+    </div>
+    <figure class="scene monitor-field" data-scene="field" aria-label="Animated interference field from three wave sources">
+      <figcaption class="scene-bar"><span><i></i>Interference field</span><span data-readout>t 0.0 s · 3 sources</span></figcaption>
+      <div class="scene-stage"></div>
+      <div class="scene-caption"><span>Amplitudes add where crests meet</span><span>Superposition</span></div>
+    </figure>
+  </section>
+
+  <section class="pq-explain" aria-labelledby="monitor-indicators">
+    <div class="pq-explain-head">
+      <div>
+        <p class="pq-eyebrow"><i></i>Indicators</p>
+        <h2 id="monitor-indicators">Published estimates and deadlines</h2>
+      </div>
+      <p>Figures from published research and NIST publications, each linked to its source. They are estimates and planned dates, not live measurements of any machine.</p>
+    </div>
+    <div class="monitor-cards">
+      <article>
+        <p class="monitor-card-label">Elliptic-curve discrete log · 256-bit</p>
+        <p class="monitor-card-value">&lt; 1,200 <small>logical qubits · was 2,330 in 2017</small></p>
+        <p>
+          A 2026 estimate for secp256k1, the curve behind Ethereum-style wallets: under 1,200 logical qubits and under 90 million Toffoli gates. A
+          peer-reviewed paper reaches 1,193 qubits by another route.
+        </p>
+        <a href="https://arxiv.org/abs/2603.28846" rel="noopener" target="_blank">Babbush et al. · 2026 preprint ↗</a>
+        <a href="https://eprint.iacr.org/2026/280" rel="noopener" target="_blank">Chevignard, Fouque &amp; Schrottenloher · EUROCRYPT 2026 ↗</a>
+      </article>
+      <article>
+        <p class="monitor-card-label">RSA-2048 in under a week</p>
+        <p class="monitor-card-value">&lt; 1M <small>noisy qubits</small></p>
+        <p>A 2025 estimate that cuts the hardware needed by about 20× compared with the 2019 estimate of 20 million noisy qubits.</p>
+        <a href="https://arxiv.org/abs/2505.15917" rel="noopener" target="_blank">Gidney · 2025 ↗</a>
+      </article>
+      <article>
+        <p class="monitor-card-label">First post-quantum standards</p>
+        <p class="monitor-card-value">Aug 2024 <small>FIPS 203 · 204 · 205</small></p>
+        <p>NIST published ML-KEM, ML-DSA and SLH-DSA. {{BRAND}} signs with ML-DSA-44 from FIPS 204.</p>
+        <a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener" target="_blank">NIST FIPS 204 ↗</a>
+      </article>
+      <article>
+        <p class="monitor-card-label">NIST transition plan · final</p>
+        <p class="monitor-card-value">2030 · 2035 <small>deprecated · disallowed</small></p>
+        <p>
+          The final plan of October 2026 deprecates every quantum-vulnerable signature algorithm, ECDSA and EdDSA among them, after 2030 and disallows them
+          after 2035. The 2024 draft had deprecated only the weakest after 2030.
+        </p>
+        <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener" target="_blank">NIST IR 8547, final ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="pq-explain" aria-labelledby="monitor-log">
+    <div class="pq-explain-head">
+      <div>
+        <p class="pq-eyebrow"><i></i>Log</p>
+        <h2 id="monitor-log">What changed, with sources</h2>
+      </div>
+      <p>Standards, policy and research since the first post-quantum standards, newest first. Each line links the publication itself. Preprints are marked: they have not been peer-reviewed.</p>
+    </div>
+    <ol class="monitor-log">
+      <li>
+        <time datetime="2026-10">Oct 2026</time>
+        <div>
+          <h3>NIST finalizes its transition plan</h3>
+          <p>All quantum-vulnerable signature algorithms are deprecated after 2030 and disallowed under NIST standards and guidelines after 2035.</p>
+          <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener" target="_blank">NIST IR 8547 ↗</a>
+        </div>
+        <span>Standard</span>
+      </li>
+      <li>
+        <time datetime="2026-07-15">Jul 2026</time>
+        <div>
+          <h3>835 logical qubits for a 256-bit curve</h3>
+          <p>A more space-efficient point addition brings the estimate for a 256-bit prime-field curve to 835 logical qubits.</p>
+          <a href="https://arxiv.org/abs/2607.13816" rel="noopener" target="_blank">Luo et al. · arXiv 2607.13816 ↗</a>
+        </div>
+        <span>Preprint</span>
+      </li>
+      <li>
+        <time datetime="2026-05-14">May 2026</time>
+        <div>
+          <h3>Nine more signature schemes reach round 3</h3>
+          <p>NIST’s search for additional post-quantum signatures, beside ML-DSA and SLH-DSA, advances FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign and UOV.</p>
+          <a href="https://csrc.nist.gov/News/2026/nist-advances-9-candidates-to-the-3rd-round-of-pqc" rel="noopener" target="_blank">NIST announcement ↗</a>
+        </div>
+        <span>Standard</span>
+      </li>
+      <li>
+        <time datetime="2026-03-30">Mar 2026</time>
+        <div>
+          <h3>secp256k1 with fewer than 1,200 logical qubits</h3>
+          <p>
+            Researchers at Google and co-authors estimate Shor’s algorithm on the curve used by Ethereum-style wallets at under 1,200 logical
+            qubits and 90 million Toffoli gates. The circuits are withheld; a zero-knowledge proof backs the result instead.
+          </p>
+          <a href="https://arxiv.org/abs/2603.28846" rel="noopener" target="_blank">Babbush et al. · arXiv 2603.28846 ↗</a>
+        </div>
+        <span>Preprint</span>
+      </li>
+      <li>
+        <time datetime="2026-02">Feb 2026</time>
+        <div>
+          <h3>1,193 qubits, peer-reviewed</h3>
+          <p>A EUROCRYPT 2026 paper lowers the qubit count for a 256-bit elliptic-curve discrete log to 1,193, at the cost of more gates and 22 independent runs.</p>
+          <a href="https://eprint.iacr.org/2026/280" rel="noopener" target="_blank">Chevignard, Fouque &amp; Schrottenloher ↗</a>
+        </div>
+        <span>Research</span>
+      </li>
+      <li>
+        <time datetime="2025-06-23">Jun 2025</time>
+        <div>
+          <h3>The EU sets a coordinated roadmap</h3>
+          <p>Member states start national transition plans by the end of 2026, move high-risk uses by the end of 2030 and as many systems as feasible by 2035.</p>
+          <a href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography" rel="noopener" target="_blank">European Commission ↗</a>
+        </div>
+        <span>Policy</span>
+      </li>
+      <li>
+        <time datetime="2025-03-20">Mar 2025</time>
+        <div>
+          <h3>The UK sets migration milestones</h3>
+          <p>The NCSC asks organisations to finish discovery by 2028, their highest-priority migrations by 2031 and the whole move to post-quantum cryptography by 2035.</p>
+          <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" rel="noopener" target="_blank">NCSC guidance ↗</a>
+        </div>
+        <span>Policy</span>
+      </li>
+      <li>
+        <time datetime="2025-03-11">Mar 2025</time>
+        <div>
+          <h3>NIST selects HQC as a backup to ML-KEM</h3>
+          <p>A fifth algorithm, built on different mathematics, for key establishment in case ML-KEM is ever broken. A standard for it is being written.</p>
+          <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener" target="_blank">NIST announcement ↗</a>
+        </div>
+        <span>Standard</span>
+      </li>
+      <li>
+        <time datetime="2024-12-09">Dec 2024</time>
+        <div>
+          <h3>Error correction below threshold</h3>
+          <p>Google’s Willow processor shows a surface-code memory whose errors fall as the code grows, a step that large fault-tolerant machines depend on.</p>
+          <a href="https://www.nature.com/articles/s41586-024-08449-y" rel="noopener" target="_blank">Nature · Google ↗</a>
+        </div>
+        <span>Hardware</span>
+      </li>
+    </ol>
+    <dl class="monitor-pending">
+      <div>
+        <dt>Not published yet</dt>
+        <dd>
+          FIPS 206 (FN-DSA, the signature derived from FALCON) and a standard for HQC. NIST’s final transition plan says both are under development; neither
+          has a draft as of December 17, 2026.
+        </dd>
+      </div>
+      <div>
+        <dt>Baseline</dt>
+        <dd>
+          2,330 logical qubits for a 256-bit elliptic curve,
+          <a href="https://arxiv.org/abs/1706.06752" rel="noopener" target="_blank">Roetteler, Naehrig, Svore &amp; Lauter, 2017 ↗</a>, the figure later estimates
+          are measured against.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="monitor-split" aria-labelledby="monitor-why">
+    <figure class="scene" data-scene="bloch" aria-label="Animated Bloch sphere showing a qubit state precessing">
+      <figcaption class="scene-bar"><span><i></i>Bloch sphere</span><span data-readout>θ 60° · φ 0°</span></figcaption>
+      <div class="scene-stage"></div>
+      <div class="scene-caption"><span>|ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩</span><span>One qubit</span></div>
+    </figure>
+    <div class="monitor-why">
+      <p class="pq-eyebrow"><i></i>Why it matters</p>
+      <h2 id="monitor-why">A qubit is not a bit</h2>
+      <p>
+        A bit is 0 or 1. A qubit is a weighted superposition of both, a point on this sphere, and many qubits interfere like waves. Shor’s algorithm uses that interference to find the hidden period in a discrete-logarithm problem.
+      </p>
+      <ol class="scene-points">
+        <li><b>01</b><span>Shor’s algorithm solves the elliptic-curve discrete logarithm in polynomial time, so a visible public key would give away its private key.</span></li>
+        <li><b>02</b><span>Signatures are at risk once a public key is visible. On many chains that happens with the first transaction, or at once where the address is the key.</span></li>
+        <li><b>03</b><span>Post-quantum signatures such as ML-DSA rest on lattice problems for which no efficient quantum algorithm is known.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pq-explain" aria-labelledby="monitor-timeline">
+    <div class="pq-explain-head">
+      <div>
+        <p class="pq-eyebrow"><i></i>Migration</p>
+        <h2 id="monitor-timeline">From research to deadlines</h2>
+      </div>
+      <p>Thirty years separate the first quantum attack on public-key cryptography from the standards that replace it. The remaining step is the switch itself.</p>
+    </div>
+    <ol class="monitor-timeline">
+      <li><time>1994</time><p>Peter Shor publishes polynomial-time quantum algorithms for factoring and discrete logarithms.</p></li>
+      <li><time>2016</time><p>NIST opens its call for post-quantum cryptography proposals.</p></li>
+      <li><time>2022</time><p>NIST selects CRYSTALS-Dilithium, FALCON and SPHINCS+ for standardization as signatures.</p></li>
+      <li><time>2024</time><p>FIPS 204 standardizes Dilithium as ML-DSA.</p></li>
+      <li><time>2025</time><p>NIST adds HQC; the UK and the EU set migration deadlines.</p></li>
+      <li class="is-now"><time>2026</time><p>Today. NIST finalizes its transition plan. Wallets still authorize with elliptic-curve keys; {{BRAND}} adds ML-DSA alongside them.</p></li>
+      <li class="is-proposed"><time>2030</time><p>NIST: quantum-vulnerable signatures deprecated.</p></li>
+      <li class="is-proposed"><time>2035</time><p>NIST: quantum-vulnerable signatures disallowed.</p></li>
+    </ol>
+  </section>
+
+  <section class="pq-explain" aria-labelledby="monitor-next">
+    <div class="pq-explain-head">
+      <div>
+        <p class="pq-eyebrow"><i></i>Act now</p>
+        <h2 id="monitor-next">Three steps you can take today</h2>
+      </div>
+      <p>Nobody knows when a cryptographically relevant quantum computer will exist. Evidence you publish now stays verifiable when it does.</p>
+    </div>
+    <ol class="pq-steps">
+      <li>
+        <span>01</span>
+        <h3>Scan your wallet</h3>
+        <p>See which keys an address exposes and whether any post-quantum evidence is linked to it.</p>
+        <a href="/scanner">Open Scanner →</a>
+      </li>
+      <li>
+        <span>02</span>
+        <h3>Create an identity</h3>
+        <p>Generate an ML-DSA-44 key that stays in your browser, and link it to your wallet.</p>
+        <a href="/identity">Open Identity →</a>
+      </li>
+      <li>
+        <span>03</span>
+        <h3>Publish a proof</h3>
+        <p>Sign a challenge and publish a proof anyone can check against the public registry.</p>
+        <a href="/verify">Open Verify →</a>
+      </li>
+    </ol>
+    <p class="monitor-tools">
+      Try it yourself: sign with a post-quantum key in the <a href="/lab">Signature Lab</a>, see what your wallet keeps under which key in the
+      <a href="/protection">Protection report</a>, and <a href="/backup">test your backup</a>.
+    </p>
+    <p class="monitor-note">
+      Figures are published estimates and planned dates from the sources linked above, last checked on December 17, 2026. Hardware progress is uneven, and
+      estimates change as algorithms and error correction improve. A lower estimate is not a machine that exists.
+    </p>
+  </section>
+</main>

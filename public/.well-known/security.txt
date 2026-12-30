@@ -1,0 +1,7 @@
+# Security contact for qeyward.com (RFC 9116)
+Contact: https://github.com/qeyward/qeyward/security/advisories/new
+Policy: https://github.com/qeyward/qeyward/blob/main/SECURITY.md
+Policy: https://qeyward.com/security
+Canonical: https://qeyward.com/.well-known/security.txt
+Preferred-Languages: en
+Expires: 2027-12-01T00:00:00.000Z

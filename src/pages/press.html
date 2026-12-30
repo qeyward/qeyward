@@ -1,0 +1,125 @@
+<!--{"route": "/press", "title": "Press kit | {{BRAND}}", "description": "The {{BRAND}} logo, its official links and the facts about {{BRAND}}, post-quantum security infrastructure for {{SCAN_NET}}.", "css": ["legal.css", "press.css"], "js": [], "floating": true}-->
+<main class="legal-page press-page" id="main">
+  <header class="legal-head">
+    <p class="legal-eyebrow"><i></i>Press · Brand</p>
+    <h1>Press kit</h1>
+    <p class="legal-lead">
+      The logo, the official links and the facts about {{BRAND}}. Use them when you write about the project, and link to the pages they come from so that
+      readers can check them.
+    </p>
+  </header>
+
+  <div class="legal-layout">
+    <nav class="legal-toc" aria-labelledby="legal-toc-title">
+      <h2 id="legal-toc-title">On this page</h2>
+      <ol>
+        <li><a href="#logo">Logo</a></li>
+        <li><a href="#name">Name</a></li>
+        <li><a href="#descriptions">Descriptions</a></li>
+        <li><a href="#contracts">Protocol contracts</a></li>
+        <li><a href="#links">Official links</a></li>
+        <li><a href="#accuracy">Getting it right</a></li>
+        <li><a href="#images">Images</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <div class="legal-body">
+      <section aria-labelledby="logo">
+        <h2 id="logo">Logo</h2>
+        <div class="press-logos">
+          <figure class="press-logo">
+            <div class="press-logo-tile"><img src="/brand/logo-mark.svg" width="112" height="112" alt="The {{BRAND}} mark" /></div>
+            <figcaption><span>Mark · vector</span><a href="/brand/logo-mark.svg" download="qeyward-mark.svg">Download SVG</a></figcaption>
+          </figure>
+          <figure class="press-logo">
+            <div class="press-logo-tile light"><img src="/brand/icon-512.png" width="112" height="112" alt="The {{BRAND}} app icon" /></div>
+            <figcaption><span>Icon · 512 × 512 PNG</span><a href="/brand/icon-512.png" download="qeyward-icon-512.png">Download PNG</a></figcaption>
+          </figure>
+        </div>
+        <p>Use the mark as it is: do not recolour, stretch, rotate or redraw it. Leave clear space around it of at least a quarter of its width.</p>
+      </section>
+
+      <section aria-labelledby="name">
+        <h2 id="name">Name</h2>
+        <p>
+          The name is <strong>{{BRAND}}</strong>, written as one word. The network is <strong>{{SCAN_NET}}</strong>, written in full: chain ID {{EVM_CHAIN_ID}},
+          with OKB as its gas token.
+        </p>
+      </section>
+
+      <section aria-labelledby="descriptions">
+        <h2 id="descriptions">Descriptions</h2>
+        <h3>One line</h3>
+        <blockquote class="press-quote">Post-quantum security infrastructure for {{SCAN_NET}}.</blockquote>
+        <h3>One paragraph</h3>
+        <blockquote class="press-quote">
+          {{BRAND}} is post-quantum security infrastructure for {{SCAN_NET}}. It lets anyone create an ML-DSA-44 key in the browser and link it to a wallet,
+          inspect a wallet’s public cryptographic exposure, keep funds in a vault that only an ML-DSA-44 signature can withdraw or that needs two of three keys,
+          receive messages encrypted with ML-KEM-768, and prove they hold their key. Its contracts have no owner and no admin key, and the code is open source
+          under the MIT License.
+        </blockquote>
+      </section>
+
+      <section aria-labelledby="contracts">
+        <h2 id="contracts">Protocol contracts</h2>
+        <p>
+          {{BRAND}} has six contracts: the ML-DSA-44 verifier, the identity registry, the vault, the 2-of-3 recovery vault, the inbox for encrypted messages and
+          the <a href="/agents">agent launchpad</a>. None of them has an owner, an admin key or an upgrade path. They have had internal reviews, and the next
+          step is an external audit.
+        </p>
+        <p>
+          <strong>The contracts are not deployed yet.</strong> Each one will be deployed with CREATE2 through the standard deterministic deployment proxy, so its
+          address is fixed by its code and is the same on {{SCAN_NET}} mainnet and its testnet; the agent launchpad is for mainnet only. The addresses are
+          published here after deployment, with links to their verified source. Until then, the <a href="/deploy">Contracts page</a> shows each contract’s status
+          on the network you are on.
+        </p>
+      </section>
+
+      <section aria-labelledby="links">
+        <h2 id="links">Official links</h2>
+        <ul class="press-links">
+          <li><span>Website</span><a href="/">{{SITE_URL_TEXT}}</a></li>
+          <li><span>Docs</span><a href="/docs/">{{SITE_URL_TEXT}}/docs</a></li>
+<!--if:x-->          <li><span>X</span><a href="{{X_URL}}" target="_blank" rel="noopener noreferrer">{{X_URL_TEXT}}&nbsp;↗</a></li>
+<!--endif:x--><!--if:telegram-->          <li><span>Telegram</span><a href="{{TG_URL}}" target="_blank" rel="noopener noreferrer">{{TG_URL_TEXT}}&nbsp;↗</a></li>
+<!--endif:telegram--><!--if:repo-->          <li><span>Source code</span><a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">{{REPO_URL_TEXT}}&nbsp;↗</a></li>
+<!--endif:repo-->        </ul>
+        <p>Accounts, groups and sites that are not listed here do not speak for {{BRAND}}.</p>
+      </section>
+
+      <section aria-labelledby="accuracy">
+        <h2 id="accuracy">Getting it right</h2>
+        <ul>
+          <li>Describe the contracts as internally reviewed and not deployed yet. The next step is an external audit.</li>
+          <li>{{BRAND}} does not issue, sell or promote any token. Each agent token is created by whoever launches that agent, not by {{BRAND}}.</li>
+          <li>{{CHAIN}} and OKX are marks of OKX. {{LEGAL_AFFILIATION}} {{SCAN_NET}} is the network {{BRAND}} is built for; please do not describe {{BRAND}} as made or backed by OKX.</li>
+          <li>Nothing {{BRAND}} publishes is a price prediction, an offer or financial advice.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="images">
+        <h2 id="images">Images</h2>
+        <p>Link preview cards for the main pages, 1200 × 630 PNG.</p>
+        <ul class="press-images">
+          <li><a href="/brand/og.png" download="qeyward.png"><img src="/brand/og.png" width="1200" height="630" loading="lazy" alt="{{BRAND}} link preview card" /><span>{{BRAND}}</span></a></li>
+          <li><a href="/brand/og/scanner.png" download="qeyward-scanner.png"><img src="/brand/og/scanner.png" width="1200" height="630" loading="lazy" alt="Scanner link preview card" /><span>Scanner</span></a></li>
+          <li><a href="/brand/og/identity.png" download="qeyward-identity.png"><img src="/brand/og/identity.png" width="1200" height="630" loading="lazy" alt="Identity link preview card" /><span>Identity</span></a></li>
+          <li><a href="/brand/og/vault.png" download="qeyward-vault.png"><img src="/brand/og/vault.png" width="1200" height="630" loading="lazy" alt="Vault link preview card" /><span>Vault</span></a></li>
+          <li><a href="/brand/og/verify.png" download="qeyward-verify.png"><img src="/brand/og/verify.png" width="1200" height="630" loading="lazy" alt="Verify link preview card" /><span>Verify</span></a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p>{{LEGAL_CONTACT}}</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="legal-footer">
+  <div class="legal-footer-inner">
+    <nav class="legal-links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/press" aria-current="page">Press kit</a><a href="/roadmap">Roadmap</a><a href="/changelog">Changelog</a><a href="/security">Security</a><a href="/check">Is it official?</a>{{CODE_LINKS}}</nav>
+    <p>© {{YEAR}} {{BRAND}}.</p>
+  </div>
+</footer>

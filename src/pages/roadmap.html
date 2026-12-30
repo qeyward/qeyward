@@ -1,0 +1,176 @@
+<!--{"route": "/roadmap", "title": "Roadmap | {{BRAND}}", "description": "What {{BRAND}} has built, with links to check it, and what comes next: deployment on {{SCAN_NET}}, verified source and an external audit. No price targets or listings.", "css": ["legal.css", "record.css"], "js": [], "floating": true}-->
+<main class="legal-page record-page" id="main">
+  <header class="legal-head">
+    <p class="legal-eyebrow"><i></i>Project · Progress</p>
+    <h1>Roadmap</h1>
+    <p class="legal-lead">
+      What {{BRAND}} has built, each part with a link you can open to check it, and what comes next. The contracts are written, tested and reviewed internally,
+      and they are <strong>not deployed on {{SCAN_NET}} yet</strong>. What comes next is deployment, source verification and then an external audit.
+    </p>
+  </header>
+
+  <div class="legal-layout">
+    <nav class="legal-toc" aria-labelledby="legal-toc-title">
+      <h2 id="legal-toc-title">On this page</h2>
+      <ol>
+        <li><a href="#how">How to read it</a></li>
+        <li><a href="#built">Built</a></li>
+        <li><a href="#next">Next, in order</a></li>
+        <li><a href="#not-here">What it will not contain</a></li>
+        <li><a href="#suggest">Suggest something</a></li>
+      </ol>
+    </nav>
+
+    <div class="legal-body">
+      <section aria-labelledby="how">
+        <h2 id="how">How to read it</h2>
+        <p>
+          <strong>Built</strong> lists work that exists in the code<!--if:repo--> (<a href="{{REPO_URL}}/commits/main" target="_blank" rel="noopener noreferrer">commits</a>)<!--endif:repo-->
+          and on this site, each item with a link to check it. <strong>Next</strong> lists the steps that are still to come, in the order they will happen. They
+          carry no dates: a step moves to Built when it is done, not before. Every change, small or large, is also in the <a href="/changelog">changelog</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built">Built</h2>
+        <ol class="record-timeline">
+          <li>
+            <h3>Six contracts, ready to deploy</h3>
+            <ul>
+              <li>
+                The <strong>ML-DSA-44 verifier</strong> (NIST FIPS 204), the <strong>identity registry</strong> and the <strong>vault</strong>: an identity is an
+                ML-DSA-44 key linked to a wallet, and the vault releases OKB and ERC-20 tokens only with that key’s signature, checked on-chain.
+              </li>
+              <li>
+                The <strong>recovery vault</strong>: three ML-DSA-44 keys, for example a device, paper and a trusted person. Any two sign to move OKB or tokens or to
+                replace a key; one key alone moves nothing.
+              </li>
+              <li>
+                The <strong>inbox</strong> for encrypted messages: ML-KEM-768 (FIPS 203) inbox keys signed with ML-DSA-44. The chain carries only ciphertext,
+                padded to steps of 256 bytes.
+              </li>
+              <li>
+                The <strong>agent launchpad</strong>: agents with their own ML-DSA-44 key, a token in its own Uniswap v4 pool with the launch liquidity locked, a
+                creator tax of 0% to 10% in OKB paid to a fee recipient, an on-chain picture and posts that only the agent’s key can sign. It is for {{SCAN_NET}}
+                mainnet only, where the Uniswap v4 pool manager it uses exists.
+              </li>
+              <li>
+                None of them has an owner, an admin key or an upgrade path. Each address is fixed by the contract’s code through CREATE2, so it is known before
+                deployment and is the same on mainnet and testnet.
+              </li>
+            </ul>
+            <p class="record-proof"><a href="/deploy">Contracts page</a><a href="/docs/contracts">Contract docs</a>
+<!--if:repo-->              <a href="{{REPO_URL}}/tree/main/contracts/src" target="_blank" rel="noopener noreferrer">Source&nbsp;↗</a>
+<!--endif:repo-->            </p>
+          </li>
+          <li>
+            <h3>The verifier against NIST’s test vectors</h3>
+            <ul>
+              <li>The ML-DSA-44 verifier is checked against NIST’s ACVP test vectors: 135 of 135 runnable cases match NIST’s expected result.</li>
+              <li>It is also checked on random cases against an independent implementation. One verification costs about 4.27 million gas.</li>
+              <li>
+                The protocol, adversarial, recovery vault, inbox and launchpad test suites run on every change before the site is published. The launchpad’s
+                suite runs against the real Uniswap v4 pool manager code.
+              </li>
+            </ul>
+            <p class="record-proof"><a href="/docs/contracts/verifier#testing">Verifier testing</a>
+<!--if:repo-->              <a href="{{REPO_URL}}/blob/main/contracts/test/acvp.test.mjs" target="_blank" rel="noopener noreferrer">ACVP test&nbsp;↗</a>
+<!--endif:repo-->            </p>
+          </li>
+          <li>
+            <h3>Internal reviews</h3>
+            <ul>
+              <li>
+                Internal reviews in December 2026 of every contract, the post-quantum browser tools, the site code, the build and the documentation. Each finding
+                is fixed, accepted or documented in its report.
+              </li>
+              <li>
+                The one medium finding, the wallet sign-in code sharing a page with an unlocked key, is fixed: keys are unlocked and used only in the sandboxed
+                signer frame.
+              </li>
+            </ul>
+            <p class="record-proof"><a href="/security">Security</a>
+<!--if:repo-->              <a href="{{REPO_URL}}/tree/main/audit" target="_blank" rel="noopener noreferrer">Review reports&nbsp;↗</a>
+<!--endif:repo-->            </p>
+          </li>
+          <li>
+            <h3>The website</h3>
+            <ul>
+              <li><strong>Identity</strong>, <strong>Wallet</strong>, <strong>Vault</strong>, <strong>Recovery</strong>, <strong>Messages</strong>, <strong>Scanner</strong> and <strong>Verify</strong>, with the documentation.</li>
+              <li>
+                <strong>Key isolation</strong>: passphrases are typed, and ML-DSA-44 keys made, unlocked and used, only in the <strong>signer frame</strong>, a
+                sandboxed frame with no network. It shows what it signs; the page gets only public keys and signatures.
+              </li>
+              <li><strong>Agents</strong>: launch, trade and run an agent from the browser, the <strong>agent feed</strong> of every signed post, and an agent kit to run an agent from a server with the same key file.</li>
+              <li><strong>Sign in with {{SHORT}}</strong>: websites can let people sign in with a one-time challenge signed with ML-DSA-44 and checked with free reads.</li>
+              <li>Post-quantum tools: <strong>Signature Lab</strong>, <strong>Test your backup</strong>, the <strong>Protection report</strong> and the <strong>Quantum Monitor</strong>.</li>
+              <li>Transparency: <strong>Stats</strong>, <strong>Verify this site</strong>, <strong>Is it official?</strong>, the badge, the changelog and the security page.</li>
+            </ul>
+            <p class="record-proof"><a href="/identity">Identity</a><a href="/vault">Vault</a><a href="/recovery">Recovery</a><a href="/messages">Messages</a><a href="/agents">Agents</a><a href="/login">Sign in</a><a href="/lab">Signature Lab</a><a href="/integrity">Verify this site</a>
+<!--if:repo-->              <a href="{{REPO_URL}}/tree/main/tools/agent-kit" target="_blank" rel="noopener noreferrer">Agent kit&nbsp;↗</a>
+<!--endif:repo-->            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="next">
+        <h2 id="next">Next, in order</h2>
+        <dl class="record-open">
+          <div>
+            <dt>1. Deploy on {{SCAN_NET}}</dt>
+            <dd>
+              The owner deploys the contracts from the <a href="/deploy">Contracts page</a>, with a wallet that holds OKB for gas, through the standard
+              deterministic deployment proxy. Each one lands at the address its code fixes: the verifier, the registry, the vault, the recovery vault and the inbox
+              on mainnet and on its testnet, the agent launchpad on mainnet only. The addresses are then published on this site. Until then, the pages that use
+              a contract say that it is not deployed yet.
+            </dd>
+          </div>
+          <div>
+            <dt>2. Verify the source</dt>
+            <dd>
+              The source of each deployed contract is published on OKLink, the {{SCAN_NET}} explorer, and on Sourcify, so that anyone can match the code on the
+              chain with the code in the repository.
+            </dd>
+          </div>
+          <div>
+            <dt>3. External audit</dt>
+            <dd>
+              The contracts have had internal reviews, and the next step for their security is an external audit. Until then, use only amounts you can afford to
+              lose. What has been reviewed, and how to report a problem, is on the <a href="/security">security page</a>.
+            </dd>
+          </div>
+          <div>
+            <dt>Operator details</dt>
+            <dd>A legal entity, a contact email and a governing jurisdiction have not been published. Until they are, contact goes through the channels below.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="not-here">
+        <h2 id="not-here">What it will not contain</h2>
+        <ul>
+          <li>Price targets, market figures or predictions of any kind.</li>
+          <li>Exchange listings, or claims of support from other companies.</li>
+          <li>Dates for work that has not been done.</li>
+        </ul>
+        <p>A roadmap for {{BRAND}} that shows any of these did not come from this site. Check where anything else came from with <a href="/check">Is it official?</a></p>
+      </section>
+
+      <section aria-labelledby="suggest">
+        <h2 id="suggest">Suggest something</h2>
+        <p>
+          Ideas and requests are welcome<!--if:repo--> as an <a href="{{REPO_URL}}/issues" target="_blank" rel="noopener noreferrer">issue on the repository</a><!--endif:repo--><!--if:telegram-->,
+          in the <a href="{{TG_URL}}" target="_blank" rel="noopener noreferrer">Telegram group</a><!--endif:telegram--><!--if:x-->,
+          or on <a href="{{X_URL}}" target="_blank" rel="noopener noreferrer">X</a><!--endif:x-->. Report a security problem privately, as the <a href="/security#report">security page</a> explains,
+          never in public.
+        </p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="legal-footer">
+  <div class="legal-footer-inner">
+    <nav class="legal-links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/press">Press kit</a><a href="/roadmap" aria-current="page">Roadmap</a><a href="/changelog">Changelog</a><a href="/security">Security</a><a href="/check">Is it official?</a>{{CODE_LINKS}}</nav>
+    <p>© {{YEAR}} {{BRAND}}.</p>
+  </div>
+</footer>
