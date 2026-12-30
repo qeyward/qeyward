@@ -892,9 +892,7 @@ Everyone who has authored a commit on `main` ([full graph](https://github.com/qe
 <!-- contributors:start -->
 <table>
   <tr>
-    <td align="center" width="128"><a href="https://github.com/claude"><img src="https://avatars.githubusercontent.com/u/81847?v=4&amp;s=96" width="64" alt="claude"><br><sub><b>claude</b></sub></a><br><sub>Co-author</sub></td>
-    <td align="center" width="128"><a href="https://github.com/apps/github-actions"><img src="https://avatars.githubusercontent.com/in/15368?v=4&amp;s=96" width="64" alt="github-actions[bot]"><br><sub><b>github-actions[bot]</b></sub></a><br><sub>Bot</sub></td>
-    <td align="center" width="128"><a href="https://github.com/qeyward/qeyward"><img src="public/brand/icon-512.png" width="64" alt="Project owner"><br><sub><b>Project owner</b></sub></a><br><sub>Maintainer</sub></td>
+    <td align="center" width="128"><a href="https://github.com/qeyward"><img src="https://avatars.githubusercontent.com/u/375800933?v=4&amp;s=96" width="64" alt="qeyward"><br><sub><b>qeyward</b></sub></a><br><sub>Maintainer</sub></td>
   </tr>
 </table>
 <!-- contributors:end -->
