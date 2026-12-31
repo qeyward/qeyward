@@ -283,7 +283,7 @@
               s.onerror = () => resolve([]);
               document.head.append(s);
             })
-          : fetch("/docs-index.json").then((res) => (res.ok ? res.json() : []))
+          : fetch(`${window.Site.base}/docs-index.json`).then((res) => (res.ok ? res.json() : []))
         )
           .catch(() => [])
           .then((data) => {
@@ -634,10 +634,10 @@
       // Same order as Scanner: contract code, then attested transfers, then a registered identity.
       const level = state === "contract" ? "Undetermined" : s.attested ? "PQ Attested" : s.identity ? "Identity Linked" : "Classical";
       const summary = {
-        Undetermined: "The protection depends on the contract's rules and on the keys of whoever can call or upgrade it.",
-        "PQ Attested": "At least one transfer only executed because the registered ML-DSA-44 key signed it. The OKB at this address is still held by an ECDSA key.",
-        "Identity Linked": `A ${short} identity is registered. It adds a post-quantum key next to the wallet, and ECDSA still authorizes every transfer.`,
-        Classical: "A secp256k1 key controls this account. An ECDSA signature authorizes every transfer, and no post-quantum control was observed.",
+        /*tr*/ Undetermined: "The protection depends on the contract's rules and on the keys of whoever can call or upgrade it.",
+        /*tr*/ "PQ Attested": "At least one transfer only executed because the registered ML-DSA-44 key signed it. The OKB at this address is still held by an ECDSA key.",
+        /*tr*/ "Identity Linked": `A ${short} identity is registered. It adds a post-quantum key next to the wallet, and ECDSA still authorizes every transfer.`,
+        /*tr*/ Classical: "A secp256k1 key controls this account. An ECDSA signature authorizes every transfer, and no post-quantum control was observed.",
       }[level];
       morph(
         out,
@@ -902,7 +902,7 @@
         const typehash = "0x" + V.toHex(V.keccak(V.digests.types[kind]));
         const words = V.encode(types, [typehash, ...fields.map(([, n]) => parsed[n])]);
         const digest = "0x" + V.toHex(V.digests[kind](parsed));
-        const rows = [["type hash", typehash], ...fields.map(([, n], i) => [n, "0x" + V.toHex(words.subarray(32 * (i + 1), 32 * (i + 2)))])];
+        const rows = [[/*tr*/ "type hash", typehash], ...fields.map(([, n], i) => [n, "0x" + V.toHex(words.subarray(32 * (i + 1), 32 * (i + 2)))])];
         morph(
           out,
           `<p class="docs-muted">${esc(V.digests.types[kind])}</p>` +
@@ -967,11 +967,11 @@
     function fieldValue(name) {
       const V = core();
       switch (name) {
-        case "Identity":
+        case /*tr*/ "Identity":
           return proof.identity;
-        case "Public key":
+        case /*tr*/ "Public key":
           return proof.publicKey;
-        case "Challenge":
+        case /*tr*/ "Challenge":
           return [
             `chainId    ${proof.chainId}`,
             `registry   ${proof.registry}`,
@@ -981,9 +981,9 @@
             `issuedAt   ${proof.issuedAt}  (${new Date(proof.issuedAt * 1000).toISOString()})`,
             `expiresAt  ${proof.expiresAt}  (${new Date(proof.expiresAt * 1000).toISOString()})`,
           ].join("\n");
-        case "Digest":
+        case /*tr*/ "Digest":
           return V ? proofDigest(V, proof) : NO_CORE;
-        case "Signature":
+        case /*tr*/ "Signature":
           return proof.signature;
         default:
           return proof.transaction || "Not included in this file.";
@@ -1074,7 +1074,7 @@
             ]);
           }
         } catch (err) {
-          skip(`The RPC did not answer: ${err instanceof Error ? err.message : "unknown error"}.`);
+          skip(`The RPC did not answer: ${err instanceof Error ? err.message : /*tr*/ "unknown error"}.`);
         }
       }
       return out;

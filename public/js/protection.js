@@ -67,7 +67,7 @@
         firstOpen = false;
       }
       return (
-        `<li class="deploy-item" data-step="${step.key}" data-done="${!!s.done}" data-state="${s.done ? "done" : s.label === "Your call" ? "info" : "todo"}"><div class="deploy-item-main"><span class="deploy-index">${s.done ? "✓" : i + 1}</span>` +
+        `<li class="deploy-item" data-step="${step.key}" data-done="${!!s.done}" data-state="${s.done ? "done" : s.label === /*tr*/ "Your call" ? "info" : "todo"}"><div class="deploy-item-main"><span class="deploy-index">${s.done ? "✓" : i + 1}</span>` +
         `<div><h3>${esc(step.title)}</h3><p>${esc(step.text)}</p>${s.note ? `<small>${s.note}</small>` : ""}</div>` +
         `<span class="deploy-state">${esc(label)}</span></div>${action}</li>`
       );

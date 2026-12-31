@@ -1,0 +1,36 @@
+/* The language switch (header and menu) and the type settings of the Chinese pages. */
+.lang-switch{display:flex;flex:none;align-items:center;justify-content:center;color:var(--ink);font:500 .78rem/1 var(--font-mono);white-space:nowrap}
+.lang-switch a{display:inline-grid;min-width:28px;height:44px;padding:0 .2rem;place-items:center;color:inherit;opacity:.62;text-decoration:none;transition:opacity .16s}
+.lang-switch a[aria-current]{opacity:1;font-weight:600}
+.lang-switch a:is(:hover,:focus-visible){opacity:1}
+.lang-switch a:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.lang-switch i{font-style:normal;opacity:.4}
+/* In the header row it has a fixed width, so the absolutely placed desktop nav (base.css, social.css) leaves room. */
+.site-header:has(.lang-switch){--nav-lang-width:calc(76px + var(--nav-gap))}
+.site-actions .lang-switch{width:76px}
+/* Phones: only the other language, as one short link. */
+@media (max-width:600px){
+  .site-actions .lang-switch{width:auto}
+  .site-actions .lang-switch :is(a[aria-current],i){display:none}
+  .site-actions .lang-switch a{min-width:38px;opacity:1}
+}
+@media (max-width:359px){.site-actions .lang-switch{display:none}}
+.lang-switch--menu{justify-content:flex-start;margin:1.1rem 0 0;font-size:.8rem}
+.lang-switch--menu a{min-height:40px;height:auto;padding:0 1rem;border:1px solid var(--border);opacity:1}
+.lang-switch--menu a+a{margin-left:-1px}
+.lang-switch--menu a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+
+/* Chinese: the system's Chinese typeface after the site's Latin ones, no tightened letters, a little more line height. */
+html:lang(zh){
+  --font-cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC";
+  --font-body:"Archivo Variable",var(--font-cjk),Arial,sans-serif;
+  --font-display:"IBM Plex Mono",var(--font-cjk),"Courier New",monospace;
+  --font-mono:var(--font-display);
+  line-break:strict;
+}
+html:lang(zh) body{line-height:1.65}
+html:lang(zh) :is(h1,h2,h3,h4){letter-spacing:-.01em;line-height:1.28}
+html:lang(zh) :is(h1,h2,h3){text-wrap:balance}
+html:lang(zh) :is(.scanner-headline-line,.scanner-headline-line>span){display:block}
+html:lang(zh) .wallet-trigger{gap:0}
+html:lang(zh) .wallet-trigger-arrow{margin-left:.43rem}

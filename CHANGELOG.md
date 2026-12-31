@@ -2,6 +2,23 @@
 
 Notable changes to Qeyward, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### The site in Chinese
+
+Every page of the site is now also in Simplified Chinese, under `/zh/`. English stays the default, at the same addresses as before.
+
+- **EN / 中文** in the header and in the menu opens the page you are on in the other language. Links, the documentation search and the signer frame then stay in that language. The site never switches the language by itself and stores no language setting.
+- The app pages, the interface messages, the figures and the whole documentation are translated. Code, function names, signed data, proof files and backups are the same in both languages, so a backup made on one opens on the other. This changelog stays in English.
+- On the legal pages the English version applies if the two differ; the Chinese pages say so and link to it.
+- For search engines, each page names its counterpart (`hreflang`), and `sitemap.xml` lists both.
+- For contributors: the translations are phrase books in `src/i18n/zh/`. `npm run i18n` lists every phrase without a translation, and CI stops when there is one. `npm run e2e:chinese` walks the main path in Chinese on a local chain.
+
+### Fixed
+
+- Tables in the documentation no longer break words letter by letter on a phone.
+- The icons in the homepage menu on a phone are visible again.
+
 ## [1.0.0] - 2026-12-30
 
 ### Qeyward on X Layer

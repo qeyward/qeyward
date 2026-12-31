@@ -833,7 +833,7 @@
       if (!to) throw new Error("The recipient is not 0x followed by 40 hexadecimal characters.");
       const bad = recipientProblem(to, asset);
       if (bad) throw new Error(bad);
-      Object.assign(r, { asset, to, amount: uint(d.amount, "amount", { positive: true }) });
+      Object.assign(r, { asset, to, amount: uint(d.amount, /*tr*/ "amount", { positive: true }) });
     } else {
       if (!Number.isInteger(d.index) || d.index < 0 || d.index > 2) throw new Error("The key to replace must be 0, 1 or 2.");
       if (!hex32(d.next) || d.next.toLowerCase() === ZERO_ID) throw new Error("The new identity is not 0x followed by 64 hexadecimal characters, or is all zeros.");

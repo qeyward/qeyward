@@ -8,11 +8,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { build } from "esbuild";
+import { phraseText, translatePlugin } from "./i18n.mjs";
 
 const sha = (s) => "sha256-" + createHash("sha256").update(s).digest("base64");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export async function buildSigner(root, dist, config) {
+// lang: { dir, tag, tr } writes the frame in another language (dist/<dir>/signer.html).
+export async function buildSigner(root, dist, config, lang = null) {
+  const say = (s) => (lang ? phraseText(s, lang.tr) : s);
   const origin = (u) => {
     try {
       return u ? new URL(u).origin : "";
@@ -24,6 +27,7 @@ export async function buildSigner(root, dist, config) {
     origins: [...new Set([origin(config.url)].filter(Boolean))],
     chains: Object.fromEntries([config.evm, config.testnet].filter((n) => n?.chainId).map((n) => [String(n.chainId), n.name])),
     short: config.short || config.brand,
+    ...(lang ? { locale: lang.tag } : {}),
   };
   const out = await build({
     entryPoints: [join(root, "src", "lib", "signer.js")],
@@ -35,6 +39,7 @@ export async function buildSigner(root, dist, config) {
     define: { __SIGNER__: JSON.stringify(cfg) },
     legalComments: "none",
     logLevel: "warning",
+    ...(lang ? { charset: "utf8", plugins: [translatePlugin(lang.tr)] } : {}),
   });
   const script = out.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
   const t = config.theme || {};
@@ -94,17 +99,17 @@ button:disabled,input:disabled{opacity:.55;cursor:wait}
     "form-action 'none'",
   ].join("; ");
   const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="${lang ? lang.tag : "en"}"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${esc(csp)}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(cfg.short)} signer</title>
+<title>${esc(say(`${cfg.short} signer`))}</title>
 <style>${style}</style></head>
-<body><header>${lock}<b>${esc(cfg.short)} signer</b><span>Isolated frame · no network</span></header>
+<body><header>${lock}<b>${esc(say(`${cfg.short} signer`))}</b><span>${esc(say("Isolated frame · no network"))}</span></header>
 <main id="view" aria-live="polite"></main>
 <script>${script}</script></body></html>
 `;
-  writeFileSync(join(dist, "signer.html"), html);
+  writeFileSync(join(dist, lang ? lang.dir : "", "signer.html"), html);
   return { bytes: html.length };
 }

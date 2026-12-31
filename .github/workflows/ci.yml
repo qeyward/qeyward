@@ -44,6 +44,8 @@ jobs:
       - run: npm run build
       - name: The build changed no committed file (contract addresses, generated sources)
         run: git diff --exit-code -- src/lib/deployments.gen.json
+      - name: Every phrase of the site has its Chinese translation
+        run: npm run i18n > /dev/null || (npm run i18n | grep -E "missing|unused|phrases"; exit 1)
       - name: Check links, anchors, metadata and sitemap
         run: npm run check
       - name: Offline export (built without Privy)

@@ -27,7 +27,7 @@
   function render() {
     if (!last) return;
     const site = Site.shareUrl("/") || location.origin + "/";
-    const img = `${site.replace(/\/$/, "")}/brand/badge/verified-${theme()}.svg`;
+    const img = `${(window.SITE.url || location.origin).replace(/\/$/, "")}/brand/badge/verified-${theme()}.svg`;
     const link = Site.shareUrl(Site.withNetwork(`/scanner?address=${last.address}`)) || `${site}scanner/?address=${last.address}`;
     const alt = "Verified with Qeyward: registered ML-DSA-44 key";
     const html = `<a href="${link}" title="Check this wallet on the Qeyward Scanner"><img src="${img}" width="196" height="36" alt="${alt}"></a>`;
@@ -57,7 +57,7 @@
       }
       last = { address, identity: id.address };
       const when = id.registeredAt ? new Date(id.registeredAt * 1000).toISOString().slice(0, 10) : "";
-      say(`Registered${when ? ` since ${when}` : ""}: ${id.address.slice(0, V.PREFIX.length + 12)}…`, "ok");
+      say(`Registered${when ? /*tr*/ ` since ${when}` : ""}: ${id.address.slice(0, V.PREFIX.length + 12)}…`, "ok");
       render();
     } catch (err) {
       if (signal.aborted) return;

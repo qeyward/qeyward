@@ -267,9 +267,9 @@
         out.querySelector("h3").textContent = `A token that uses the ${brand} name, but not one of ${brand}’s contracts.`;
         announce();
       }
-      extra().innerHTML = `<p>On ${esc(mainnet.name)} it is a token: ${visible(symbol) ? `symbol ${code(visible(symbol))}` : "no symbol"}${visible(name) ? `, name ${code(visible(name))}` : ""}.${
+      extra().innerHTML = `<p>On ${esc(mainnet.name)} it is a token: ${visible(symbol) ? /*tr*/ `symbol ${code(visible(symbol))}` : /*tr*/ "no symbol"}${visible(name) ? /*tr*/ `, name ${code(visible(name))}` : ""}.${
         copies
-          ? ` Its ${copiesSymbol ? "symbol" : "name"} copies ${esc(brand)}${disguised ? ", disguised with look-alike letters, hidden characters or separators" : ""}, but it is not on the official list. Anyone can give a token any name: only the address tells it apart.`
+          ? ` Its ${copiesSymbol ? /*tr*/ "symbol" : /*tr*/ "name"} copies ${esc(brand)}${disguised ? ", disguised with look-alike letters, hidden characters or separators" : ""}, but it is not on the official list. Anyone can give a token any name: only the address tells it apart.`
           : ""
       }${hidden && !disguised ? " Its symbol or name contains invisible characters, a trick used to make a copy look different or the same." : ""}</p><p class="check-links">${explorerLink("token", address, "Token on the explorer")}</p>`;
     } catch (err) {
@@ -303,7 +303,7 @@
     return lower("0x" + word(rec, 1).slice(24)) === address ? { id: Number(id) } : { id: null };
   }
   function showAgentToken(address, agent, symbol, name) {
-    const label = `${visible(symbol) ? code("$" + visible(symbol)) : "a token"}${visible(name) ? ` (${esc(visible(name))})` : ""}`;
+    const label = `${visible(symbol) ? code("$" + visible(symbol)) : /*tr*/ "a token"}${visible(name) ? ` (${esc(visible(name))})` : ""}`;
     if (agent.id === null) {
       return show(
         "warn",
@@ -331,7 +331,7 @@
   // its own platform only: an X account with the Telegram group's name (or the reverse) is a copy.
   const accounts = [xHandle && `<strong>@${esc(xHandle)}</strong> on X`, tgHandle && `<strong>@${esc(tgHandle)}</strong> on Telegram`].filter(Boolean);
   const officialAccounts = accounts.length
-    ? `<p>The official account${accounts.length > 1 ? "s are" : " is"} ${accounts.join(" and ")}. Check the handle letter by letter: a copy often swaps, adds or drops one character.</p>`
+    ? `<p>The official account${accounts.length > 1 ? "s are" : " is"} ${accounts.join(/*tr*/ " and ")}. Check the handle letter by letter: a copy often swaps, adds or drops one character.</p>`
     : `<p>${esc(brand)} has no X account or Telegram group on the official list yet. When it has one, this page lists it.</p>`;
   function checkHandle(raw, on = "", post = false) {
     const h = raw.replace(/^@+/, "");
@@ -350,8 +350,8 @@
       );
     }
     if (!on && (isX || isTg)) {
-      const here = isX ? { name: "X", url: d.x, label: `@${xHandle}`, what: "account" } : { name: "Telegram", url: d.tg, label: `t.me/${tgHandle}`, what: "group" };
-      const there = isX ? (tgHandle ? { name: "Telegram", label: `t.me/${tgHandle}`, what: "group" } : null) : xHandle ? { name: "X", label: `@${xHandle}`, what: "account" } : null;
+      const here = isX ? { name: "X", url: d.x, label: `@${xHandle}`, what: /*tr*/ "account" } : { name: "Telegram", url: d.tg, label: `t.me/${tgHandle}`, what: /*tr*/ "group" };
+      const there = isX ? (tgHandle ? { name: "Telegram", label: `t.me/${tgHandle}`, what: /*tr*/ "group" } : null) : xHandle ? { name: "X", label: `@${xHandle}`, what: /*tr*/ "account" } : null;
       return show(
         "hint",
         `@${esc(isX ? xHandle : tgHandle)} is official on ${here.name} only.`,

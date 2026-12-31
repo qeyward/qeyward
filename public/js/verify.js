@@ -34,7 +34,7 @@
   const HASH_RE = /^0x[0-9a-f]{64}$/;
   const DB_NAME = "qeyward-identity-v1";
   const STORE = "encrypted-identities";
-  const SIGNER = `${SITE.short || "Qeyward"} signer`;
+  const SIGNER = /*tr*/ `${SITE.short || "Qeyward"} signer`;
   const HISTORY = 200; // the newest blocks read from the registry's log index for one wallet or identity
   const PROOF_TYPE = V.digests.types.proof;
   const ERRORS = Object.fromEntries(
@@ -56,7 +56,7 @@
   const when = (sec) => (dateOf(sec) ? window.Site.when(dateOf(sec), "full") : `Unix time ${sec}`);
   const clock = (sec) => (dateOf(sec) ? window.Site.when(dateOf(sec), "seconds") : `Unix time ${sec}`);
   const timeTag = (sec) => (dateOf(sec) ? `<time datetime="${dateOf(sec).toISOString()}">${esc(when(sec))}</time>` : esc(when(sec)));
-  const plural = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+  const plural = (n, one, many = window.SITE.lang ? one : one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
   const idOf = (address) => V.identityId(address).toLowerCase();
   const proofDigest = (c) => "0x" + hex(V.digests.proof({ chainId: c.chainId, registry: c.registry, wallet: c.wallet, identity: c.identityId ?? idOf(c.identity), nonce: c.nonce, issuedAt: c.issuedAt, expiresAt: c.expiresAt }));
   const sleep = (ms, signal) =>
@@ -104,8 +104,7 @@
     const text = String(err?.message || "");
     if (err?.name === "TimeoutError") return `${CHAIN} did not answer in time. Try again.`;
     if (err instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(text)) return `Could not reach ${CHAIN}. Check your connection and try again.`;
-    const status = text.match(/RPC \S+ failed \((\d+)\)/);
-    if (status) return `The ${CHAIN} RPC is not answering (HTTP ${status[1]}). Try again later.`;
+    if (err?.httpStatus) return `The ${CHAIN} RPC is not answering (HTTP ${err.httpStatus}). Try again later.`;
     if (/insufficient funds/i.test(text)) return `Not enough ${CURRENCY} on ${CHAIN} to pay the network fee.`;
     const sel = text.match(/0x[0-9a-f]{8}\b/i);
     if (sel && ERRORS[sel[0].toLowerCase()]) return contractError(ERRORS[sel[0].toLowerCase()]);
@@ -238,7 +237,7 @@
     try {
       b = V.identityBackup.parse(raw);
     } catch (err) {
-      throw new Error(/valid backup JSON/.test(err?.message) ? "The saved identity is not valid JSON." : `The identity saved for this wallet is not a supported ${SITE.short || "Qeyward"} backup.`);
+      throw new Error(err?.code === "backup-json" ? "The saved identity is not valid JSON." : `The identity saved for this wallet is not a supported ${SITE.short || "Qeyward"} backup.`);
     }
     if (b.identity.wallet !== owner) throw new Error("The identity saved under this wallet names a different wallet.");
     return b;
@@ -286,16 +285,16 @@
   }
   /* ---------- Shared markup ---------- */
   const TONE = {
-    Valid: "good",
-    Published: "good",
-    Registered: "good",
-    Unlocked: "good",
-    Partial: "warn",
-    Unavailable: "warn",
-    "Not deployed": "warn",
-    Invalid: "bad",
-    Unsupported: "bad",
-    Failed: "bad",
+    /*tr*/ Valid: "good",
+    /*tr*/ Published: "good",
+    /*tr*/ Registered: "good",
+    /*tr*/ Unlocked: "good",
+    /*tr*/ Partial: "warn",
+    /*tr*/ Unavailable: "warn",
+    /*tr*/ "Not deployed": "warn",
+    /*tr*/ Invalid: "bad",
+    /*tr*/ Unsupported: "bad",
+    /*tr*/ Failed: "bad",
   };
   const frame = (title, note, body, attrs = "") => `<section class="verify-frame"${attrs}><header class="verify-panel-head"><h2>${esc(title)}</h2>${note}</header>${body}</section>`;
   const stateTag = (text, tone = TONE[text]) => `<span class="verify-state"${tone ? ` data-tone="${tone}"` : ""}>${esc(text)}</span>`;
@@ -600,7 +599,7 @@
     p.status = "";
     p.challengeStatus = "";
     p.tx = null;
-    p.trace = p.trace.filter((r) => r.name === "Identity key");
+    p.trace = p.trace.filter((r) => r.name === /*tr*/ "Identity key");
   }
 
   function registryRow(rec) {
@@ -702,14 +701,14 @@
       if (rec.nonce.toString() !== c.nonce) throw new Error(`The wallet's nonce is now ${rec.nonce}: another proof or transfer used nonce ${c.nonce}. Request a fresh challenge.`);
       // 3. Wallet on the right chain, with something to pay the fee.
       if (!wallet.address || wallet.address !== c.wallet) throw new Error("Connect the wallet this challenge was made for.");
-      if (!wallet.onChain) set(`Asking ${wallet.name || "your wallet"} to switch to ${CHAIN}`, true);
+      if (!wallet.onChain) set(`Asking ${wallet.name || /*tr*/ "your wallet"} to switch to ${CHAIN}`, true);
       await raced(wallet.ensureChain(), signal);
       rows.push({ name: "Wallet network", result: `${wallet.name || "Wallet"} is on ${CHAIN} (chain ID ${CHAIN_ID}).`, state: "pass" });
       changed();
       const balance = BigInt(await Site.rpc("eth_getBalance", [c.wallet, "latest"], anySignal([signal, timeoutSignal(20000)])));
       if (balance === 0n) throw new Error(`This wallet has no ${CURRENCY} on ${CHAIN} to pay the network fee.`);
       // 4. Send publishProof from the connected wallet and wait for it to be mined.
-      set(`Confirm the transaction in ${wallet.name || "your wallet"}`, true);
+      set(`Confirm the transaction in ${wallet.name || /*tr*/ "your wallet"}`, true);
       const data = V.registry.publishProofData(c.wallet, c.issuedAt, c.expiresAt, signature);
       let hash;
       try {
@@ -1029,7 +1028,7 @@
   function statusRow(rec, identityId) {
     if (rec.registered && rec.identity.toLowerCase() === identityId) return { name: "Registry status", result: "The identity is still registered to this wallet.", state: "pass" };
     if (!rec.registered)
-      return { name: "Registry status", result: "The wallet has revoked its identity since. Revocation does not invalidate a proof published before it.", state: "info" };
+      return { name: "Registry status", result: "The wallet has revoked its identity since. Revocation does not invalidate a proof published before it.", state: "info", revoked: true };
     return {
       name: "Registry status",
       result: `The wallet has replaced this identity with ${shortId(rec.address)}. A proof published before the change stays valid.`,
@@ -1037,7 +1036,7 @@
     };
   }
   const statusSentence = (row) =>
-    !row ? "" : row.state === "pass" ? " The identity is still registered to this wallet." : / revoked /.test(row.result) ? " The wallet has since revoked this identity; that does not undo this proof." : " The wallet has since replaced this identity; that does not undo this proof.";
+    !row ? "" : row.state === "pass" ? " The identity is still registered to this wallet." : row.revoked ? " The wallet has since revoked this identity; that does not undo this proof." : " The wallet has since replaced this identity; that does not undo this proof.";
 
   async function verifyFile(text, ctx) {
     const f = parseProofFile(text);
@@ -1406,7 +1405,7 @@
           };
         else if (err instanceof VerifyError) {
           v.rows.push({ name: "Proof file", result: err.message, state: "fail" });
-          v.result = { verdict: err.verdict, title: err.verdict === "Unsupported" ? "Unsupported file" : "Invalid proof file", scope: err.message };
+          v.result = { verdict: err.verdict, title: err.verdict === /*tr*/ "Unsupported" ? "Unsupported file" : "Invalid proof file", scope: err.message };
         } else {
           const message = signal.aborted ? `${CHAIN} did not answer in time. Try again.` : plain(err);
           v.rows.push({ name: "Chain", result: message, state: "unknown" });
@@ -1557,7 +1556,7 @@
           return p.challenge && copy(challengeText(p.challenge), { set status(t) { p.challengeStatus = t; } });
         case "again":
           resetChallenge(p);
-          p.trace = p.trace.filter((r) => r.name === "Identity key");
+          p.trace = p.trace.filter((r) => r.name === /*tr*/ "Identity key");
           return changed();
       }
       return;

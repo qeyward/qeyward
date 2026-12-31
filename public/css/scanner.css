@@ -51,7 +51,7 @@
   .scan-table td[data-label]:before{content:attr(data-label);color:var(--muted);font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;display:block}
   .scan-table td:first-child{grid-column:1/-1}
   .scan-table td.num{text-align:left}
-  .scan-table td[colspan],.scan-table td[data-label="Since the last check"]{grid-column:1/-1}
+  .scan-table td[colspan],.scan-table td.scan-cell-changes{grid-column:1/-1}
   .scan-cell-remove{grid-row:1;grid-column:2;justify-self:end;width:auto}
   .scan-table tr:has(.scan-cell-remove) td:first-child{grid-column:1}
 }

@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { keccak_256 } from "@noble/hashes/sha3.js";
 import { build } from "esbuild";
+import { translatePlugin } from "./i18n.mjs";
 
 export const FACTORY = "0x4e59b44847b379578588920ca78fbf26c0b4956c";
 const hex = (b) => Buffer.from(b).toString("hex");
@@ -133,23 +134,27 @@ function pinnedBlocks(root) {
   return out;
 }
 
+// The same bundle with its messages in another language: dist/js/<code>/qeyward-core.js.
+export async function buildCoreIn(root, dist, lang) {
+  await build({ ...coreBundle(root), outfile: join(dist, "js", lang.code, "qeyward-core.js"), charset: "utf8", plugins: [translatePlugin(lang.tr)] });
+}
+const coreBundle = (root) => ({
+  entryPoints: [join(root, "src", "lib", "core.js")],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  globalName: "Qeyward",
+  target: ["es2020"],
+  legalComments: "eof",
+  logLevel: "warning",
+});
 export async function buildCore(root, dist, chainId) {
   const d = deployments(root, chainId);
   checkPinned(root, d);
   const pub = { chainId: d.chainId, factory: d.factory, salt: d.salt, contracts: d.contracts, blocks: pinnedBlocks(root) };
   mkdirSync(join(root, "src", "lib"), { recursive: true });
   writeFileSync(join(root, "src", "lib", "deployments.gen.json"), JSON.stringify(pub, null, 2) + "\n");
-  await build({
-    entryPoints: [join(root, "src", "lib", "core.js")],
-    bundle: true,
-    minify: true,
-    format: "iife",
-    globalName: "Qeyward",
-    target: ["es2020"],
-    outfile: join(dist, "js", "qeyward-core.js"),
-    legalComments: "eof",
-    logLevel: "warning",
-  });
+  await build({ ...coreBundle(root), outfile: join(dist, "js", "qeyward-core.js") });
   // Init code for the /deploy page (only that page loads it).
   const data = {
     ...pub,

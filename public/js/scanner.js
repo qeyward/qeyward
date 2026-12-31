@@ -80,7 +80,7 @@
     const res = await window.Site.rpcFetch(method, params, signal);
     if (!res.ok) throw new Error(`${EVM.name} RPC answered with HTTP ${res.status}. Try again shortly.`);
     const body = await res.json();
-    if (body.error) throw new Error(`${EVM.name} RPC error: ${body.error.message || "unknown"}.`);
+    if (body.error) throw new Error(`${EVM.name} RPC error: ${body.error.message || /*tr*/ "unknown"}.`);
     return body.result;
   }
   const hexInt = (v) => BigInt(typeof v === "string" && /^0x[0-9a-f]*$/i.test(v) ? (v === "0x" ? "0x0" : v) : "0x0");
@@ -182,6 +182,8 @@
     return key ? { key, name: list[key].contract || list[key].name || key } : null;
   }
 
+  const TYPE_TEXT = { Contract: "Contract", "Delegated account (EIP-7702)": "Delegated account (EIP-7702)", "Externally owned account": "Externally owned account" };
+  const typeText = (type) => TYPE_TEXT[type] || type;
   // What the account is and which protection level the evidence supports (shared by full and batch scans).
   function classify(address, nonce, code, identity) {
     const bytecode = String(code || "0x").toLowerCase();
@@ -189,7 +191,8 @@
     const contract = bytecode !== "0x" && !delegation;
     const sent = Number(hexInt(nonce));
     const exposure = contract ? "contract" : delegation || sent > 0 ? "exposed" : "hidden";
-    const type = contract ? "Contract" : delegation ? "Delegated account (EIP-7702)" : "Externally owned account";
+    // The kind of account, as saved in this browser and in the CSV file; TYPE_TEXT is what the page shows.
+    const type = contract ? /*en*/ "Contract" : delegation ? /*en*/ "Delegated account (EIP-7702)" : /*en*/ "Externally owned account";
     const registered = identity.availability === "complete" && identity.registered;
     const qeyward = contract ? qeywardContract(address) : null;
     const protection = contract ? (ENFORCING.has(qeyward?.key) ? "PQ_ENFORCED" : "UNDETERMINED") : identity.availability === "complete" && identity.transfers > 0 ? "PQ_ATTESTED" : registered ? "IDENTITY_LINKED" : "CLASSICAL";
@@ -305,7 +308,7 @@
     ).join("");
     const levels = LEVELS.map((l) => `<li>${mark(l.id)}<div><strong>${esc(l.label)}</strong><p>${esc(l.description)}</p></div></li>`).join("");
     return (
-      `<div class="scan-grid"><div>${panel("What we inspect", "06 checks", `<ul class="scan-checklist">${checks}</ul>`)}</div>` +
+      `<div class="scan-grid"><div>${panel("What we inspect", /*tr*/ "06 checks", `<ul class="scan-checklist">${checks}</ul>`)}</div>` +
       `<div>${panel("Protection levels", "", `<ul class="scan-levels">${levels}</ul><p class="scan-panel-note">Levels summarize observable evidence at the time of the scan.</p>`)}` +
       `${recentPanel(scans, false)}</div></div>`
     );
@@ -384,7 +387,7 @@
     else if (c.availability === "complete")
       body = `<p>No ${esc(SITE.short)} Identity is registered to this address.</p><a href="${esc(Site.href("/identity"))}">Create one →</a>`;
     else if (c.availability === "undeployed") body = `<p>The ${esc(SITE.short)} registry contract is not deployed on ${esc(EVM.name)} yet, so there is nothing to look up.</p>`;
-    else body = `<p>The registry could not be read: ${esc(c.reason || "unknown error")}.</p>`;
+    else body = `<p>The registry could not be read: ${esc(c.reason || /*tr*/ "unknown error")}.</p>`;
     return panel(`${SITE.short} Identity`, c.availability === "complete" ? (c.registered ? "Registered" : "None") : c.availability === "undeployed" ? "Not deployed" : "Unavailable", body);
   }
 
@@ -440,7 +443,7 @@
   function evmSummaryView({ scan, cached }) {
     const e = scan.evm;
     return (
-      `<section class="scan-summary"><div class="scan-summary-top"><div><h2>${mark(scan.protection)}${esc(levelLabel(scan.protection))}</h2><p>${esc(e.type)} · ${esc(
+      `<section class="scan-summary"><div class="scan-summary-top"><div><h2>${mark(scan.protection)}${esc(levelLabel(scan.protection))}</h2><p>${esc(typeText(e.type))} · ${esc(
         EVM.name,
       )}</p></div><div class="scan-actions"><button type="button" class="scan-button" data-action="rescan">Scan again</button><button type="button" class="scan-button" data-action="share">Share card</button>${watchButton(scan.address)}<a class="scan-button" href="${esc(
         addressUrl(scan.address),
@@ -479,7 +482,7 @@
     const state = exposureOf(scan);
     const rows = [
       {
-        result: e.type,
+        result: typeText(e.type),
         status: "complete",
         evidence: e.codeBytes ? `The address holds ${e.codeBytes.toLocaleString("en-US")} bytes of code.` : "The address holds no code, so a private key controls it.",
       },
@@ -517,7 +520,7 @@
         r.status,
       )}</span></summary><p>${esc(check.description)} ${esc(r.evidence)}</p></details></li>`;
     }).join("");
-    return panel("Inspection results", "06 checks", `<ol class="scan-inspection">${items}</ol>`);
+    return panel("Inspection results", /*tr*/ "06 checks", `<ol class="scan-inspection">${items}</ol>`);
   }
 
   function evmProfileView(scan) {
@@ -527,7 +530,7 @@
       "Cryptographic profile",
       "",
       details([
-        ["Account type", txt(e.type)],
+        ["Account type", txt(typeText(e.type))],
         ["Native signing", state === "contract" ? "None (contract code)" : "ECDSA over secp256k1"],
         ["Address derivation", "Last 20 bytes of Keccak-256(public key)"],
         ["Public key exposure", txt(EXPOSURE_LABEL[state])],
@@ -638,7 +641,7 @@
       p.phase === "scanning"
         ? `Scanning ${short(p.address)}…`
         : p.phase === "result"
-          ? `Scan complete: ${levelLabel(p.response.scan.protection)}. ${p.response.scan.evm.type} on ${p.response.scan.network}.`
+          ? `Scan complete: ${levelLabel(p.response.scan.protection)}. ${typeText(p.response.scan.evm.type)} on ${p.response.scan.network}.`
           : "";
     if (announcer.textContent !== text) announcer.textContent = text;
   }
@@ -661,7 +664,7 @@
   }
 
   function recentSection() {
-    return [...output.querySelectorAll(".scan-panel")].find((s) => s.querySelector(".scan-strip h2")?.textContent === "Recent scans");
+    return [...output.querySelectorAll(".scan-panel")].find((s) => s.querySelector(".scan-strip h2")?.textContent === /*tr*/ "Recent scans");
   }
 
   function bindRecent() {
@@ -779,7 +782,7 @@
   const NET_KEY = String(EVM.chainId);
   const ACCOUNT_SHORT = { Contract: "Contract", "Delegated account (EIP-7702)": "EIP-7702", "Externally owned account": "Key (EOA)" };
   const EXPOSURE_SHORT = { exposed: "Exposed", hidden: "Not revealed", contract: "No key pair" };
-  const count = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+  const count = (n, one, many = SITE.lang ? one : one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
   const errorText = (err) =>
     err?.name === "TimeoutError" || err?.name === "AbortError"
       ? `${EVM.name} RPC did not answer in time.`
@@ -854,7 +857,7 @@
     if (!r) return "";
     if (!r.ok) return `<tr data-error="true">${td("Address", addrButton(r.address))}<td colspan="6" class="scan-cell-error" data-label="Error">${esc(r.error)}</td></tr>`;
     return (
-      `<tr>${td("Address", addrButton(r.address))}${td("Account", esc(ACCOUNT_SHORT[r.type] || r.type))}${td("Public key", esc(EXPOSURE_SHORT[r.exposure]))}` +
+      `<tr>${td("Address", addrButton(r.address))}${td("Account", esc(ACCOUNT_SHORT[r.type] || typeText(r.type)))}${td("Public key", esc(EXPOSURE_SHORT[r.exposure]))}` +
       `${td("Transactions", txt(r.transactions.toLocaleString("en-US")), "num")}${td(EVM.currency, txt(formatNative(r.wei)), "num")}` +
       `${td("Identity", r.identity === undefined ? "Unknown" : r.identity ? `Registered${r.transfers ? ` · ${esc(count(r.transfers, "transfer"))}` : ""}` : "None")}${td("Level", levelCell(r.protection), "lvl")}</tr>`
     );
@@ -1054,7 +1057,7 @@
   function changesOf(prev, now) {
     if (!prev) return null;
     const out = [];
-    if (prev.type !== now.type) out.push(`Account type: ${prev.type} → ${now.type}`);
+    if (prev.type !== now.type) out.push(`Account type: ${typeText(prev.type)} → ${typeText(now.type)}`);
     if (prev.exposure === "hidden" && now.exposure === "exposed") out.push("Public key exposed: first signed transaction");
     else if (prev.exposure !== now.exposure) out.push(`Public key: ${EXPOSURE_LABEL[prev.exposure] || prev.exposure} → ${EXPOSURE_LABEL[now.exposure]}`);
     if (now.transactions > prev.transactions) out.push(`+${count(now.transactions - prev.transactions, "transaction")} signed`);
@@ -1099,7 +1102,7 @@
         `<tr data-changed="${!!(e.changes && e.changes.length)}">${td("Address", addrButton(e.address))}` +
         `${td("Level", s ? levelCell(s.protection) : "–", "lvl")}${td("Public key", s ? esc(EXPOSURE_SHORT[s.exposure] || "") : "–")}` +
         `${td("Transactions", s ? txt(Number(s.transactions).toLocaleString("en-US")) : "–", "num")}${td(EVM.currency, s ? txt(formatNative(s.wei)) : "–", "num")}` +
-        `${td("Since the last check", changes)}<td class="scan-cell-remove"><button type="button" class="scan-remove" data-unwatch="${esc(e.address)}" aria-label="Remove ${esc(e.address)} from the watchlist">×</button></td></tr>`
+        `${td("Since the last check", changes, "scan-cell-changes")}<td class="scan-cell-remove"><button type="button" class="scan-remove" data-unwatch="${esc(e.address)}" aria-label="Remove ${esc(e.address)} from the watchlist">×</button></td></tr>`
       );
     };
     // A saved entry in an unexpected shape shows as unreadable instead of stopping the whole page.
@@ -1175,7 +1178,7 @@
       });
       saveWatch(next);
       watchSay(
-        `Checked ${count(list.length, "address", "addresses")} at block ${run.block.toLocaleString("en-US")}: ${changed ? `${count(changed, "address", "addresses")} changed` : "no changes"}${failed ? ` · ${failed} could not be read` : ""}.`,
+        `Checked ${count(list.length, "address", "addresses")} at block ${run.block.toLocaleString("en-US")}: ${changed ? /*tr*/ `${count(changed, "address", "addresses")} changed` : /*tr*/ "no changes"}${failed ? ` · ${failed} could not be read` : ""}.`,
         failed === list.length,
       );
     } catch (err) {

@@ -488,7 +488,7 @@ The layout is built for **320 px phones to 2560 px screens**, in portrait and la
 - **A looping 3D video** behind the homepage hero (WebM and MP4, 720p on small screens). It loads only when visible, pauses when off-screen, and is replaced by a still image when the system asks for reduced motion or the browser asks to save data.
 - **Reduced motion** is respected everywhere: figures are drawn once, page transitions are instant, smooth scrolling is off.
 - **Accessible by default**: semantic HTML, visible focus rings, keyboard navigation, labelled controls.
-- **English only**, with dates and times in UTC, so every visitor reads the same thing.
+- **English and Simplified Chinese**: every page is also under `/zh/`, with an EN / 中文 switch in the header. English is the default and the source; see [Languages](#languages). Dates and times are in UTC.
 - **Typography**: IBM Plex Mono and Archivo, self-hosted (SIL Open Font License). No external font requests.
 
 ## Tech stack
@@ -557,7 +557,8 @@ This builds the site into `dist/` and serves it at http://localhost:4173.
 | `npm run test:agent-kit` | The agent kit end to end on a local chain |
 | `npm run test:mldsa` | The Solidity verifier against an independent implementation |
 | `npm run test:acvp` | The Solidity verifier against NIST's ACVP test vectors |
-| `npm run e2e:<flow>` | One flow in a browser against `npm run chain` (build with `node build.mjs --no-privy` first): `identity`, `wallet`, `vault`, `recovery`, `messages`, `agents`, `feed`, `login`, `signer`; `deploy` runs against `npm run chain -- --no-deploy` and deploys every contract from the page |
+| `npm run e2e:<flow>` | One flow in a browser against `npm run chain` (build with `node build.mjs --no-privy` first): `identity`, `wallet`, `vault`, `recovery`, `messages`, `agents`, `feed`, `login`, `signer`, `chinese`; `deploy` runs against `npm run chain -- --no-deploy` and deploys every contract from the page |
+| `npm run i18n` | Build, then list every phrase of the site that has no Chinese translation, or a translation that is no longer used |
 | `npm run agent` | The [agent kit](tools/agent-kit/README.md) (`npm run agent -- help`) |
 | `npm run chain` | Local chain with the contracts deployed |
 
@@ -590,6 +591,12 @@ Everything brand-, network- and theme-specific lives in [`site.config.json`](sit
 | `legal` | `entity`, `email` and `jurisdiction` for the Privacy, Terms and Disclaimer pages. Empty fields are fine: with `repo` set, the pages then say the site is run by "the maintainers of the open-source Qeyward project" and give the X profile (when `x` is set), the Telegram group (when `telegram` is set), the GitHub issue tracker and the private vulnerability form as contacts (without `repo`, "the operators of Qeyward" and the X profile and Telegram group, if any), and leave out the governing-law clause |
 | `theme` | Light and dark colours: `page`, `surface`, `ink`, `muted`, `border` and `signal`. Written to `css/theme.css` |
 | `year` | Copyright year in the footer |
+
+### Languages
+
+The pages in `src/pages` and `src/docs` and the scripts in `public/js` are written in English. The build makes the Chinese site from them: `/zh/` pages, `/js/zh/` scripts, a Chinese signer frame and a Chinese documentation index. The translations are phrase books, `src/i18n/zh/*.json`, that map each English phrase to its Chinese one (`null` keeps the English). In a phrase, `<1>…</1>` and `<2/>` stand for the page's own markup and `{1}` for a value a script fills in; keep each of them once.
+
+After changing any text, run `npm run i18n`. It fails and lists the phrases that have no translation, and translations that nothing uses. In a script, `/*en*/` before a string keeps it in English and `/*tr*/` marks a short string to translate. `scripts/i18n.mjs` explains the rules.
 
 ### Brand assets
 
@@ -629,7 +636,7 @@ The promo video (43 seconds, 1920×1080, no audio) is `launch/promo.html` render
 
 The contract tests, the verifier tests and `npm run chain` run on anvil (see [Getting started](#getting-started)). Each test run starts its own anvil on a free port (`ANVIL_PORT` picks one) and stops it at the end; `scripts/anvil.mjs` starts it and fails with install instructions when anvil is missing.
 
-The [CI](.github/workflows/ci.yml) workflow runs on every push and pull request, and weekly: the site build, links and offline export, the smoke test, the reproduction of the verifier source by `contracts/tools/gen-mldsa44.mjs` and of `contracts/out/` by the pinned compiler, byte for byte, `test:contracts`, `test:adversarial`, the recovery, inbox and launchpad tests (each with the mock verifier and with `-- --real`), the agent kit test, `test:mldsa` and `test:acvp`. The [CodeQL](.github/workflows/codeql.yml) workflow scans the JavaScript and the workflow files for security problems on pushes to `main`, on pull requests to `main` and weekly; its results are under **Security → Code scanning**.
+The [CI](.github/workflows/ci.yml) workflow runs on every push and pull request, and weekly: the site build, the check that every phrase is translated, links and offline export, the smoke test, the reproduction of the verifier source by `contracts/tools/gen-mldsa44.mjs` and of `contracts/out/` by the pinned compiler, byte for byte, `test:contracts`, `test:adversarial`, the recovery, inbox and launchpad tests (each with the mock verifier and with `-- --real`), the agent kit test, `test:mldsa` and `test:acvp`. The [CodeQL](.github/workflows/codeql.yml) workflow scans the JavaScript and the workflow files for security problems on pushes to `main`, on pull requests to `main` and weekly; its results are under **Security → Code scanning**.
 
 `scripts/e2e/harness.cjs` provides Playwright helpers for the end-to-end tests against the local chain: it routes the public RPC to the local node and announces a test wallet through EIP-6963.
 
@@ -779,6 +786,7 @@ scripts/
   e2e/smoke.cjs           opens every page and the menu on a desktop and a phone
   e2e/*.cjs               drive each flow in a browser against the local chain
   e2e/agent-kit.mjs       runs the agent kit end to end
+  i18n.mjs                turns the English pages and scripts into another language with its phrase books
   update-contributors.mjs writes the contributor list into this README
   build-privy.mjs         bundles Privy's sign-in into dist/js/privy/
 tools/
@@ -792,6 +800,7 @@ src/
   pages/*.html            pages (JSON front matter on line 1)
   docs/**/*.html          documentation
   partials/header.html    shared header
+  i18n/zh/*.json          phrase books of the Chinese site
   privy/bridge.jsx        mounts Privy and hands its wallet to site.js
 build.mjs                 builds src/ + public/ into dist/
 site.config.json          brand, network, legal and theme

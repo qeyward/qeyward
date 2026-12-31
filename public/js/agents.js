@@ -245,7 +245,7 @@
           ? "—"
           : d.taxBps
           ? `${esc(U.taxText(d.taxBps))} of each buy and sell → ${
-              S.feeMode === "treasury" ? "the agent’s treasury" : d.feeTo ? `<code>${esc(d.feeTo)}</code>${S.feeMode === "wallet" ? " (your wallet)" : ""}` : "your wallet"
+              S.feeMode === "treasury" ? "the agent’s treasury" : d.feeTo ? `<code>${esc(d.feeTo)}</code>${S.feeMode === "wallet" ? " (your wallet)" : ""}` : /*tr*/ "your wallet"
             }`
           : "None",
       ],
@@ -253,7 +253,7 @@
     ];
     $("summary").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     const btn = $("launch");
-    const missing = S.live === false ? "not deployed" : !keyReady ? "key" : !d.ok ? "details" : !symbolOk ? "ticker" : null;
+    const missing = S.live === false ? /*tr*/ "not deployed" : !keyReady ? "key" : !d.ok ? "details" : !symbolOk ? "ticker" : null;
     btn.disabled = S.busy || !!missing;
     btn.textContent = S.busy ? "Launching…" : !wallet.address && !missing ? "Connect a wallet to launch" : "Launch the agent";
     const st = $("launch-status");

@@ -101,7 +101,7 @@
       $("file-state").textContent = "Not a backup";
       $("open-state").textContent = "Choose a file first";
       testBtn.disabled = true;
-      states[0] = { state: "fail", note: esc(/not a supported/.test(err.message) ? `${err.message} It may be a proof or another file.` : err.message) };
+      states[0] = { state: "fail", note: esc(err.code === "backup-format" ? `${err.message} It may be a proof or another file.` : err.message) };
       render();
       progress.textContent = "Stopped at step 1";
       conclude("bad", "This file cannot be tested. Choose the file the Identity page saved when you exported the backup.");
@@ -145,12 +145,12 @@
     if (!st.registry) throw Error(`The ${SITE.short} contracts are not deployed on ${EVM.name}.`);
     const rec = await V.registry.identityOf(wallet, signal);
     if (rec.registered && rec.identity.toLowerCase() === idHex) {
-      const since = rec.registeredAt ? ` since ${window.Site.when(rec.registeredAt * 1000, "long")}` : "";
+      const since = rec.registeredAt ? /*tr*/ ` since ${window.Site.when(rec.registeredAt * 1000, "long")}` : "";
       set(4, "done", `Wallet <a href="${esc(explorerUrl("address", wallet))}" target="_blank" rel="noreferrer"><code>${esc(short(wallet))}</code></a> is registered with this identity${esc(since)}.`);
     } else if (rec.registered) {
       set(4, "warn", `Wallet <code>${esc(short(wallet))}</code> is now registered with another identity, <code>${esc(shortId(rec.identity))}</code>. This backup holds a different key (an earlier one, or one never registered): keep it while anything below is still held under its identity.`);
     } else {
-      const other = window.Site.NETWORKS?.testnet ? ` If you registered on ${EVM.testnet ? "mainnet" : "the testnet"}, switch networks in the menu and test again.` : "";
+      const other = window.Site.NETWORKS?.testnet ? ` If you registered on ${EVM.testnet ? /*tr*/ "mainnet" : /*tr*/ "the testnet"}, switch networks in the menu and test again.` : "";
       set(4, "warn", `No identity is registered for wallet <code>${esc(short(wallet))}</code> on ${esc(EVM.name)}.${esc(other)}`);
     }
 
@@ -251,8 +251,8 @@
       conclude(
         "ok",
         `<strong>This backup works.</strong> It opens with your passphrase and holds the ML-DSA-44 key of identity <code>${esc(shortId(id.address))}</code>` +
-          (matches ? `, the identity registered to your wallet on ${esc(EVM.name)}.` : ".") +
-          " Keep it where it is, with a second copy somewhere else.",
+          (matches ? `, the identity registered to your wallet on ${esc(EVM.name)}` : "") +
+          ". Keep it where it is, with a second copy somewhere else.",
       );
     } catch (err) {
       if (signal.aborted) return;

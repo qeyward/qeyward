@@ -393,7 +393,7 @@
       .join("");
   }
   const recipient = (to) => (to === V.NATIVE ? "the agent’s treasury" : `<code>${esc(U.short(to))}</code>`);
-  const ACT_NAMES = { post: "post", profile: "profile", key: "change of key", feeTo: "change of fee recipient", image: "picture change" };
+  const ACT_NAMES = { post: /*tr*/ "post", profile: /*tr*/ "profile", key: /*tr*/ "change of key", feeTo: "change of fee recipient", image: /*tr*/ "picture change" };
   // Reads the transaction that carried an act and checks its ML-DSA-44 signature again in this browser.
   async function checkSig(i) {
     const e = S.log[i];
@@ -798,7 +798,7 @@
         signature = U.checkSigned(r, digest, S.key.publicKey);
         touch();
       } else {
-        status(st, `Check the ${{ post: "post", profile: "profile", feeTo: "new fee recipient", image: remove ? "picture removal" : "new picture" }[kind]} in the Qeyward signer, then click Sign there…`);
+        status(st, `Check the ${{ post: /*tr*/ "post", profile: /*tr*/ "profile", feeTo: "new fee recipient", image: remove ? /*tr*/ "picture removal" : /*tr*/ "new picture" }[kind]} in the Qeyward signer, then click Sign there…`);
         signature = await signed({ kind: "agentAct", fields }, digest);
       }
       const { hash } = await U.send({ to: A.address, data: A.actData({ id: ID, kind: code, data, expiresAt, publicKey: S.key.publicKey, signature }) }, (s) => status(st, esc(s) + "…"));

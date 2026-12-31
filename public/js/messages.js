@@ -60,7 +60,7 @@
   // JSON-RPC call that keeps the error data, so contract reverts can be explained.
   async function rpcRaw(method, params) {
     const res = await Site.rpcFetch(method, params);
-    if (!res.ok) throw new Error(`${EVM.name} RPC ${method} failed (${res.status})`);
+    if (!res.ok) throw Object.assign(new Error(`${EVM.name} RPC ${method} failed (${res.status})`), { httpStatus: res.status });
     const json = await res.json();
     if (json.error) {
       const e = new Error(json.error.message || `${EVM.name} RPC error`);
@@ -547,7 +547,7 @@
       try {
         reg = await V.registry.identityOf(p.wallet);
       } catch (err) {
-        return { error: /no data/i.test(String(err?.message)) ? `The identity registry could not be read on ${EVM.name}.` : rpcMessage(err) };
+        return { error: err?.code === "no-data" ? `The identity registry could not be read on ${EVM.name}.` : rpcMessage(err) };
       }
       if (!reg.registered) return { error: "This wallet has no registered identity, so it has no inbox. Ask for its identity address instead.", wallet: p.wallet };
       id = reg.identity;
@@ -938,7 +938,7 @@
     const busy = w.busy || !!S.op;
     const blocked = look.state === "ready" && !look.kemKey;
     const size = sizeOf(bytes, sign);
-    const sender = wallet.address ? `your wallet ${addrLink(wallet.address, false)}` : "the wallet that sends it";
+    const sender = wallet.address ? /*tr*/ `your wallet ${addrLink(wallet.address, false)}` : "the wallet that sends it";
     const publicNote =
       `<p class="vault-note" data-public><strong>Public once sent:</strong> ${sender}, the recipient’s identity, the time, and the size (about ${esc(num(size))} bytes, which shows roughly how long the text is). ` +
       `<strong>Encrypted:</strong> the text${sign ? " and your identity, which signs it" : ""}. Only the recipient’s key can read it.</p>`;

@@ -40,6 +40,10 @@
   // All-in-one HTML file: every page lives in one file and is shown in a frame by
   // a small router in the parent, which also hands over the query and fragment.
   const BUNDLE = !!SITE.bundle && window.parent !== window && !!window.parent.__app;
+  // The site in another language lives under its own folder: SITE.base is "/zh" on the Chinese pages and empty on
+  // the English ones. SITE.route stays the English route; page links written as "/scanner" get the folder here.
+  const BASE = OFFLINE ? "" : SITE.base || "";
+  const LOCALE = SITE.locale || "en-US";
   const search = () => (BUNDLE ? SITE.search || "" : location.search);
   const fragment = () => (BUNDLE ? SITE.hash || "" : location.hash);
   // Go to another page of the site (path such as "/scanner?address=…").
@@ -58,8 +62,10 @@
   function pagePath(path) {
     if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//")) return path;
     const m = path.match(/^([^?#]*)(.*)$/);
-    if (m[1] === "/" || m[1].endsWith("/") || ASSET.test(m[1])) return path;
-    return m[1] + "/" + m[2];
+    if (ASSET.test(m[1])) return path;
+    const page = m[1].endsWith("/") ? m[1] : m[1] + "/";
+    const own = !BASE || page.startsWith(BASE + "/") || (SITE.english || []).some((p) => page.startsWith(p + "/"));
+    return (own ? "" : BASE) + page + m[2];
   }
   function href(path) {
     if (!OFFLINE || typeof path !== "string" || !path.startsWith("/") || path.startsWith("//")) return pagePath(path);
@@ -69,10 +75,12 @@
     return SITE.root + (clean ? clean.slice(1) : "index") + ".html" + m[2];
   }
   function relink(root) {
-    if (!OFFLINE) return;
+    if (!OFFLINE && !BASE) return;
     const fix = (a) => {
       const v = a.getAttribute("href");
-      if (v && v.startsWith("/") && !v.startsWith("//") && !v.startsWith("/api/")) a.setAttribute("href", href(v));
+      if (!v || !v.startsWith("/") || v.startsWith("//") || v.startsWith("/api/") || a.hasAttribute("hreflang")) return;
+      const to = href(v);
+      if (to !== v) a.setAttribute("href", to);
     };
     if (root.matches?.("a[href]")) fix(root);
     root.querySelectorAll?.("a[href]").forEach(fix);
@@ -147,7 +155,7 @@
   }
   async function rpc(method, params = [], signal) {
     const res = await rpcFetch(method, params, signal);
-    if (!res.ok) throw new Error(`${EVM.name} RPC ${method} failed (${res.status})`);
+    if (!res.ok) throw Object.assign(new Error(`${EVM.name} RPC ${method} failed (${res.status})`), { httpStatus: res.status });
     const json = await res.json();
     if (json.error) {
       // Keep the JSON-RPC code and revert data, so callers can decode custom errors.
@@ -736,7 +744,7 @@
 
   function timeout(promise, ms, message) {
     let timer;
-    return Promise.race([promise, new Promise((_, reject) => (timer = setTimeout(() => reject(new Error(message)), ms)))]).finally(() => clearTimeout(timer));
+    return Promise.race([promise, new Promise((_, reject) => (timer = setTimeout(() => reject(Object.assign(new Error(message), { code: "timeout" })), ms)))]).finally(() => clearTimeout(timer));
   }
   // Resolves with the first Privy state that `test` accepts (the current one included).
   function privyState(ctl, test, ms, message) {
@@ -756,7 +764,7 @@
           theme: look.theme,
           accent: look.accent,
           logo: new URL("/brand/logo-mark.svg", location.href).href,
-          header: `Connect to ${SITE.brand || "this site"}`,
+          header: `Connect to ${SITE.brand || /*tr*/ "this site"}`,
           // Linked in the footer of Privy's sign-in window.
           terms: new URL("/terms/", location.href).href,
           privacy: new URL("/privacy/", location.href).href,
@@ -766,7 +774,7 @@
       })
       .catch((err) => {
         privyLoad = null; // a later click may try again
-        throw new Error(/did not load/.test(err?.message || "") ? err.message : "Privy could not load.");
+        throw new Error(err?.code === "timeout" ? err.message : "Privy could not load.");
       });
     return privyLoad;
   }
@@ -1069,7 +1077,7 @@
     const d = value instanceof Date ? value : new Date(value);
     if (!Number.isFinite(d.getTime())) return "";
     const o = WHEN[kind] || WHEN.datetime;
-    const text = d.toLocaleString("en-US", { ...o, timeZone: "UTC", hourCycle: "h23" });
+    const text = d.toLocaleString(LOCALE, { ...o, timeZone: "UTC", hourCycle: "h23" });
     return o.hour ? `${text} UTC` : text;
   }
   const FILE_SKIP = ".file-pick, .pqt-file";
@@ -1150,10 +1158,10 @@
     );
   }
 
-  window.Site = { clamp, observeRect, esc, validAddress, rpc, rpcFetch, explorerUrl, formatEth, wallet, openWalletDialog, bindScramble, morph, tablist, THEME_EVENT, href, go, search, fragment, shareUrl, pagePath, withNetwork, bundle: BUNDLE, route: ROUTE, hdRatio, frameGuard, HD_FPS, HD_MAX_RATIO, EVM, NETWORK, NETWORKS, setNetwork, scanAddress, addressHint, reducedMotion, motionToggle, syncFile, when };
+  window.Site = { clamp, observeRect, esc, validAddress, rpc, rpcFetch, explorerUrl, formatEth, wallet, openWalletDialog, bindScramble, morph, tablist, THEME_EVENT, href, go, search, fragment, shareUrl, pagePath, withNetwork, base: BASE, locale: LOCALE, bundle: BUNDLE, route: ROUTE, hdRatio, frameGuard, HD_FPS, HD_MAX_RATIO, EVM, NETWORK, NETWORKS, setNetwork, scanAddress, addressHint, reducedMotion, motionToggle, syncFile, when };
 
   function boot() {
-    if (OFFLINE) {
+    if (OFFLINE || BASE) {
       relink(document);
       new MutationObserver((list) => list.forEach((m) => (m.type === "attributes" ? relink(m.target) : m.addedNodes.forEach(relink)))).observe(document.body, {
         subtree: true,

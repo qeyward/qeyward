@@ -35,7 +35,7 @@
   };
   const groupOf = (path) => GROUPS.find((g) => g.test(ext(path)));
   const size = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : n >= 1e3 ? `${Math.round(n / 1e3)} KB` : `${n} bytes`);
-  const plural = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+  const plural = (n, one, many = window.SITE.lang ? one : one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
   const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
   const isHash = (h) => /^[0-9a-f]{64}$/.test(h);
 
@@ -192,12 +192,12 @@
   async function load() {
     try {
       // The offline export (a folder of files, or one HTML file) has no integrity.json to read.
-      if (offline) throw new Error("offline copy");
+      if (offline) throw new Error(/*tr*/ "offline copy");
       const res = await fetch("/integrity.json", { cache: "no-store", credentials: "omit" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!data || !Array.isArray(data.files) || !data.files.every((f) => f && typeof f.path === "string" && Number.isFinite(f.bytes) && isHash(f.sha256))) {
-        throw new Error("unexpected format");
+        throw new Error(/*tr*/ "unexpected format");
       }
       list = data;
       renderList(data);

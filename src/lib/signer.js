@@ -39,7 +39,7 @@ const el = (tag, props = {}, ...kids) => {
 };
 const short = (s, a = 10, b = 6) => (String(s).length > a + b + 1 ? `${String(s).slice(0, a)}…${String(s).slice(-b)}` : String(s));
 const when = (seconds) =>
-  new Date(Number(seconds) * 1000).toLocaleString("en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) + " UTC";
+  new Date(Number(seconds) * 1000).toLocaleString(CFG.locale || "en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) + " UTC";
 const tick = () => new Promise((r) => setTimeout(r, 20));
 const lower = (a) => String(a || "").toLowerCase();
 
@@ -365,10 +365,10 @@ function cancel() {
 // encrypted key files (an agent's key, a recovery vault key); paper: a recovery vault key typed from paper.
 const FILES = { agent: agentKey, recovery: recoveryKey };
 const KINDS = {
-  identity: { noun: "backup", unlock: "Unlock your identity", label: "Passphrase", fact: "Identity" },
-  agent: { noun: "key file", unlock: "Unlock the agent's key", label: "Agent key passphrase", fact: "Agent key" },
-  recovery: { noun: "key file", unlock: "Unlock your recovery key", label: "Key file passphrase", fact: "Recovery key" },
-  paper: { noun: "paper key", unlock: "Type your paper key", label: "Paper key (14 groups of 4)", fact: "Paper key" },
+  identity: { noun: /*tr*/ "backup", unlock: "Unlock your identity", label: "Passphrase", fact: "Identity" },
+  agent: { noun: /*tr*/ "key file", unlock: "Unlock the agent's key", label: "Agent key passphrase", fact: "Agent key" },
+  recovery: { noun: /*tr*/ "key file", unlock: "Unlock your recovery key", label: "Key file passphrase", fact: "Recovery key" },
+  paper: { noun: /*tr*/ "paper key", unlock: "Type your paper key", label: "Paper key (14 groups of 4)", fact: "Paper key" },
 };
 const formatOf = (f) => (Object.hasOwn(KINDS, f) ? f : "identity");
 const paperField = () =>

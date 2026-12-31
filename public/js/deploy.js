@@ -11,7 +11,9 @@
   const main = document.querySelector("main.deploy-page");
   if (!main || !V) return;
   const $ = (k) => main.querySelector(`[data-deploy="${k}"]`);
-  const items = D?.items || [];
+  // The data file is the same for every language; the names shown here are translated.
+  const NAMES = { verifier: "ML-DSA-44 verifier", registry: "Identity registry", vault: "Vault", agents: "Agent launchpad", recovery: "Recovery vault", inbox: "Inbox" };
+  const items = (D?.items || []).map((i) => ({ ...i, name: NAMES[i.key] || i.name }));
   const offered = (i) => !(i.mainnetOnly && EVM.testnet);
   const state = { code: {}, gas: {}, gasPrice: null, busy: null, error: "", note: "", failed: false };
 
@@ -23,11 +25,11 @@
     item.key === "verifier"
       ? null
       : !state.code.verifier
-      ? "verifier"
+      ? /*tr*/ "verifier"
       : item.key === "agents" && !state.code.vault
-      ? "vault"
+      ? /*tr*/ "vault"
       : item.poolManager && !state.code.poolManager
-      ? "pool manager"
+      ? /*tr*/ "pool manager"
       : null;
   const ready = (item) => !needs(item);
   const saltOf = (item) => item.salt || D.salt;
@@ -36,7 +38,7 @@
   const poolManager = items.find((i) => i.poolManager && offered(i))?.poolManager || null;
   // Per-contract settings from contracts/compile.mjs: the verifier uses the legacy pipeline, the others via-IR.
   const settingsText = (s) =>
-    s ? `${s.viaIR ? "via-IR" : "legacy pipeline"} · optimizer ${Number(s.optimizer?.runs || 0).toLocaleString("en-US")} runs · EVM ${s.evmVersion}` : "See contracts/compile.mjs";
+    s ? `${s.viaIR ? "via-IR" : /*tr*/ "legacy pipeline"} · optimizer ${Number(s.optimizer?.runs || 0).toLocaleString("en-US")} runs · EVM ${s.evmVersion}` : "See contracts/compile.mjs";
 
   async function refresh() {
     state.failed = false;

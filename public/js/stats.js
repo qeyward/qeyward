@@ -53,11 +53,11 @@
     } else if (name === "TransferAttested") {
       ev.who = addr(log.topics[1]);
       const asset = addr(log.topics[3]);
-      ev.detail = asset === V.NATIVE ? `${formatEth(BigInt(word(log.data, 0)))} ${EVM.currency} to ${short(addr(log.topics[2]))}` : `token ${short(asset)} to ${short(addr(log.topics[2]))}`;
+      ev.detail = asset === V.NATIVE ? `${formatEth(BigInt(word(log.data, 0)))} ${EVM.currency} to ${short(addr(log.topics[2]))}` : /*tr*/ `token ${short(asset)} to ${short(addr(log.topics[2]))}`;
     } else {
       ev.who = addr(log.topics[3]);
       const asset = addr(log.topics[2]);
-      ev.detail = `${asset === V.NATIVE ? `${formatEth(BigInt(word(log.data, 0)))} ${EVM.currency}` : `token ${short(asset)}`} · identity ${short(String(log.topics[1]).slice(2))}`;
+      ev.detail = `${asset === V.NATIVE ? `${formatEth(BigInt(word(log.data, 0)))} ${EVM.currency}` : /*tr*/ `token ${short(asset)}`} · identity ${short(String(log.topics[1]).slice(2))}`;
     }
     return ev;
   }
@@ -74,13 +74,13 @@
     message.removeAttribute("data-error");
     net.textContent = `Reading ${EVM.name}…`;
     try {
-      if (!V) throw new Error("The contract library did not load. Reload the page.");
+      if (!V) throw Object.assign(new Error("The contract library did not load. Reload the page."), { plain: true });
       const registry = CONTRACTS.registry?.address;
       const vault = CONTRACTS.vault?.address;
       const st = await V.status(signal);
       if (!st.registry || !st.vault) {
         net.textContent = `${EVM.name} · chain ${EVM.chainId}`;
-        throw new Error(`The ${window.SITE.short} contracts are not deployed on ${EVM.name}, so there is nothing to count.`);
+        throw Object.assign(new Error(`The ${window.SITE.short} contracts are not deployed on ${EVM.name}, so there is nothing to count.`), { plain: true });
       }
       const latest = Number.parseInt(await window.Site.rpc("eth_blockNumber", [], signal), 16);
       // The totals are counters kept by the contracts. The latest events come from each contract's log index
@@ -120,7 +120,7 @@
       message.dataset.error = "true";
       message.textContent =
         err instanceof Error && !(err instanceof TypeError)
-          ? /not deployed|did not load/.test(err.message)
+          ? err.plain
             ? err.message
             : `${EVM.name} RPC could not answer (${err.message}). Press Read again.`
           : `Could not reach ${EVM.name}. Check your connection and read again.`;

@@ -53,6 +53,19 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.legal-translation {
+  max-width: 62ch;
+  margin: 1.1rem 0 0;
+  padding: .7rem 1rem;
+  border-left: 3px solid var(--ink);
+  background: var(--surface);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.legal-translation a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .legal-updated {
   display: inline-flex;
   gap: 0.6rem;

@@ -112,7 +112,7 @@
 
   /* The signer frame (V.signer) holds the unlocked key and locks it by itself after 15 minutes without use.
      The page keeps only the public part, and forgets it whenever the frame's key is locked. */
-  const SIGNER = `${SITE.short || "Qeyward"} signer`;
+  const SIGNER = /*tr*/ `${SITE.short || "Qeyward"} signer`;
   const LOCKED_IDLE = "The key was locked after 15 minutes without use. Unlock it again to continue.";
   function lockKey() {
     const had = !!S.key || V?.signer?.unlocked;
@@ -209,7 +209,7 @@
     try {
       backup = V.identityBackup.parse(value);
     } catch (err) {
-      throw new Error(/valid backup JSON/.test(err?.message) ? "The identity saved in this browser is damaged." : "The identity saved in this browser is not in a supported format.");
+      throw new Error(err?.code === "backup-json" ? "The identity saved in this browser is damaged." : "The identity saved in this browser is not in a supported format.");
     }
     if (backup.identity.wallet !== account) throw new Error("The identity saved in this browser is not in a supported format.");
     return backup;
@@ -493,7 +493,7 @@
     const selector = Object.keys(REVERT_BY_SELECTOR).find((s) => detail.includes(s));
     if (selector) return REVERT_BY_SELECTOR[selector];
     if (/insufficient funds|insufficient balance/.test(detail)) return `Not enough ${CUR} for this amount and the network fee.`;
-    return `The registry would reject this transfer (${cleanText(json.error.message, 120) || "reverted"}).`;
+    return `The registry would reject this transfer (${cleanText(json.error.message, 120) || /*tr*/ "reverted"}).`;
   }
 
   const STEP_LABELS = {
@@ -508,6 +508,7 @@
     const t = S.tokens?.find((x) => x.address === S.asset && x.decimals != null);
     return t ? { key: t.address, address: t.address, symbol: t.symbol || short(t.address), decimals: t.decimals, value: t.value } : null;
   }
+  const SWITCH_FIRST = `Switch your wallet to ${NET} to send.`;
   // Why sending is not possible right now, or "" when it is.
   function blocker() {
     if (!V) return "The signing library did not load. Reload the page.";
@@ -519,7 +520,7 @@
     if (S.idError) return "Your identity could not be read. Try again above.";
     if (!S.id?.registered) return "Register an ML-DSA-44 identity first.";
     if (!S.key) return "Unlock your identity above to sign.";
-    if (!wallet.onChain) return `Switch your wallet to ${NET} to send.`;
+    if (!wallet.onChain) return SWITCH_FIRST;
     return "";
   }
   function setFormError(field, text) {
@@ -555,7 +556,7 @@
   async function send() {
     if (S.flow?.busy) return;
     const reason = blocker();
-    if (reason && !(reason.startsWith("Switch") && S.key)) return render();
+    if (reason && !(reason === SWITCH_FIRST && S.key)) return render();
     S.sendNote = "";
     const input = validate();
     if (!input) return;
@@ -972,9 +973,9 @@
     const busy = !!S.flow?.busy;
     const reason = blocker();
     fieldset.disabled = busy;
-    const canSend = !reason || (reason.startsWith("Switch") && !!S.key);
+    const canSend = !reason || (reason === SWITCH_FIRST && !!S.key);
     submit.disabled = !canSend || busy;
-    submit.textContent = busy ? "Sending…" : reason.startsWith("Switch") && S.key ? `Switch to ${NET} and send` : "Sign and send";
+    submit.textContent = busy ? "Sending…" : reason === SWITCH_FIRST && S.key ? `Switch to ${NET} and send` : "Sign and send";
     form.querySelectorAll("input, select").forEach((el) => {
       const bad = S.formError?.field === el.name;
       el.setAttribute("aria-invalid", String(bad));
@@ -994,7 +995,7 @@
     hint.dataset.tone = S.formError ? "error" : reason && !canSend ? "blocked" : "ready";
 
     const tag = view("send-tag");
-    tag.textContent = busy ? "Sending" : reason.startsWith("Switch") && canSend ? "Other network" : canSend ? "Ready" : S.account ? (S.deploy === "missing" ? "Not live" : "Not ready") : "";
+    tag.textContent = busy ? "Sending" : reason === SWITCH_FIRST && canSend ? "Other network" : canSend ? "Ready" : S.account ? (S.deploy === "missing" ? "Not live" : "Not ready") : "";
 
     const flowBox = view("flow");
     if (S.flow) {

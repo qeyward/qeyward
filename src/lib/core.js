@@ -297,7 +297,7 @@ const AGENT_EVENTS = ["AgentLaunched", "ImageUpdated", "PoolOpened", "AgentPost"
 const rpc = (method, params, signal) => window.Site.rpc(method, params, signal);
 export async function read(to, signature, types, values, returns, signal) {
   const data = await rpc("eth_call", [{ to, data: calldata(signature, types, values) }, "latest"], signal);
-  if (!data || data === "0x") throw new Error("The contract returned no data.");
+  if (!data || data === "0x") throw Object.assign(new Error("The contract returned no data."), { code: "no-data" });
   return decode(returns, data);
 }
 const codeCache = new Map();
@@ -832,7 +832,7 @@ function agentRecord(b, at, id) {
 }
 async function rawCall(to, data, signal) {
   const out = await rpc("eth_call", [{ to, data }, "latest"], signal);
-  if (!out || out === "0x") throw new Error("The contract returned no data.");
+  if (!out || out === "0x") throw Object.assign(new Error("The contract returned no data."), { code: "no-data" });
   return fromHex(out);
 }
 function agentApi() {
@@ -1128,8 +1128,8 @@ function keyFile(type, label, noun) {
   };
   return api;
 }
-export const agentKey = keyFile("qeyward-agent-key", "Qeyward Agent Key v1", "an agent key");
-export const recoveryKey = keyFile("qeyward-recovery-key", "Qeyward Recovery Key v1", "a recovery key");
+export const agentKey = keyFile("qeyward-agent-key", "Qeyward Agent Key v1", /*tr*/ "an agent key");
+export const recoveryKey = keyFile("qeyward-recovery-key", "Qeyward Recovery Key v1", /*tr*/ "a recovery key");
 
 /* ---------- Paper keys ----------
    A recovery vault key written on paper: its 32-byte seed in Crockford base32 (52 characters, no I, L, O or U),
@@ -1203,7 +1203,7 @@ export const identityBackup = {
       try {
         data = JSON.parse(input);
       } catch {
-        throw new Error("This file is not valid backup JSON.");
+        throw Object.assign(new Error("This file is not valid backup JSON."), { code: "backup-json" });
       }
     }
     const id = data?.identity;
@@ -1223,7 +1223,7 @@ export const identityBackup = {
       !hex(data.iv, 12) ||
       !hex(data.ciphertext, 48)
     )
-      throw new Error("This file is not a supported Qeyward encrypted backup.");
+      throw Object.assign(new Error("This file is not a supported Qeyward encrypted backup."), { code: "backup-format" });
     return {
       version: 1,
       identity: { address: identityAddress(fromHex(id.publicKey)), publicKey: id.publicKey, wallet: id.wallet, createdAt: id.createdAt },
@@ -1329,7 +1329,7 @@ export const signer = (() => {
   const SRC = () => {
     const root = typeof window.SITE?.root === "string" ? window.SITE.root : "/";
     const dark = document.documentElement.dataset.theme === "dark";
-    return `${root}signer.html#theme=${dark ? "dark" : "light"}`;
+    return `${root}${window.SITE?.base && root === "/" ? window.SITE.base.slice(1) + "/" : ""}signer.html#theme=${dark ? "dark" : "light"}`;
   };
   const STYLE = `
 .vq-signer{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#0000007a}

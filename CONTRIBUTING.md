@@ -16,6 +16,7 @@ CI runs these on every pull request. You can run them yourself first:
 | Command | What it checks |
 |---|---|
 | `npm run build`, then `npm run check` | Every internal link, script, image and `#anchor` in `dist/` resolves, no template text is left, and every page has its metadata |
+| `npm run i18n` | Every phrase of the site has its Chinese translation in `src/i18n/zh/` (see [Languages](README.md#languages)). If you do not write Chinese, say so in the pull request |
 | `npm run test:smoke` | Opens every page of the built site in a browser, on a desktop and on a phone, and fails on page errors, files that do not load or horizontal overflow. Needs Playwright with Chromium: `npm i --no-save playwright && npx playwright install chromium` |
 | `npm test` | The contract tests: `npm run test:contracts`, `npm run test:adversarial`, `npm run test:recovery`, `npm run test:inbox` and `npm run test:agents`. They start a local anvil chain, so they need Foundry (`foundryup`); set `ANVIL` to use an anvil binary that is not on your `PATH`. CI also runs the last three with `-- --real` (real ML-DSA-44 signatures) |
 | `npm run test:agent-kit` | The agent kit end to end on a local chain. Also needs anvil |

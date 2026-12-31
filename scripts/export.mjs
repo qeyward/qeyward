@@ -1,6 +1,9 @@
 // Export the built site (dist/) as plain HTML files that work without a server.
 //
-//   node scripts/export.mjs
+//   npm run export      (node build.mjs --no-privy --english, then this script)
+//
+// The export holds the English pages: links and the search work by file name, so each language would need a copy of
+// everything.
 //
 // Writes:
 //   export/<slug>-html/       every page as a .html file with relative links, so you can
@@ -22,6 +25,11 @@ const site = join(outRoot, `${slug}-html`);
 
 if (!existsSync(join(dist, "index.html"))) {
   console.error("dist/ is missing: run `node build.mjs` first.");
+  process.exit(1);
+}
+
+if (existsSync(join(dist, "zh"))) {
+  console.error("dist/ holds the pages of other languages: run `npm run export`, which builds without them.");
   process.exit(1);
 }
 

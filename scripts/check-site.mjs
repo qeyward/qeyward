@@ -4,6 +4,8 @@
 //   (clean URLs resolve the way GitHub Pages and scripts/serve.mjs resolve them);
 // - every #fragment on an internal link names an id on the target page;
 // - no template token ({{NAME}}, or {NAME} written by mistake) or build marker (<!--if:...-->) is left in pages, scripts or the docs index;
+// - every translated page (dist/<language>/…) names its other versions, and links to translated pages, not to the
+//   English ones, except in the language switch;
 // - every page has a title, a description, a canonical link (and og:url) naming the page's own address and a
 //   preview image that exists;
 // - links to pages end with a slash ("/docs/"): GitHub Pages answers "/docs" with a redirect;
@@ -29,7 +31,9 @@ if (!existsSync(join(dist, "index.html"))) {
 const walk = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]));
 const files = walk(dist);
 // signer.html is the sandboxed signing frame (scripts/build-signer.mjs): not a page, so no metadata and no sitemap entry.
-const pages = files.filter((f) => f.endsWith(".html") && relative(dist, f) !== "signer.html");
+const pages = files.filter((f) => f.endsWith(".html") && !/(?:^|[\\/])signer\.html$/.test(relative(dist, f)));
+// The folder of a page in another language ("zh"), or "" for English.
+const langOf = (file) => relative(dist, file).match(/^(zh)[\\/]/)?.[1] || "";
 const problems = [];
 const problem = (file, msg) => problems.push(`${relative(dist, file) || "dist"}: ${msg}`);
 
@@ -87,7 +91,16 @@ for (const file of pages) {
     if (ogUrl !== own) problem(file, `og:url ${ogUrl || "(missing)"} is not the page's own address ${own}`);
   }
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
-  if (description && !is404) {
+  // hreflang: a page and its versions in other languages name each other.
+  if (SITE_URL && !is404) {
+    const lang = langOf(file);
+    const alt = new Map([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+    const twin = lang ? resolve(here.slice(lang.length + 1)) : resolve(`/zh${here}`);
+    if (lang && !twin) problem(file, "no English page at the same path");
+    if (twin && (alt.get(lang ? "zh-CN" : "en") !== SITE_URL + here || alt.get(lang ? "en" : "zh-CN") !== SITE_URL + urlPathOf(twin) || !alt.has("x-default"))) problem(file, "hreflang links do not name both versions of the page");
+    if (!new RegExp(`<html lang="${lang ? "zh-CN" : "en"}">`).test(html)) problem(file, "wrong <html lang>");
+  }
+  if (description && !is404 && !langOf(file)) {
     const n = [...unescape(description)].length;
     if (n < 70 || n > 160) notes.push(`${relative(dist, file)}: meta description is ${n} characters (aim for 70-160)`);
   }
@@ -112,6 +125,7 @@ for (const file of pages) {
 
   // Links and assets. Inline scripts are skipped: their strings are not links.
   const body = html.replace(/<script(?![^>]*\ssrc=)[^>]*>[\s\S]*?<\/script>/g, "");
+  const langLinks = new Set([...body.matchAll(/<a href="([^"]+)" hreflang=/g)].map((m) => m[1]));
   for (const [, attr, value] of body.matchAll(/\s(href|src|poster)="([^"]*)"/g)) {
     if (!value || /^(https?:|mailto:|tel:|data:|blob:|javascript:)/i.test(value) || value.startsWith("//")) continue;
     links++;
@@ -129,6 +143,8 @@ for (const file of pages) {
     }
     if (attr === "href" && value.startsWith("/") && target.endsWith("index.html") && !url.pathname.endsWith("/"))
       problem(file, `href="${value}" needs a trailing slash (${url.pathname}/): Pages redirects the address without it`);
+    if (attr === "href" && langOf(file) && target.endsWith(".html") && !langOf(target) && existsSync(join(dist, langOf(file), relative(dist, target))) && !langLinks.has(value))
+      problem(file, `href="${value}" leaves the ${langOf(file)} pages`);
     const frag = decodeURIComponent(url.hash.slice(1));
     if (frag && target.endsWith(".html") && !idsOf(target).has(frag)) problem(file, `${attr}="${value}": no id="${frag}" on ${relative(dist, target)}`);
   }
@@ -178,8 +194,7 @@ for (const file of files.filter((f) => [".js", ".json", ".css", ".webmanifest", 
 
 // Docs search index: every entry opens a page (with a trailing slash) and, with a #fragment, a section on it.
 {
-  const indexFile = join(dist, "docs-index.json");
-  if (existsSync(indexFile)) {
+  for (const indexFile of [join(dist, "docs-index.json"), join(dist, "zh", "docs-index.json")].filter(existsSync)) {
     for (const e of JSON.parse(readFileSync(indexFile, "utf8"))) {
       const url = new URL(e.href, "http://site.invalid/");
       const target = resolve(url.pathname);

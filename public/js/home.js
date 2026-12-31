@@ -966,11 +966,11 @@
     { name: "Verify", href: "/verify/", lead: "Independent cryptographic verification.", detail: "Check an identity, a published proof or a proof file against the registry, without connecting a wallet." },
   ];
   const PT_ENGINES = {
-    Identity: { engine: "Identity constructor", command: "identity --generate", steps: ["Initialize key material", "Expand the public matrix", "Derive public commitment", "Prepare registration"], result: "IDENTITY GENERATED" },
-    Wallet: { engine: "Attested transfer", command: "wallet --send", steps: ["Read registry nonce", "Sign Transfer digest (ML-DSA-44)", "Registry verifies on-chain", "Emit TransferAttested"], result: "TRANSFER ATTESTED" },
-    Vault: { engine: "Withdrawal authorizer", command: "vault --authorize", steps: ["Prepare sample request", "Sign withdrawal digest", "Compare commitments", "Check nonce, expiry and balance"], result: "AUTHORIZATION MATCHED" },
-    Scanner: { engine: "Wallet exposure scanner", command: "scan --wallet", steps: ["Inspect account", "Identify signature scheme", "Analyze public-key exposure", "Classify authorization"], result: "CLASSICAL CRYPTOGRAPHIC EXPOSURE" },
-    Verify: { engine: "Proof verifier", command: "verify --proof", steps: ["Load sample signature", "Verify the signature", "Compare commitments", "Resolve verification"], result: "PROOF MATCHED" },
+    /*tr*/ Identity: { engine: "Identity constructor", command: "identity --generate", steps: ["Initialize key material", "Expand the public matrix", "Derive public commitment", "Prepare registration"], result: "IDENTITY GENERATED" },
+    /*tr*/ Wallet: { engine: "Attested transfer", command: "wallet --send", steps: ["Read registry nonce", "Sign Transfer digest (ML-DSA-44)", "Registry verifies on-chain", "Emit TransferAttested"], result: "TRANSFER ATTESTED" },
+    /*tr*/ Vault: { engine: "Withdrawal authorizer", command: "vault --authorize", steps: ["Prepare sample request", "Sign withdrawal digest", "Compare commitments", "Check nonce, expiry and balance"], result: "AUTHORIZATION MATCHED" },
+    /*tr*/ Scanner: { engine: "Wallet exposure scanner", command: "scan --wallet", steps: ["Inspect account", "Identify signature scheme", "Analyze public-key exposure", "Classify authorization"], result: "CLASSICAL CRYPTOGRAPHIC EXPOSURE" },
+    /*tr*/ Verify: { engine: "Proof verifier", command: "verify --proof", steps: ["Load sample signature", "Verify the signature", "Compare commitments", "Resolve verification"], result: "PROOF MATCHED" },
   };
   const PT_SAMPLE_ADDRESS = "0x7a3f...9e21";
   const PT_COMMITMENT = "8f21c0e4...a90c";
@@ -1010,7 +1010,7 @@
     `<span class="pt-status" aria-hidden="true"><span class="pt-status-active" style="${timing(at, done - at)}">Running</span><span class="pt-status-done" style="${timing(done)}">Done</span></span>`;
 
   const PT_SCENES = {
-    Identity: () =>
+    /*tr*/ Identity: () =>
       `<div class="pt-main"><div class="pt-workspace"><h5>Key generation sample</h5><table class="pt-chains" aria-label="Six illustrative rows of sampled key coefficients"><thead><tr><th scope="col">Row</th><th scope="col">Coefficient sampling</th><th scope="col">Output</th></tr></thead><tbody>${PT_HASHES.map((hash, c) => {
         const start = 1840 + 190 * c;
         const blocks = Array.from({ length: 14 }, (_, i) => `<i style="${timing(start + 43 * i, 240)}"></i>`).join("");
@@ -1022,7 +1022,7 @@
         { label: "Authorization", value: "Independent key material" },
         { label: "Public commitment", value: PT_COMMITMENT, at: 3900, type: true },
       ])}</div></div>`,
-    Wallet: () =>
+    /*tr*/ Wallet: () =>
       `<div class="pt-main"><div class="pt-workspace"><h5>Account association</h5><div class="pt-wallet"><div class="pt-account"><h6>EVM account</h6>${ptData([
         { label: "Sample address", value: PT_SAMPLE_ADDRESS, at: 1100, type: true },
         { label: "Network", value: "X Layer", at: 1450 },
@@ -1038,7 +1038,7 @@
         { label: "Wallet signatures", value: "ECDSA secp256k1" },
         { label: "Identity key storage", value: "Local", at: 4630 },
       ])}</div></div>`,
-    Vault: () =>
+    /*tr*/ Vault: () =>
       `<div class="pt-main"><div class="pt-workspace"><h5>Withdrawal authorization pipeline</h5><ol class="pt-pipeline" aria-label="Sample request, post-quantum signature, verification, and vault checks">${PT_STAGES.map(({ name, value }, d) => {
         const at = PT_TIMES[d];
         const done = PT_TIMES[d + 1] ?? 5500;
@@ -1051,7 +1051,7 @@
         { label: "Policy", value: "Independent authorization" },
         { label: "Proof", value: "Illustrative signature" },
       ])}</div></div>`,
-    Scanner: () =>
+    /*tr*/ Scanner: () =>
       `<div class="pt-main"><div class="pt-workspace"><div class="pt-scan-head"><h5>Sample wallet inspection</h5><code class="pt-type" style="${timing(900, 360, PT_SAMPLE_ADDRESS.length)}">${PT_SAMPLE_ADDRESS}</code></div><div class="pt-scan-track" aria-hidden="true"><i style="${timing(1040, 4050)}"></i></div>${ptData(
         [
           { label: "Account classification", value: "Standard wallet", at: 1340 },
@@ -1066,7 +1066,7 @@
         { label: "Account source", value: "Example address" },
         { label: "Inspected data", value: "Signature scheme and public key" },
       ])}</div></div>`,
-    Verify: (state) => {
+    /*tr*/ Verify: (state) => {
       const leaf = state.hover ?? state.leaf;
       const branch = Math.floor(leaf / 2);
       return `<div class="pt-main"><div class="pt-workspace"><h5>Proof check</h5><div class="pt-tree" role="group" aria-label="Select an input to trace how it is checked"><svg class="pt-tree-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${PT_LEAF_PATHS.map((d) => `<path d="${d}"></path>`).join("")}${PT_BRANCH_PATHS.map((d) => `<path d="${d}"></path>`).join("")}<path class="pt-trace" d="${PT_LEAF_PATHS[leaf]}" style="${timing(1680, 660)}"></path><path class="pt-trace" d="${PT_BRANCH_PATHS[branch]}" style="${timing(2480, 700)}"></path></svg><div class="pt-tree-root pt-reveal" style="${timing(3060)}"><span>Identity proof</span><b>Accepted</b></div><div class="pt-tree-branches">${[["Commitment", "8f21…a90c"], ["Signature", "Valid"]].map(([n, h], c) => `<div class="pt-node pt-reveal" data-path="${branch === c}" style="${timing(2290 + 150 * c)}"><span>${n}</span><b>${h}</b></div>`).join("")}</div><div class="pt-tree-leaves">${PT_LEAVES.map((l, e) => `<button type="button" class="pt-node pt-reveal" data-leaf="${e}" data-path="${leaf === e}" aria-label="${PT_LEAF_NAMES[e]}" aria-pressed="${state.leaf === e}" style="${timing(1050 + 120 * e)}"><span>${l.label}</span><b>${l.value}</b></button>`).join("")}</div></div></div><div class="pt-meta"><h5>Commitment comparison</h5>${ptData([
@@ -1091,7 +1091,7 @@
 
   function mountProductDemo(figure, name) {
     const reduced = reducedMotion.matches;
-    figure.innerHTML = `<div class="pt" data-playing="false" data-product="${name}" role="group" aria-label="${SHORT} ${name} demonstration"><div class="pt-header"><h4><i aria-hidden="true"></i>${PT_ENGINES[name].engine}</h4><button type="button" class="pt-replay" aria-label="Replay product workflow"${reduced ? " hidden" : ""}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7a5 5 0 1 1 1.4 4.5M3 3v4h4"></path></svg><span>Replay</span></button></div><div class="pt-scene"></div><div class="pt-caption">Illustrative product workflow</div></div>`;
+    figure.innerHTML = `<div class="pt" data-playing="false" data-product="${PT_ENGINES[name].command.split(" ")[0]}" role="group" aria-label="${SHORT} ${name} demonstration"><div class="pt-header"><h4><i aria-hidden="true"></i>${PT_ENGINES[name].engine}</h4><button type="button" class="pt-replay" aria-label="Replay product workflow"${reduced ? " hidden" : ""}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7a5 5 0 1 1 1.4 4.5M3 3v4h4"></path></svg><span>Replay</span></button></div><div class="pt-scene"></div><div class="pt-caption">Illustrative product workflow</div></div>`;
     const root = figure.firstElementChild;
     const state = { run: 0, leaf: 0, hover: null };
     const paint = () => {
@@ -1153,7 +1153,7 @@
     root.addEventListener("focusout", (e) => {
       if (!(e.relatedTarget instanceof Node && root.contains(e.relatedTarget))) queueMicrotask(idleReplay);
     });
-    if (name === "Verify") {
+    if (name === /*tr*/ "Verify") {
       root.addEventListener("click", (e) => {
         const leaf = e.target.closest("[data-leaf]");
         if (!leaf) return;

@@ -7,7 +7,8 @@ import { execFileSync } from "node:child_process";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildPrivy } from "./scripts/build-privy.mjs";
-import { buildCore, deployments } from "./scripts/build-core.mjs";
+import { buildCore, buildCoreIn, deployments } from "./scripts/build-core.mjs";
+import { loadBook, phraseText, translateHtml, translateJs, Translator } from "./scripts/i18n.mjs";
 import { buildSigner } from "./scripts/build-signer.mjs";
 import { buildLogin } from "./scripts/build-login.mjs";
 import { getAddress } from "viem";
@@ -108,6 +109,25 @@ const NETWORK_SWITCH = TESTNET
   ? `<div class="network-switch" role="group" aria-label="Network"><span class="network-switch-label">Network</span><button type="button" data-network="mainnet" aria-pressed="true">Mainnet</button><button type="button" data-network="testnet" aria-pressed="false">Testnet</button></div>`
   : "";
 
+/* ---------- Languages ----------
+   English is the source and stays at the root. Every other language is a translated copy of the pages, the scripts,
+   the signer frame and the docs search index under its own folder, made from the phrase books in src/i18n/<code>/
+   (see scripts/i18n.mjs). `english` lists the sections that language does not have yet: links there open the
+   English pages. A phrase without a translation stays in English; `npm run i18n` lists them and fails.
+   `node build.mjs --english` builds without the other languages (the offline export does). */
+const LANGS = (process.argv.includes("--english") ? [] : [{ code: "zh", tag: "zh-CN", og: "zh_CN", name: "中文", english: [] }]).map((l) => ({ ...l, base: `/${l.code}`, tr: new Translator(loadBook(root, l.code)) }));
+const inLang = (lang, route) => route !== "/404" && !lang.english.some((p) => route === p || route.startsWith(p + "/"));
+// The header's language switch: the same page in the other languages (the language's own start page when it has no copy).
+function langSwitch(route, lang, menu = false) {
+  if (!LANGS.length) return "";
+  const at = (l) => (l ? l.base : "") + (route === "/" || route === "/404" || (l && !inLang(l, route)) ? "/" : route + "/");
+  const all = [null, ...LANGS];
+  const link = (l, text, name) =>
+    `<a href="${at(l)}" hreflang="${l ? l.tag : "en"}" lang="${l ? l.tag : "en"}"${l === lang ? ' aria-current="true"' : ""}${name ? ` aria-label="${name}"` : ""}>${text}</a>`;
+  if (menu) return `<nav class="lang-switch lang-switch--menu" aria-label="Language / 语言" translate="no">${all.map((l) => link(l, l ? l.name : "English")).join("")}</nav>`;
+  return `<nav class="lang-switch" aria-label="Language / 语言" translate="no">${all.map((l) => link(l, l ? l.name : "EN", l ? "" : "English")).join('<i aria-hidden="true">/</i>')}</nav>`;
+}
+
 /* ---------- Colours ----------
    config.theme sets the palette for the light and the dark theme; every page
    loads css/theme.css, which the build writes from it. */
@@ -142,7 +162,8 @@ function themeCss() {
   const darkScope = [
     ".scheme-dark",
     ".site-header[data-over=dark][data-floating=false]>:is(.site-brand,.desktop-nav)",
-    ".site-header[data-over=dark][data-floating=false] :is(.x-social-link,.theme-switch,.wallet-trigger,.menu-trigger)",
+    ".site-header[data-over=dark][data-floating=false] :is(.site-actions .x-social-link,.theme-switch,.wallet-trigger,.menu-trigger)",
+    ".site-header[data-over=dark][data-floating=false] .site-actions>.lang-switch",
   ].join(",");
   return (
     `/* Written by build.mjs from site.config.json "theme". */\n:root{${vars(THEME.light)}}\n:root[data-theme=dark]{${vars(THEME.dark)}}\n` +
@@ -223,13 +244,25 @@ function webManifest() {
 }
 // The address GitHub Pages serves a route at: every page is <route>/index.html, so the address ends
 // with a slash (without it, Pages answers with a redirect).
-const pageUrl = (route) => SITE_URL + (route === "/" ? "/" : route + "/");
+const pageUrl = (route, lang = null) => SITE_URL + (lang ? lang.base : "") + (route === "/" ? "/" : route + "/");
+// The addresses of a page in every language, for search engines: [hreflang, URL].
+const alternates = (route) => {
+  const others = LANGS.filter((l) => inLang(l, route));
+  return others.length ? [["en", pageUrl(route)], ...others.map((l) => [l.tag, pageUrl(route, l)]), ["x-default", pageUrl(route)]] : [];
+};
 function sitemap(routes) {
   const urls = routes
     .filter((r) => r !== "/404")
     .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)))
-    .map((r) => `  <url><loc>${esc(pageUrl(r))}</loc>${LASTMOD.get(r) ? `<lastmod>${LASTMOD.get(r)}</lastmod>` : ""}</url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+    .flatMap((r) =>
+      [null, ...LANGS.filter((l) => inLang(l, r))].map(
+        (l) =>
+          `  <url><loc>${esc(pageUrl(r, l))}</loc>${LASTMOD.get(r) ? `<lastmod>${LASTMOD.get(r)}</lastmod>` : ""}${alternates(r)
+            .map(([tag, url]) => `<xhtml:link rel="alternate" hreflang="${tag}" href="${esc(url)}"/>`)
+            .join("")}</url>`,
+      ),
+    );
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
 /* ---------- Legal pages ----------
@@ -267,7 +300,7 @@ const CODE_LINKS = REPO ? [ext(REPO, "GitHub"), ext(`${REPO}/blob/main/LICENSE`,
 const ADDR = Object.fromEntries(
   Object.entries(deployments(root, Number((config.evm && config.evm.chainId) || 196)).contracts).map(([k, c]) => [k, getAddress(c.address)]),
 );
-const FLAGS = { privy: !!PRIVY_CLIENT, testnet: !!TESTNET, repo: !!REPO, telegram: !!TG, x: !!X_HANDLE };
+const FLAGS = { privy: !!PRIVY_CLIENT, testnet: !!TESTNET, repo: !!REPO, telegram: !!TG, x: !!X_HANDLE, translated: false }; // translated: set by page() for a page in another language
 function conditionals(html) {
   return html.replace(/<!--if:([a-z]+)-->([\s\S]*?)<!--endif:\1-->/g, (m, flag, inner) => {
     if (!(flag in FLAGS)) throw new Error(`Unknown condition "${flag}"`);
@@ -472,11 +505,13 @@ const header = readFileSync(join(root, "src/partials/header.html"), "utf8");
    Page links get a trailing slash ("/docs" → "/docs/"): GitHub Pages serves each page at <route>/ and answers
    "/docs" with a redirect. Docs breadcrumbs (structured data) need the other pages' titles. */
 const SOURCES = [...walk(join(root, "src/pages")), ...walk(join(root, "src/docs"))];
+const FRONT_OF = new Map(); // source file → route
 const FRONT = new Map(
   SOURCES.map((f) => {
     const m = readFileSync(f, "utf8").match(/^<!--(\{.*?\})-->/);
     if (!m) throw new Error(`Missing front matter in ${f}`);
     const meta = JSON.parse(m[1]);
+    FRONT_OF.set(f, meta.route);
     return [meta.route, meta];
   }),
 );
@@ -530,7 +565,8 @@ function csp(inlineScript) {
 /* ---------- Structured data (JSON-LD) ----------
    Only facts from site.config.json: the site, its name, logo and source repository; docs pages add breadcrumbs. */
 const shortTitle = (t) => tokens(String(t)).split(" | ")[0].split(" · ")[0];
-function structuredData(route) {
+function structuredData(route, lang = null) {
+  const say = (s) => (lang ? phraseText(s, lang.tr) : s);
   if (!SITE_URL) return "";
   let data = null;
   if (route === "/") {
@@ -542,7 +578,7 @@ function structuredData(route) {
     const items = parts
       .map((_, i) => "/" + parts.slice(0, i + 1).join("/"))
       .filter((r) => FRONT.has(r))
-      .map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r === "/docs" ? "Docs" : shortTitle(FRONT.get(r).title), item: pageUrl(r) }));
+      .map((r, i) => ({ "@type": "ListItem", position: i + 1, name: say(r === "/docs" ? "Docs" : shortTitle(FRONT.get(r).title)), item: pageUrl(r, lang) }));
     if (items.length > 1) data = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items };
   }
   return data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : "";
@@ -566,7 +602,23 @@ function assetTag(kind, name) {
   return ASSET_TAGS.get(key);
 }
 
-function page(file) {
+// A page in another language: the finished English HTML with its phrases replaced and its page links moved to the
+// language's folder.
+const pageLinks = (html, lang) =>
+  html.replace(/<a\b[^>]*>/g, (tag) =>
+    /\shreflang=/.test(tag)
+      ? tag
+      : tag.replace(/(\shref=")(\/[^"?#]*)/, (m, pre, path) => {
+          const route = path === "/" ? "/" : path.replace(/\/$/, "");
+          return FRONT.has(route) && inLang(lang, route) ? `${pre}${lang.base}${route === "/" ? "/" : `${route}/`}` : m;
+        }),
+  );
+
+function page(file, lang = null) {
+  FLAGS.translated = !!lang;
+  const say = (s) => (lang ? phraseText(s, lang.tr) : s);
+  const sayHtml = (html) => (lang ? pageLinks(translateHtml(html, lang.tr), lang) : html);
+  if (lang) lang.tr.where = relative(root, file);
   const raw = readFileSync(file, "utf8");
   const match = raw.match(/^<!--(\{.*?\})-->\n?/);
   if (!match) throw new Error(`Missing front matter in ${file}`);
@@ -583,11 +635,12 @@ function page(file) {
       : "";
   const route = meta.route;
   // The page's public address: only with config.url, and never for the 404 page.
-  const canonical = SITE_URL && route !== "/404" ? pageUrl(route) : "";
-  const title = tokens(meta.title);
-  const description = tokens(meta.description);
+  const canonical = SITE_URL && route !== "/404" ? pageUrl(route, lang) : "";
+  const title = say(tokens(meta.title));
+  const description = say(tokens(meta.description));
   const og = ogImage(route);
-  const css = ["fonts.css", "social.css", ...(TESTNET ? ["network.css"] : []), "base.css", "theme.css", ...meta.css];
+  og.alt = say(og.alt);
+  const css = ["fonts.css", "social.css", "lang.css", ...(TESTNET ? ["network.css"] : []), "base.css", "theme.css", ...meta.css];
   const js = ["site.js", ...meta.js];
   const client = {
     brand: config.brand,
@@ -600,6 +653,7 @@ function page(file) {
     url: config.url || "",
     privy: PRIVY_CLIENT,
     route,
+    ...(lang ? { lang: lang.code, locale: lang.tag, base: lang.base, ...(lang.english.length ? { english: lang.english } : {}) } : {}),
   };
   // The inline bootstrap: hide the page when another site frames it (clickjacking), apply the saved theme
   // (and the matching browser toolbar colour) before the first paint, and hand the page its settings.
@@ -611,8 +665,8 @@ function page(file) {
     'try{if(localStorage.getItem("site-theme")==="dark"){document.documentElement.dataset.theme="dark";var t=document.querySelector(\'meta[name="theme-color"]\');if(t)t.content=t.dataset.dark}}catch{}' +
     'addEventListener("error",function(e){var t=e.target,u=t&&(t.src||t.href)||"";if(!/[?]v=[0-9a-f]{12}$/.test(u))return;try{var k="site-asset-reload",n=Date.now();if(n-(+sessionStorage.getItem(k)||0)<6e4)return;sessionStorage.setItem(k,n)}catch(x){return}location.reload()},!0);' +
     `window.SITE=${JSON.stringify(client)};`;
-  const ld = structuredData(route);
-  if (GIT_DATES) LASTMOD.set(route, GIT_DATES(file));
+  const ld = structuredData(route, lang);
+  if (GIT_DATES && !lang) LASTMOD.set(route, GIT_DATES(file));
   const head = [
     '<meta charset="utf-8" />',
     `<meta http-equiv="Content-Security-Policy" content="${esc(csp(bootstrap))}" />`,
@@ -627,6 +681,7 @@ function page(file) {
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:site_name" content="${esc(config.brand)}" />`,
     '<meta property="og:type" content="website" />',
+    `<meta property="og:locale" content="${lang ? lang.og : "en_US"}" />`,
     ...(canonical ? [`<meta property="og:url" content="${esc(canonical)}" />`] : []),
     `<meta property="og:image" content="${esc(og.url)}" />`,
     '<meta property="og:image:type" content="image/png" />',
@@ -638,6 +693,7 @@ function page(file) {
     `<meta name="twitter:image" content="${esc(og.url)}" />`,
     `<meta name="twitter:image:alt" content="${esc(og.alt)}" />`,
     ...(canonical ? [`<link rel="canonical" href="${esc(canonical)}" />`] : []),
+    ...(canonical ? alternates(route).map(([tag, url]) => `<link rel="alternate" hreflang="${tag}" href="${esc(url)}" />`) : []),
     '<link rel="icon" href="/favicon.ico" sizes="32x32" />',
     '<link rel="icon" href="/brand/logo-mark.svg" type="image/svg+xml" />',
     '<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />',
@@ -647,25 +703,26 @@ function page(file) {
     '<link rel="preload" href="/fonts/ibm-plex-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />',
     ...css.map((c) => assetTag("css", c)),
     `<script>${bootstrap}</script>`,
-    ...js.map((s) => assetTag("js", s)),
+    ...js.map((s) => assetTag("js", lang && existsSync(join(dist, "js", lang.code, s)) ? `${lang.code}/${s}` : s)),
     ...(ld ? [ld] : []),
   ].join("\n    ");
   // "headerOver": "dark" in a page's front matter: the page opens on a dark hero, so the
   // header uses the dark colours until it floats (see themeCss).
   const HEADER_ATTRS = meta.headerOver === "dark" ? ' data-over="dark"' : "";
-  const headerHtml = tokens(header, { FLOATING: String(!!meta.floating), HEADER_ATTRS, NAV_LINKS: navLinks(route) });
+  const headerHtml = tokens(header, { FLOATING: String(!!meta.floating), HEADER_ATTRS, NAV_LINKS: navLinks(route), LANG_SWITCH: langSwitch(route, lang), LANG_MENU: langSwitch(route, lang, true) });
   const html = slashLinks(`<!DOCTYPE html>
-<html lang="en">
+<html lang="${lang ? lang.tag : "en"}">
   <head>
     ${head}
   </head>
   <body>
-${skipLink}${headerHtml}
-${tokens(/<footer\b/.test(pageBody) ? pageBody : pageBody + SITE_FOOTER)}
+${sayHtml(`${skipLink}${headerHtml}
+${tokens(/<footer\b/.test(pageBody) ? pageBody : pageBody + SITE_FOOTER)}`)}
   </body>
 </html>
 `);
-  const out = route === "/" ? join(dist, "index.html") : route === "/404" ? join(dist, "404.html") : join(dist, route.slice(1), "index.html");
+  const top = lang ? join(dist, lang.code) : dist;
+  const out = route === "/" ? join(top, "index.html") : route === "/404" ? join(dist, "404.html") : join(top, route.slice(1), "index.html");
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
   return route;
@@ -698,6 +755,42 @@ function docsIndex() {
   const fill = (s) => conditionals(s).replace(/\{\{([A-Z0-9_]+)\}\}/g, (m, k) => (k in raw ? raw[k] : m));
   const entries = JSON.parse(readFileSync(join(root, "src/docs-index.json"), "utf8"));
   return entries.map((e) => Object.fromEntries(Object.entries(e).map(([k, v]) => [k, k === "href" ? slashPath(fill(v)) : fill(v)])));
+}
+// The same index in another language, read from that language's finished docs pages: an entry's text runs from its
+// heading to the next entry's heading.
+function docsIndexIn(lang) {
+  const text = (html) =>
+    html
+      .replace(/<(script|style|svg|button)\b[\s\S]*?<\/\1>/g, " ")
+      .replace(/<\/?(?:p|li|h\d|tr|td|th|div|section|ul|ol|dt|dd|pre|br|summary|details|table)\b[^>]*>/g, " ")
+      .replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "’").replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ")
+      .trim();
+  const pages = new Map();
+  const english = docsIndex();
+  for (const e of english) {
+    const route = e.href.replace(/[#?].*$/, "");
+    if (!pages.has(route)) {
+      const html = readFileSync(join(dist, lang.code, route, "index.html"), "utf8");
+      const start = html.search(/<[^>]*\bid="docs-content"/);
+      const end = html.search(/<footer\b/);
+      pages.set(route, { body: html.slice(Math.max(0, start), end > start ? end : undefined), description: text(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || "") });
+    }
+  }
+  return english.map((e) => {
+    const [route, hash] = e.href.split("#");
+    const { body, description } = pages.get(route);
+    const page = text(body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || e.page);
+    if (!hash) return { href: e.href, page, title: page, text: description };
+    const place = (h) => body.search(new RegExp(`<[^>]*\\bid="${h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+    const at = place(hash);
+    if (at < 0) throw new Error(`docs index: no #${hash} on ${route} (${lang.code})`);
+    const next = english.filter((x) => x.href.startsWith(`${route}#`)).map((x) => place(x.href.split("#")[1])).filter((n) => n > at);
+    const part = body.slice(at, next.length ? Math.min(...next) : undefined);
+    const heading = part.match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/);
+    return { href: e.href, page, title: text(heading ? heading[1] : e.title), text: text(heading ? part.replace(heading[0], " ") : part).replace(/^#\s*/, "") };
+  });
 }
 
 function walk(dir) {
@@ -744,7 +837,36 @@ const CORE = await buildCore(root, dist, Number((config.evm && config.evm.chainI
 await buildSigner(root, dist, config);
 // Sign in with Qeyward for other websites: /js/qeyward-login.js and /js/qeyward-login.mjs.
 await buildLogin(root, dist, config);
-const routes = SOURCES.map(page);
+const routes = SOURCES.map((f) => page(f));
+for (const lang of LANGS) {
+  // Scripts first: a page's tags carry the hash of the files it loads. A script without text is shared.
+  mkdirSync(join(dist, "js", lang.code), { recursive: true });
+  for (const name of readdirSync(join(root, "public", "js")).filter((n) => n.endsWith(".js"))) {
+    const src = readFileSync(join(root, "public", "js", name), "utf8");
+    const out = translateJs(src, lang.tr, { file: name });
+    if (out !== src) writeFileSync(join(dist, "js", lang.code, name), out);
+  }
+  await buildCoreIn(root, dist, lang);
+  for (const f of SOURCES) if (inLang(lang, FRONT_OF.get(f))) page(f, lang);
+  await buildSigner(root, dist, config, { ...lang, dir: lang.code });
+  if (inLang(lang, "/docs")) writeFileSync(join(dist, lang.code, "docs-index.json"), JSON.stringify(docsIndexIn(lang)));
+  const { missing, book, used } = lang.tr;
+  if (missing.size) console.log(`${lang.name}: ${missing.size} phrases have no translation yet and stay in English (npm run i18n lists them)`);
+  if (process.argv.includes("--i18n")) {
+    // The text shown only with, or only without, Privy sign-in.
+    FLAGS.privy = !FLAGS.privy;
+    for (const f of SOURCES) {
+      lang.tr.where = relative(root, f);
+      if (inLang(lang, FRONT_OF.get(f))) translateHtml(tokens(readFileSync(f, "utf8").replace(/^<!--\{.*?\}-->\n?/, "")), lang.tr);
+    }
+    FLAGS.privy = !FLAGS.privy;
+    for (const [phrase, { where }] of missing) console.log(`  missing  ${where}: ${phrase}`);
+    if (process.argv.includes("--i18n-json")) writeFileSync(join(root, "missing.json"), JSON.stringify([...missing].map(([phrase, m]) => ({ phrase, ...m })), null, 1));
+    const unused = [...book.keys()].filter((k) => !used.has(k));
+    for (const phrase of unused) console.log(`  unused   ${phrase}`);
+    if (missing.size || unused.length) process.exitCode = 1;
+  }
+}
 if (PRIVY_CLIENT) await buildPrivy(root, dist);
 writeFileSync(join(dist, "docs-index.json"), JSON.stringify(docsIndex()));
 writeFileSync(join(dist, "site.webmanifest"), webManifest());
