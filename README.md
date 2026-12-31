@@ -41,7 +41,7 @@ Ordinary EVM wallets sign with **secp256k1 ECDSA**. A large enough quantum compu
 
 **Status: the contracts are not deployed yet.** Their addresses are already fixed by their code (see [Smart contracts](#smart-contracts)); the project owner deploys them from [/deploy](https://qeyward.com/deploy/), and until then every page that needs a contract says that it is not deployed yet. The code has had internal reviews; the next step is an external audit.
 
-**The site opens at `qeyward.com` at launch.** Until then the links to it do not work yet; [run it locally](#getting-started) in the meantime.
+**The site is online at [qeyward.com](https://qeyward.com).** You can also [run it locally](#getting-started).
 
 The site is fully static: no server, no database, no API keys, no analytics of its own. Everything it shows comes from the public X Layer RPC and the contracts themselves.
 
@@ -653,7 +653,7 @@ The export is built without Privy (`node build.mjs --no-privy`), because Privy o
 
 The site deploys itself. On every push to `main`, the [CI](.github/workflows/ci.yml) workflow runs the site checks, the browser smoke test and the contract tests. Only when all of them pass does it build `dist/` and publish it to GitHub Pages, so a failing check never reaches the published site. To publish again by hand, run the CI workflow on `main` from the Actions tab: it runs every check before it publishes.
 
-The domain `qeyward.com` is being set up. These are the steps.
+The domain `qeyward.com` is set up this way:
 
 ### 1. Turn on GitHub Pages
 
@@ -820,7 +820,7 @@ LICENSE                   MIT license
 - [x] Open-source under the [MIT license](LICENSE)
 - [x] X profile: [@qeyward](https://x.com/qeyward)
 - [ ] Telegram group
-- [ ] The domain `qeyward.com` serving the site over HTTPS
+- [x] The domain `qeyward.com` serving the site over HTTPS
 - [ ] Contracts deployed on X Layer Testnet, with source verified on OKLink and Sourcify ([record](contracts/DEPLOYMENTS.md))
 - [ ] Contracts deployed on X Layer mainnet, at the same addresses, with source verified on OKLink and Sourcify
 - [ ] External security audit of the contracts
@@ -844,7 +844,7 @@ Verifying a 2,420-byte ML-DSA-44 signature in the EVM takes about 4.27 million g
 Yes, for anything that writes to the chain. Sign-in is by wallet only: connect a wallet you already have, and keep a little OKB on X Layer in it to pay for transactions. The Scanner works without one.
 
 **Can I use it now?**
-`qeyward.com` opens at launch. Until then you can [run the site locally](#getting-started) and use the pages that only read the chain or work in the browser, such as the Scanner and the Monitor. The contracts are not deployed yet, so registering, the vaults, messages and agents wait for the deployment; each page says so.
+On [qeyward.com](https://qeyward.com) you can use the pages that only read the chain or work in the browser, such as the Scanner and the Monitor. The contracts are not deployed yet, so registering, the vaults, messages and agents wait for the deployment; each page says so.
 
 **Can I try it without real money?**
 Yes, once the contracts are on the testnet. Open the menu and choose **Network → Testnet**, or add `?network=testnet` to any address. Testnet OKB comes free from the [X Layer faucet](https://web3.okx.com/xlayer/faucet) and has no value. The contracts will have the same addresses on the testnet as on mainnet (except the agent launchpad, which is for mainnet only).
