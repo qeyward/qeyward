@@ -417,7 +417,7 @@
  "{1} vault. Funds here are held per identity and leave only with a valid ML-DSA-44 signature, checked on-chain by the verifier. The contract has no owner, admin key or upgrade path.": "{1} 金库。此处的资金按身份分别保管，只有在验证合约于链上检查 ML-DSA-44 签名有效后才能转出。该合约没有所有者、管理员密钥或升级途径。",
  "Withdrawals need an ML-DSA-44 signature checked on-chain": "提取需要经链上检查的 ML-DSA-44 签名",
  "Delegated account (EIP-7702)": "委托账户 (EIP-7702)",
- "Externally owned account": "外部拥有账户",
+ "Externally owned account": "外部账户 (EOA)",
  "PQ_ENFORCED": null,
  "UNDETERMINED": null,
  "PQ_ATTESTED": null,

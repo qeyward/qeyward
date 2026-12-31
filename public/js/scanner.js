@@ -477,6 +477,7 @@
     };
   }
 
+  const STATE = { complete: /*tr*/ "complete", partial: /*tr*/ "partial", unavailable: /*tr*/ "unavailable" };
   function evmInspectionView(scan) {
     const e = scan.evm;
     const state = exposureOf(scan);
@@ -517,7 +518,7 @@
       return `<li><details><summary><span class="scan-check-index" aria-hidden="true">${String(n + 1).padStart(2, "0")}</span><span><strong>${esc(
         check.title,
       )}</strong><span>${esc(r.result)}</span></span><span class="scan-check-state" data-status="${esc(r.status)}" data-verified="false">${esc(
-        r.status,
+        STATE[r.status] || r.status,
       )}</span></summary><p>${esc(check.description)} ${esc(r.evidence)}</p></details></li>`;
     }).join("");
     return panel("Inspection results", /*tr*/ "06 checks", `<ol class="scan-inspection">${items}</ol>`);

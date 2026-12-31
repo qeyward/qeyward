@@ -71,5 +71,8 @@
  "backup": "备份",
  "key file": "密钥文件",
  "paper key": "纸质密钥",
- "{1} backup test {2}": null
+ "{1} backup test {2}": null,
+ "complete": "完成",
+ "partial": "部分完成",
+ "unavailable": "不可用"
 }

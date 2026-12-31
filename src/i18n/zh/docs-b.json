@@ -399,7 +399,7 @@
  "Link to section: Chain and Scanner": "链接到本节：链与扫描器",
  "The EVM layer-2 network Qeyward runs on. Chain ID 196, native currency OKB.": "Qeyward 所运行的 EVM 二层网络。链 ID 196，原生货币为 OKB。",
  "EOA": null,
- "Externally owned account: an address controlled by a private key.": "外部拥有账户：由私钥控制的地址。",
+ "Externally owned account: an address controlled by a private key.": "外部账户（EOA）：由私钥控制的地址。",
  "A standard that lets an EOA delegate to contract code. Its code is <1/> followed by the delegate address.": "允许 EOA 委托给合约代码的标准。这类 EOA 的代码为 <1/> 后接委托目标地址。",
  "The state of an account whose public key can be read from the chain, usually because it has signed a transaction.": "账户的公钥可从链上读取的状态，通常是因为该账户签署过交易。",
  "The standard interface of fungible tokens on EVM chains.": "EVM 链上同质化代币的标准接口。",
