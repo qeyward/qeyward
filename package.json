@@ -50,11 +50,11 @@
     "node": ">=20.19"
   },
   "dependencies": {
-    "@noble/post-quantum": "^0.8.0",
-    "@privy-io/react-auth": "^3.53.0",
+    "@noble/post-quantum": "^0.8.1",
+    "@privy-io/react-auth": "^3.54.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "viem": "^2.58.10"
+    "viem": "^2.58.16"
   },
   "devDependencies": {
     "acorn": "^8.19.2",
